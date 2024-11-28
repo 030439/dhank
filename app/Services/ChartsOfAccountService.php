@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
+use App\Models\ChartsOfAccount;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
@@ -71,6 +72,22 @@ class ChartsOfAccountService
             'recordsFiltered' => $result['recordsFiltered'],
             'draw' => $draw,
         ];
+    }
+
+    //parent accounts names
+    public function parentAccount(){
+        $parentAccounts = ChartsOfAccount::whereNull('parent_account_id')->get();
+
+        $accounts=$parentAccounts->map(function ($parentAccount) {
+            return [
+                'value' => $parentAccount->id, // assuming 'id' is a unique identifier
+                'label' => $parentAccount->account_name // assuming 'name' holds the display name
+            ];
+        });
+        return response()->json([
+            'success' => true,
+            'acccounts' => $accounts
+        ]);
     }
 
    

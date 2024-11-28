@@ -26,6 +26,7 @@ class ChartOfAccount extends Controller
         return view('chartofaccounts.create', compact('parentAccounts','types'));
     }
     public function parentAccount(){
-        
+        $result = $this->chartsofaccountservice->parentAccount();
+        return ($result);
     }
 }
