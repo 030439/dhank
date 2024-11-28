@@ -113,7 +113,6 @@ class AccountService
 
     public function fetchAccounts(){
         $banks = DB::table('banks')->where('status','1')->get();
-        $parentAccounts = ChartsOfAccount::whereNull('parent_account_id')->get();
 
         $bank=$banks->map(function ($bank) {
             return [

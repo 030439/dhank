@@ -76,7 +76,8 @@ class ChartsOfAccountService
 
     //parent accounts names
     public function parentAccount(){
-        $parentAccounts = ChartsOfAccount::whereNull('parent_account_id')->get();
+        $id=$this->request->input('id');
+        $parentAccounts = ChartsOfAccount::whereNull('parent_account_id')->where('account_type','=',$id)->get();
 
         $accounts=$parentAccounts->map(function ($parentAccount) {
             return [
@@ -88,6 +89,77 @@ class ChartsOfAccountService
             'success' => true,
             'acccounts' => $accounts
         ]);
+    }
+    public function store()
+    {   
+       
+        
+
+        $validator = Validator::make($this->request->all(), [
+            'name' => 'required',
+            'type' => 'required|in:asset,liability,equity,income,expense',
+            'parent_id' => 'nullable',
+            'opening_balance' => 'required|numeric',
+        ]);
+
+        if ($validator->fails()) {
+            // Format the error messages as a single string with line breaks
+            $errorMessages = implode("\n", $validator->errors()->all());
+        
+            return response()->json([
+                'success' => false,
+                'message' => "\n" . $errorMessages
+            ], 422); // Unprocessable Entity
+        }
+
+      
+        $startingCodes = ['asset' => '01', 'liability' => '02', 'equity' => '03', 'income' => '04', 'expense' => '05'];
+    
+        DB::beginTransaction();
+    
+        try {
+            $prefix = $startingCodes[$validated['type']];
+            $parentCode = optional(Account::find($validated['parent_id']))->code;
+    
+            $latestCode = Account::where('parent_id', $validated['parent_id'] ?? null)
+                ->where('code', 'like', $parentCode ? "$parentCode-%" : "$prefix-%")
+                ->orderBy('code', 'desc')
+                ->value('code');
+    
+            $newNumber = $latestCode
+                ? (int)substr($latestCode, strrpos($latestCode, '-') + 1) + 1
+                : 1;
+    
+            $newCode = $parentCode  ? "$parentCode-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT)
+                                    : "$prefix-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT);
+    
+            Account::create([
+                'name' => $validated['name'],
+                'code' => $newCode,
+                'type' => $validated['type'],
+                'parent_id' => $validated['parent_id'],
+                'opening_balance' => $validated['opening_balance'],
+            ]);
+
+            logAction('Chart of acccount Created ', );
+            DB::commit();
+            
+        
+            // Success response
+            return response()->json([
+                'message' => 'Chart of Account Created created successfully!',
+                'success' => true
+            ]);
+    
+            return redirect()->route('chartofaccounts.index')->with('success', 'Account created successfully');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            \Log::error('Error creating account: ' . $e->getMessage());
+            return response()->json([
+                'message' =>  $e->getMessage(),
+                'success' => false
+            ]);
+        }
     }
 
    

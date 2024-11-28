@@ -22,8 +22,7 @@ class ChartOfAccount extends Controller
     }
     public function create(){
         $types = ['asset'=>'asset','liability'=>'liability','equity'=>'equity','revenue'=>'revenue','expense'=>'expense'];
-        $parentAccounts = ChartsOfAccount::whereNull('parent_account_id')->get();
-        return view('chartofaccounts.create', compact('parentAccounts','types'));
+        return view('chartofaccounts.create', compact('types'));
     }
     public function parentAccount(){
         $result = $this->chartsofaccountservice->parentAccount();

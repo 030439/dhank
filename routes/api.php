@@ -30,7 +30,6 @@ Route::middleware(['auth:sanctum','access'])->group(function () {
     ->prefix('chartsofaccount')
     ->group(function(){
         Route::post('listing','listing')->name('charts.read');
-        Route::post('parent-account','parentAccount');
         Route::post('store','store')->name('charts.create');
         Route::post('delete','destroy')->name('charts.delete');
     });

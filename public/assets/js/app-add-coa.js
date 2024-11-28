@@ -1,6 +1,7 @@
 
 const formButton = document.getElementById("add-btn");
-    formButton.addEventListener("click", function () {
+const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
+formButton.addEventListener("click", function () {
     confirmForm();
 });
 
@@ -27,7 +28,7 @@ function confirmForm(event) {
             method: "POST",
             body: formData,
             headers: {
-                "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute("content")
+                "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
             },
         })
         .then(response => {
@@ -80,14 +81,14 @@ $('#accountType').on('change', function () {
 function parentAccount(id) {
     $.ajax({
         method: "POST",
-        url: "/api/chartsofaccount/parent-account",
+        url: "/charts-of-account/parent-account/"+id,
         data:{id:id},
         headers: {
-            "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute("content")
+            "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
         },
         success: function(data) {
             if (data.success) {
-                populateDropdown("parent-account", data.paccount);
+                populateDropdown("parent-account", data.parentAccount);
             } else {
                 showToast("Error: " + data.message, "danger");
             }

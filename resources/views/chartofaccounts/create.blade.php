@@ -28,7 +28,12 @@
                     <label for="accountType" class="form-label">Account Type </label>
                         <div class="dropdown bootstrap-select w-100 dropup">
                             <select id="accountType" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
-                                
+                            <option selectd >Select</option>
+                                @if($types)
+                                @foreach($types as $type)
+                                <option value="{{$type}}">{{$type}}</option>
+                                @endforeach
+                                @endif
                             </select>
                         </div>
                 </div>

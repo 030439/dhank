@@ -100,6 +100,7 @@ Route::middleware('auth')->group(function () {
         ->group(function(){
             Route::get('list','index')->name('charts.index');
             Route::get('create','create');
+            Route::post('parent-account/{id}','parentAccount');
     });
 
     Route::controller(BankController::class)
