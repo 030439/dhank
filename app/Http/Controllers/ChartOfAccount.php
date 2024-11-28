@@ -1,22 +1,22 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Services\AccountService;
+use App\Services\ChartsOfAccountService;
 use Illuminate\Http\Request;
 
 class ChartOfAccount extends Controller
 {
-    protected $accountservice;
+    protected $chartsofaccountservice;
     
-    public function __construct(AccountService $accountservice)
+    public function __construct(ChartsOfAccountService $chartsofaccountservice)
     {
-        $this->accountservice = $accountservice;
+        $this->chartsofaccountservice = $chartsofaccountservice;
     }
     public function index(){
         return view('chartofaccounts.index');
     }
-    public function fetchAccounts(){
-        $result = $this->accountservice->fetchAccounts();
+    public function coaList(){
+        $result = $this->chartsofaccountservice->getAll();
         return ($result);
     }
 }

@@ -24,6 +24,16 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 Route::post('/sign-in', [UsersController::class, 'apiLogin']);
 
 Route::middleware(['auth:sanctum','access'])->group(function () {
+    //charts of account routes 
+    Route::controller(BankController::class)
+    ->prefix('chartsofaccount')
+    ->group(function(){
+        Route::post('listing','listing')->name('bank.read');
+        Route::post('store','store')->name('bank.create');
+        Route::post('delete','destroy')->name('bank.delete');
+    });
+
+
     // roles routes
     Route::post('/roles-read', [RolePermissionController::class, 'getRoles'])->name('roles.read');
     Route::post('/roles', [RolePermissionController::class, 'storeRole'])->name('roles.create');
@@ -79,6 +89,5 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::get('/user', function (Request $request) {
         return $request->user();
     });
-
 });
 

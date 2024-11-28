@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Exception;
-class AccountService
+class ChartsOfAccountService
 {
     //
     use QueryTrait;
