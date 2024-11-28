@@ -9,6 +9,7 @@ use App\Http\Controllers\PlotController;
 use App\Http\Controllers\BankController;
 use App\Http\Controllers\AlloteController;
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\ChartOfAccount;
 use App\Http\Controllers\Auth\RegisteredUserController;
 
 /*
@@ -25,10 +26,11 @@ Route::post('/sign-in', [UsersController::class, 'apiLogin']);
 
 Route::middleware(['auth:sanctum','access'])->group(function () {
     //charts of account routes 
-    Route::controller(BankController::class)
+    Route::controller(ChartOfAccount::class)
     ->prefix('chartsofaccount')
     ->group(function(){
         Route::post('listing','listing')->name('charts.read');
+        Route::post('parent-account','parentAccount');
         Route::post('store','store')->name('charts.create');
         Route::post('delete','destroy')->name('charts.delete');
     });

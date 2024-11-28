@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\ChartsOfAccount;
 use App\Services\ChartsOfAccountService;
 use Illuminate\Http\Request;
 
@@ -15,8 +16,16 @@ class ChartOfAccount extends Controller
     public function index(){
         return view('chartofaccounts.index');
     }
-    public function coaList(){
+    public function listing(){
         $result = $this->chartsofaccountservice->getAll();
         return ($result);
+    }
+    public function create(){
+        $types = ['asset'=>'asset','liability'=>'liability','equity'=>'equity','revenue'=>'revenue','expense'=>'expense'];
+        $parentAccounts = ChartsOfAccount::whereNull('parent_account_id')->get();
+        return view('chartofaccounts.create', compact('parentAccounts','types'));
+    }
+    public function parentAccount(){
+        
     }
 }
