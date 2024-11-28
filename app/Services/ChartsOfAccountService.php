@@ -92,9 +92,6 @@ class ChartsOfAccountService
     }
     public function store()
     {   
-       
-        
-
         $validator = Validator::make($this->request->all(), [
             'name' => 'required',
             'type' => 'required|in:asset,liability,equity,income,expense',

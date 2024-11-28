@@ -28,4 +28,8 @@ class ChartOfAccount extends Controller
         $result = $this->chartsofaccountservice->parentAccount();
         return ($result);
     }
+    public function store(){
+        $result = $this->chartsofaccountservice->store();
+        return ($result);
+    }
 }

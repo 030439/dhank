@@ -1,6 +1,8 @@
 
-const formButton = document.getElementById("add-btn");
 const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
+
+const formButton = document.getElementById("add-btn");
+
 formButton.addEventListener("click", function () {
     confirmForm();
 });
@@ -24,7 +26,7 @@ function confirmForm(event) {
         // Create a new FormData object from the form
         const formData = new FormData(document.getElementById("bankform"));
 
-        fetch("/api/banks/store", {
+        fetch("/api/chartsofaccount/store", {
             method: "POST",
             body: formData,
             headers: {
