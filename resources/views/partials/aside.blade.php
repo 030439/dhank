@@ -88,6 +88,42 @@
     <li class="menu-item" style="">
       <a href="javascript:void(0);" class="menu-link menu-toggle">
         <i class="menu-icon tf-icons ti ti-map"></i>
+        <div>Charts Of Account</div>
+      </a>
+      <ul class="menu-sub">
+        <li class="menu-item">
+              <a href="{{ route('charts.index') }}" class="menu-link">
+                <div>Listing </div>
+              </a>
+            </li>
+
+        <li class="menu-item" style="">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <div >Setup</div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a href="{{ route('plot.size') }}" class="menu-link">
+                <div>Plot size</div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="{{ route('plot.location') }}" class="menu-link">
+                <div>Location</div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a href="{{ route('plot.installments') }}" class="menu-link">
+                <div>Installments & Mid Payments</div>
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+    <li class="menu-item" style="">
+      <a href="javascript:void(0);" class="menu-link menu-toggle">
+        <i class="menu-icon tf-icons ti ti-map"></i>
         <div>Plots</div>
       </a>
       <ul class="menu-sub">

@@ -35,6 +35,13 @@ $(function() {
                 type: "POST", // Ensure the correct HTTP method is used
                 dataSrc: "data" // Server response should contain the "data" key for rows
             },
+            columns: [   // Map to 'name' in the returned JSON
+                { data: 'id',title:"account_code" },       // Map to 'id' in the returned JSON
+                { data: 'id',title:"account_name" },     // Map to 'name' in the returned JSON
+                { data: 'id',title:"account_type" },       // Map to 'id' in the returned JSON
+                { data: 'id',title:"parent_account_id" },  
+                { data: 'id',title:"actions" },    
+            ],
             columnDefs: [
                
 
@@ -42,7 +49,7 @@ $(function() {
                     targets: 0,
                     responsivePriority: 4,
                     render: function(t, e, a, s) {
-                        var n = a.bank_name
+                        var n = a.account_code
                         return '<div class="d-flex justify-content-start align-items-center user-name">' +
                             '<div class="d-flex flex-column"><a href="' + r + '" class="text-heading text-truncate"><span class="fw-medium">' + n + "</span></a></div></div>";
                     }
@@ -50,47 +57,24 @@ $(function() {
                 {
                     targets: 1,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.branch + "</span>";
+                        return '<span class="text-heading">' + a.account_name + "</span>";
                     }
                     
                 },
                 {
                     targets: 2,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.account_holder + "</span>";
+                        return '<span class="text-heading">' + a.account_type + "</span>";
                     }
                 },
                 {
                     targets: 3,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.account_no + "</span>";
+                        return '<span class="text-heading">' + a.parent_account_id + "</span>";
                     }
                 },
-                {
-                    targets: 4,
-                    render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.initial_balance + "</span>";
-                    }
-                },
-                {
-                    targets: 5,
-                    render: function(t, e, a, s) {
-                        a = a.status;
-                        var status_bg;
-                        var status_title;
-                        if (a == 1) {
-                            status_title="Active"
-                            status_bg='bg-label-success';
-                        } else if (a == 2) {
-                            status_title="Pending"
-                                   status_bg='bg-label-warning';
-                        } else if (a == 0) {
-                            status_title="Inactive"
-                            status_bg='bg-label-secondary';
-                        }
-                        return '<span class="badge ' + status_bg + '" text-capitalized>' +status_title+ "</span>";
-                    }
-                },
+               
+                
                 {
                     targets: -1,
                     title: "Actions",
@@ -201,12 +185,10 @@ $(function() {
                 }],
             },
             {
-                text: '<i class="ti ti-plus ti-xs me-0 me-sm-2"></i><span class="d-none d-sm-inline-block">Add New Scheme</span>',
+                text: '<i class="ti ti-plus ti-xs me-0 me-sm-2"></i><span class="d-none d-sm-inline-block">Add New Account</span>',
                 className: "add-new btn btn-primary mb-6 mb-md-0 waves-effect waves-light",
                 attr: {
-                    onclick: "window.location.href='/banks/create'",
-                    "data-bs-toggle": "modal", 
-                    "data-bs-target": "#addUser"
+                    onclick: "window.location.href='/chartsofaccount/create'"
                 },
                 init: function (e, a, t) {
                     $(a).removeClass("btn-secondary");

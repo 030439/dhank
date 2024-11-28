@@ -14,7 +14,7 @@ class PermissionsTableSeeder extends Seeder
     {
         // Define permissions
         $permissions = [
-            
+
             ['name' => 'user.read', 'guard_name' => 'web'],
             ['name' => 'user.write', 'guard_name' => 'web'],
             ['name' => 'user.create', 'guard_name' => 'web'],
@@ -79,6 +79,12 @@ class PermissionsTableSeeder extends Seeder
             ['name' => 'cash.create', 'guard_name' => 'web'],
             ['name' => 'cash.delete', 'guard_name' => 'web'],
             ['name' => 'cash.list', 'guard_name' => 'web'],
+            //charts of account
+            ['name' => 'charts.read', 'guard_name' => 'web'],
+            ['name' => 'charts.write', 'guard_name' => 'web'],
+            ['name' => 'charts.create', 'guard_name' => 'web'],
+            ['name' => 'charts.delete', 'guard_name' => 'web'],
+            ['name' => 'charts.index', 'guard_name' => 'web'],
             
         ];
 

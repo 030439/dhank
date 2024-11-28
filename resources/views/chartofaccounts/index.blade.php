@@ -1,6 +1,6 @@
 @extends('layout.app')
-<?php $breadCrumb='Banks / <span class="text-primary">List</span></i>'?>
-@section('title', 'Banks list')
+<?php $breadCrumb='Charts of Account / <span class="text-primary">List</span></i>'?>
+@section('title', 'Chart of account  list')
 @section('content')
 <div class="content-wrapper">
 
@@ -16,16 +16,7 @@
         <div class="card-datatable table-responsive">
                 <table class="datatables-users table dataTable no-footer collapsed">
                   <thead class="border-top">
-                    <tr>
-                      <th> Bank</th>
-                      <th>Branch</th>
-                      <th>Account-Holder</th>
-                      <th>Account-No</th>
-                      <th>Initial-Balance</th>
-                      <th>Status</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
+                   
                 </table>
               </div>
             </div>
@@ -61,7 +52,7 @@
     <script src="../../assets/js/main.js"></script>
     <!-- Page JS -->
     <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
-    <script src="../../assets/js/app-bank-list.js"></script>
+    <script src="../../assets/js/custom.js"></script>
     <script src="../../assets/js/chartsofaccount.js"></script>
 @endsection
           

@@ -11,6 +11,9 @@ use App\Http\Controllers\BankController;
 use App\Http\Controllers\SchemeController;
 use App\Http\Controllers\AlloteController;
 use App\Http\Controllers\AccountController;
+
+
+use App\Http\Controllers\ChartOfAccount;
 use App\Http\Controllers\LogController;
 /*
 |--------------------------------------------------------------------------
@@ -92,6 +95,13 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
+    Route::controller(ChartOfAccount::class)
+        ->prefix('charts')
+        ->group(function(){
+            Route::get('list','index')->name('charts.index');
+            Route::get('create','create');
+    });
+
     Route::controller(BankController::class)
         ->prefix('banks')
         ->group(function(){

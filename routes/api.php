@@ -28,9 +28,9 @@ Route::middleware(['auth:sanctum','access'])->group(function () {
     Route::controller(BankController::class)
     ->prefix('chartsofaccount')
     ->group(function(){
-        Route::post('listing','listing')->name('bank.read');
-        Route::post('store','store')->name('bank.create');
-        Route::post('delete','destroy')->name('bank.delete');
+        Route::post('listing','listing')->name('charts.read');
+        Route::post('store','store')->name('charts.create');
+        Route::post('delete','destroy')->name('charts.delete');
     });
 
 
