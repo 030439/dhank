@@ -133,15 +133,15 @@ class ChartsOfAccountService
             $newCode = $parentCode  ? "$parentCode-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT)
                                     : "$prefix-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT);
     
-            Account::create([
+            $newAccount=Account::create([
                 'name' => $validated['name'],
                 'code' => $newCode,
                 'type' => $validated['type'],
                 'parent_id' => $validated['parent_id'],
                 'opening_balance' => $validated['opening_balance'],
             ]);
-
-            logAction('Chart of acccount Created ', );
+            $lastInsertedId = $newAccount->id;
+            logAction('Chart of acccount Created ', $lastInsertedId);
             DB::commit();
             
         
@@ -150,8 +150,6 @@ class ChartsOfAccountService
                 'message' => 'Chart of Account Created created successfully!',
                 'success' => true
             ]);
-    
-            return redirect()->route('chartofaccounts.index')->with('success', 'Account created successfully');
         } catch (\Exception $e) {
             DB::rollBack();
             \Log::error('Error creating account: ' . $e->getMessage());
