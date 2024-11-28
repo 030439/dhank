@@ -3,12 +3,12 @@
 namespace App\Repositories;
 
 use App\Models\Post;
-
-class PostRepository
+use QueryTrait;
+class ChartsOFAccountRepository
 {
     public function all()
     {
-        return Post::paginate(10); // Paginated data
+        
     }
 
     public function find($id)
