@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UsersController;
 use App\Http\Controllers\RolePermissionController;
 use App\Http\Controllers\ChartOfAccount;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 
 /*
@@ -27,6 +28,12 @@ Route::middleware(['auth:sanctum','access'])->group(function () {
         Route::post('listing','listing')->name('charts.read');
         Route::post('store','store')->name('charts.create');
         Route::post('delete','destroy')->name('charts.delete');
+    });
+    Route::controller(ContactController::class)
+    ->prefix('contacts')
+    ->group(function(){
+        Route::post('store','store')->name('contacts.create');
+        Route::post('type/store','TypeStore')->name('contactsType.create');
     });
 
 

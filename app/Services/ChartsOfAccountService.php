@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
 use App\Models\ChartsOfAccount;
+use App\Models\ContactType;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
@@ -90,6 +91,22 @@ class ChartsOfAccountService
             'acccounts' => $accounts
         ]);
     }
+    public function parentAccountType(){
+        $id=$this->request->input('id');
+        $parentAccounts = ChartsOfAccount::where('account_type','=',$id)->get();
+
+        $accounts=$parentAccounts->map(function ($parentAccount) {
+            return [
+                'value' => $parentAccount->account_id, // assuming 'id' is a unique identifier
+                'label' => $parentAccount->account_name // assuming 'name' holds the display name
+            ];
+        });
+        return response()->json([
+            'success' => true,
+            'acccounts' => $accounts
+        ]);
+    }
+
     public function store()
     {   
         $validate = Validator::make($this->request->all(), [
@@ -157,6 +174,62 @@ class ChartsOfAccountService
                 'success' => false
             ]);
         }
+    }
+
+    public function TypeStore(){
+        $validate = Validator::make($this->request->all(), [
+            'name' => 'required',
+            'chart_of_account_id' => 'required|numeric',
+        ]);
+
+        if ($validate->fails()) {
+            // Format the error messages as a single string with line breaks
+            $errorMessages = implode("\n", $validate->errors()->all());
+        
+            return response()->json([
+                'success' => false,
+                'message' => "\n" . $errorMessages
+            ], 422); // Unprocessable Entity
+        }
+
+        DB::beginTransaction();
+    
+        try {
+    
+    
+            $newAccount=ContactType::create([
+                'name' => $this->request->input('name'),
+                'chart_of_account_id' => $this->request->input('chart_of_account_id'),
+            ]);
+            $lastInsertedId = $newAccount->id;
+            logAction('Contact Type  Created ', $lastInsertedId);
+            DB::commit();
+            // Success response
+            return response()->json([
+                'message' => 'Contact created successfully!',
+                'success' => true
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            \Log::error('Error creating account: ' . $e->getMessage());
+            return response()->json([
+                'message' =>  $e->getMessage(),
+                'success' => false
+            ]);
+        }
+
+
+
+
+    }
+    public function ContactTypes(){
+        return ContactType::select('id', 'name')->get()->map(function ($contactType) {
+            return [
+                'id' => $contactType->id,
+                'name' => $contactType->name,
+            ];
+        });
+        
     }
 
    

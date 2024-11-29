@@ -26,7 +26,7 @@ function confirmForm(event) {
         // Create a new FormData object from the form
         const formData = new FormData(document.getElementById("bankform"));
 
-        fetch("/api/chartsofaccount/store", {
+        fetch("/api/contacts/type/store", {
             method: "POST",
             body: formData,
             headers: {
@@ -100,7 +100,7 @@ $('#accountType').on('change', function () {
 function parentAccount(id) {
     $.ajax({
         method: "POST",
-        url: "/charts-of-account/parent-account-for-type/"+id,
+        url: "/contacts/parent-account-for-type/"+id,
         data:{id:id},
         headers: {
             "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers

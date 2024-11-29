@@ -1,0 +1,40 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('contacts', function (Blueprint $table) {
+            $table->id();
+            $table->unsignedBigInteger('type'); 
+            $table->string('name'); 
+            $table->string('phone'); 
+            $table->string('address'); 
+            $table->integer('cnic')->nullable(); 
+            $table->string('comapny_name')->nullable(); 
+            $table->integer('opening_balance'); 
+            $table->string('opening_balance_type'); 
+            $table->timestamps();
+            //feorign id type for connection with contact type table
+            $table->foreign('type')
+            ->references('id')
+            ->on('contact_type')
+            ->onDelete('cascade'); 
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('contacts');
+    }
+};

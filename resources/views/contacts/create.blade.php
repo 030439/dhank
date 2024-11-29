@@ -1,6 +1,6 @@
 @extends('layout.app')
-<?php $breadCrumb='Banks / <span class="text-primary">create</span></i>'?>
-@section('title', 'create bank')
+<?php $breadCrumb='Contact / <span class="text-primary">create</span></i>'?>
+@section('title', 'contact create')
 @section('content')
 <div class="content-wrapper">
 
@@ -17,33 +17,34 @@
 
             <form id="bankform" class="row g-6" onSubmit="return false">
               <div class="col-12">
-                <h6>1. Account Details</h6>
+                <h6> Contact Details</h6>
                 <hr class="mt-0" />
               </div>
               <div class="col-md-4">
-                <label class="form-label" for="account-name">Account Name</label>
-                <input type="text" id="account-name" class="form-control" placeholder="Bank name" name="account_name" />
-              </div>
-                <div class="col-md-4">
-                    <label for="accountType" class="form-label">Account Type </label>
-                        <div class="dropdown bootstrap-select w-100 dropup">
-                            <select id="accountType" name="account_type" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
-                            <option selectd >Select</option>
-                                @if($types)
-                                @foreach($types as $type)
-                                <option value="{{$type}}">{{$type}}</option>
-                                @endforeach
-                                @endif
-                            </select>
-                        </div>
-                </div>
-                <div class="col-md-4">
-                    <label for="parent-account" class="form-label">Parent Account</label>                   
-                    <select id="SelExample"  name="parent_account_id">
-                      <option value="0">Delhi</option>
-                      <option value="1">Hyderabad</option>
+                <label for="accountType" class="form-label">Account Type </label>
+                <div class="dropdown bootstrap-select w-100 dropup">
+                    <select id="accountType" name="type" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                    <option selectd >Select</option>
+                        @if($types)
+                        @foreach($types as $type)
+                        <option value="{{$type['id']}}">{{$type['name']}}</option>
+                        @endforeach
+                        @endif
                     </select>
                 </div>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="account-name"> Name</label>
+                <input type="text" id="account-name" class="form-control" placeholder="name" name="name" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="account-name"> Phone</label>
+                <input type="text" id="account-name" class="form-control" placeholder="00000-0000-000" name="phone" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="account-name"> CNIC</label>
+                <input type="text" id="account-name" class="form-control" placeholder="1111-000000-0000" name="cnic" />
+              </div>
                 <div class="col-md-4">
                     <label for="balance-type" class="form-label">Balance Type </label>
                     <div class="dropdown bootstrap-select w-100 dropup">
@@ -55,7 +56,7 @@
                 </div>
                 
               <div class="col-md-4">
-                <label class="form-label" for="initial-balance">Initial Balance</label>
+                <label class="form-label" for="initial-balance">Oepning  Amount</label>
                 <input type="number" id="initial-balance" class="form-control" placeholder="0000000000" name="opening_balance" />
               </div>
 
@@ -94,7 +95,7 @@
         <script src="../../assets/js/forms-tagify.js"></script>
         <script src="../../assets/js/forms-typeahead.js"></script>
         <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
-        <script src="../../assets/js/app-add-coa.js"></script>
+        <script src="../../assets/js/add-contact.js"></script>
         <script>
           $(document).ready(function(){ 
             // Initialize select2

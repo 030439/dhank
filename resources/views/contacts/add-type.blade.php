@@ -22,7 +22,7 @@
               </div>
               <div class="col-md-4">
                 <label class="form-label" for="account-name"> Name</label>
-                <input type="text" id="account-name" class="form-control" placeholder="Bank name" name="name" />
+                <input type="text" id="account-name" class="form-control" placeholder="Contact Type" name="name" />
               </div>
                 <div class="col-md-4">
                     <label for="accountType" class="form-label">Account Type </label>
@@ -38,26 +38,10 @@
                         </div>
                 </div>
                 <div class="col-md-4">
-                    <label for="parent-account" class="form-label">Parent Account</label>                   
-                    <select id="SelExample"  name="parent_account_id">
-                      <option value="0">Delhi</option>
-                      <option value="1">Hyderabad</option>
+                    <label for="parent-account" class="form-label"> Account</label>                   
+                    <select id="SelExample"  name="chart_of_account_id">
                     </select>
                 </div>
-                <div class="col-md-4">
-                    <label for="balance-type" class="form-label">Balance Type </label>
-                    <div class="dropdown bootstrap-select w-100 dropup">
-                        <select id="balance-type" name="opening_balance_type" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
-                            <option data-tokens="credit">Credit</option>
-                            <option data-tokens="debit">Debit</option>
-                        </select>
-                    </div>
-                </div>
-                
-              <div class="col-md-4">
-                <label class="form-label" for="initial-balance">Initial Balance</label>
-                <input type="number" id="initial-balance" class="form-control" placeholder="0000000000" name="opening_balance" />
-              </div>
 
               <div class="col-12">
                 <button type="submit" id="add-btn" name="submitButton" class="btn btn-primary">Submit</button>
