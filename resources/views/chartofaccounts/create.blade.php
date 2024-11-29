@@ -40,8 +40,6 @@
                 <div class="col-md-4">
                     <label for="parent-account" class="form-label">Parent Account</label>                   
                     <select id="SelExample"  name="parent_account_id">
-                      <option value="0">Delhi</option>
-                      <option value="1">Hyderabad</option>
                     </select>
                 </div>
                 <div class="col-md-4">

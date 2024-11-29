@@ -21,8 +21,17 @@ class ContactController extends Controller
         return ($result);
     }
     public function create(){
-        return view('contacts.create');
+        $types = ['asset'=>'asset','liability'=>'liability','equity'=>'equity','revenue'=>'revenue','expense'=>'expense'];
+        return view('contacts.create', compact('types'));
     }
+    public function addtype(){
+        $types = ['asset'=>'asset','liability'=>'liability','equity'=>'equity','revenue'=>'revenue','expense'=>'expense'];
+        return view('contacts.create', compact('types'));
+    }
+    public function type(){
+        return view('contacts.type');
+    }
+
     public function parentAccount(){
         $result = $this->chartsofaccountservice->parentAccount();
         return ($result);

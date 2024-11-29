@@ -62,11 +62,12 @@ class PermissionsTableSeeder extends Seeder
             ['name' => 'account-head.write', 'guard_name' => 'web'],
             ['name' => 'account-head.create', 'guard_name' => 'web'],
             ['name' => 'account-head.delete', 'guard_name' => 'web'],
-
-            ['name' => 'invoice.read', 'guard_name' => 'web'],
-            ['name' => 'invoice.write', 'guard_name' => 'web'],
-            ['name' => 'invoice.create', 'guard_name' => 'web'],
-            ['name' => 'invoice.delete', 'guard_name' => 'web'],
+            
+            ['name' => 'contactsType.index', 'guard_name' => 'web'],
+            ['name' => 'contactsType.read', 'guard_name' => 'web'],
+            ['name' => 'contactsType.write', 'guard_name' => 'web'],
+            ['name' => 'contactsType.create', 'guard_name' => 'web'],
+            ['name' => 'contactsType.delete', 'guard_name' => 'web'],
 
             ['name' => 'permissions.read', 'guard_name' => 'web'],
             ['name' => 'permissions.write', 'guard_name' => 'web'],
