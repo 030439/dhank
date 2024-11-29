@@ -24,7 +24,6 @@ $(function() {
         t = n.DataTable({
             processing: true,
             serverSide: true,
-            responsive: true,
             scrollX: true,
             pageLength: 10,
             ajax: {
@@ -36,23 +35,23 @@ $(function() {
                 dataSrc: "data" // Server response should contain the "data" key for rows
             },
             columns: [   // Map to 'name' in the returned JSON
-                { data: 'id',title:"account_code" },       // Map to 'id' in the returned JSON
-                { data: 'id',title:"account_name" },     // Map to 'name' in the returned JSON
-                { data: 'id',title:"account_type" },       // Map to 'id' in the returned JSON
-                { data: 'id',title:"parent_account_id" },  
-                { data: 'id',title:"actions" },    
+                { data: 'account_id',title:"code" },       // Map to 'id' in the returned JSON
+                { data: 'account_id',title:"name" },     // Map to 'name' in the returned JSON
+                { data: 'account_id',title:"type" },       // Map to 'id' in the returned JSON
+                { data: 'account_id',title:"parent" }, 
+                { data: 'account_id',title:"opening" },  
+                { data: 'account_id',title:"balance" },  
+                { data: 'account_id',title:"actions" },    
             ],
             columnDefs: [
                
 
                 {
                     targets: 0,
-                    responsivePriority: 4,
                     render: function(t, e, a, s) {
-                        var n = a.account_code
-                        return '<div class="d-flex justify-content-start align-items-center user-name">' +
-                            '<div class="d-flex flex-column"><a href="' + r + '" class="text-heading text-truncate"><span class="fw-medium">' + n + "</span></a></div></div>";
+                        return '<span class="text-heading">' + a.account_code + "</span>";
                     }
+                    
                 },
                 {
                     targets: 1,
@@ -70,7 +69,26 @@ $(function() {
                 {
                     targets: 3,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.parent_account_id + "</span>";
+                        var parent;
+                        if(a.parent_account_id=""){
+                            parent=a.parent_account_id;
+                        }
+                        else{
+                            parent="-";
+                        }
+                        return '<span class="text-heading">' + parent + "</span>";
+                    }
+                },
+                {
+                    targets: 4,
+                    render: function(t, e, a, s) {
+                        return '<span class="text-heading">' + a.opening_balance + "</span>";
+                    }
+                },
+                {
+                    targets: 5,
+                    render: function(t, e, a, s) {
+                        return '<span class="text-heading">' + a.opening_balance_type + "</span>";
                     }
                 },
                

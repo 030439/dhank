@@ -11,7 +11,7 @@ trait QueryTrait
         array $conditions = [],
         array $filters = [],
         array $joins = [],
-        string $orderColumn = 'id',
+        string $orderColumn ,
         string $orderDirection = 'asc',
         array $groupBy = [],
         array $having = [],

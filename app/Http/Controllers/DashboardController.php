@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 use App\Services\UsersService;
-use App\Services\SchemeService;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\BulkDataImport;
 use Illuminate\Support\Facades\Validator;
@@ -16,13 +15,10 @@ class DashboardController extends Controller
         $this->usersService = $usersService;
     }
 
-    public function index(SchemeService $schemeservice)
+    public function index()
     {   
-        $groupedPlots = $schemeservice->allotedPlotListing();
-        $totalPlotsSchemeWise = $schemeservice->totalPlotsSchemeWise();
-        $expensesByHeads = $schemeservice->totalExpenseHeadWise();
-        $totalPaymentsByAllote = $schemeservice->totalPaymentsByAllote();
-        return view('dashboard.index', compact('groupedPlots','totalPlotsSchemeWise','expensesByHeads','totalPaymentsByAllote'));
+        
+        return view('dashboard.index');
     }
     public function bulk(Request $request){
         $validator = Validator::make($request->all(), [

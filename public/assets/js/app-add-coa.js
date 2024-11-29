@@ -35,7 +35,12 @@ function confirmForm(event) {
         })
         .then(response => {
             if (!response.ok) {
-                throw new Error("Network response was not ok");
+                Swal.close(); // Close the loading dialog
+            
+                Swal.fire({
+                    icon: 'error',
+                    text: response,
+                });
             }
             return response.json(); // Assuming JSON response
         })
@@ -53,7 +58,7 @@ function confirmForm(event) {
 
                 // Redirect after success
                 setTimeout(function() {
-                    window.location.href = "/banks/list";
+                     window.location.href = "/charts-of-account/list";
                 }, 2000); 
             } else {
                 Swal.fire({
@@ -66,7 +71,6 @@ function confirmForm(event) {
         .catch(error => {
             Swal.close(); // Close the loading dialog
             
-            console.error("Error:", error);
             Swal.fire({
                 icon: 'error',
                 text: error,
@@ -74,6 +78,19 @@ function confirmForm(event) {
         });
     }, 1000); // Delay of 1 second (1000 milliseconds)
 }
+
+function populateDropdown(selectId, items) {
+    const selectElement = document.getElementById(selectId);
+    selectElement.innerHTML = "<option value=''>Select</option>"; // Reset options
+
+    items.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.value;
+        option.textContent = item.label;
+        selectElement.appendChild(option);
+    });
+}
+
 
 $('#accountType').on('change', function () {
     const selectedOption = $(this).val();
@@ -90,7 +107,7 @@ function parentAccount(id) {
         },
         success: function(data) {
             if (data.success) {
-                populateDropdown("parent-account", data.parentAccount);
+                populateDropdown("SelExample", data.acccounts);
             } else {
                 showToast("Error: " + data.message, "danger");
             }
@@ -106,17 +123,6 @@ function parentAccount(id) {
     });
 }
 
-function populateDropdown(selectId, items) {
-    const selectElement = document.getElementById(selectId);
-    selectElement.innerHTML = "<option value=''>Select</option>"; // Reset options
-
-    items.forEach(item => {
-        const option = document.createElement("option");
-        option.value = item.value;
-        option.textContent = item.label;
-        selectElement.appendChild(option);
-    });
-}
 
 
 

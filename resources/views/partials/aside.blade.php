@@ -67,19 +67,7 @@
       </ul>
     </li>
     <!-- allote -->
-    <li class="menu-item  ">
-      <a href="javascript:void(0);" class="menu-link menu-toggle">
-        <i class="menu-icon tf-icons ti ti-id"></i>
-        <div >Alloties</div>
-      </a>
-      <ul class="menu-sub">
-        <li class="menu-item ">
-          <a href="{{ route('allote.index') }}" class="menu-link">
-            <div data-i18n="List">List</div>
-          </a>
-        </li>
-      </ul>
-    </li>
+  
 
     <!-- plot setup  -->
     <li class="menu-header small">
@@ -103,33 +91,24 @@
           </a>
           <ul class="menu-sub">
             <li class="menu-item">
-              <a href="{{ route('plot.size') }}" class="menu-link">
+              <a  class="menu-link">
                 <div>Plot size</div>
-              </a>
-            </li>
-            <li class="menu-item">
-              <a href="{{ route('plot.location') }}" class="menu-link">
-                <div>Location</div>
-              </a>
-            </li>
-            <li class="menu-item">
-              <a href="{{ route('plot.installments') }}" class="menu-link">
-                <div>Installments & Mid Payments</div>
               </a>
             </li>
           </ul>
         </li>
       </ul>
     </li>
+
     <li class="menu-item" style="">
       <a href="javascript:void(0);" class="menu-link menu-toggle">
         <i class="menu-icon tf-icons ti ti-map"></i>
-        <div>Plots</div>
+        <div>Contacts</div>
       </a>
       <ul class="menu-sub">
         <li class="menu-item">
-              <a href="{{ route('allotment.form') }}" class="menu-link">
-                <div>Plot Allotment</div>
+              <a href="{{ route('contacts.index') }}" class="menu-link">
+                <div>Contacts </div>
               </a>
             </li>
 
@@ -139,94 +118,22 @@
           </a>
           <ul class="menu-sub">
             <li class="menu-item">
-              <a href="{{ route('plot.size') }}" class="menu-link">
+              <a  class="menu-link">
                 <div>Plot size</div>
-              </a>
-            </li>
-            <li class="menu-item">
-              <a href="{{ route('plot.location') }}" class="menu-link">
-                <div>Location</div>
-              </a>
-            </li>
-            <li class="menu-item">
-              <a href="{{ route('plot.installments') }}" class="menu-link">
-                <div>Installments & Mid Payments</div>
               </a>
             </li>
           </ul>
         </li>
       </ul>
     </li>
-    <!-- Scheme  -->
-    <li class="menu-item" style="">
-      <a href="javascript:void(0);" class="menu-link menu-toggle">
-        <i class="menu-icon tf-icons ti ti-color-swatch"></i>
-        <div>Schemes</div>
-      </a>
-      <ul class="menu-sub">
 
-        <li class="menu-item">
-              <a href="{{ route('scheme.index') }}" class="menu-link">
-                <div>Schemes List</div>
-              </a>
-            </li>
-            <li class="menu-item">
-              <a href="{{ route('scheme.plots') }}" class="menu-link">
-                <div>Scheme Plots</div>
-              </a>
-            </li>
-            <li class="menu-item">
-              <a href="{{ route('alloted.index') }}" class="menu-link">
-                <div>Alloted Plots</div>
-              </a>
-            </li>
-      </ul>
-    </li>
+   
+ 
     <li class="menu-header small">
       <span class="menu-header-text" >Finance</span>
     </li>
 
-    <li class="menu-item" style="">
-      <a href="javascript:void(0);" class="menu-link menu-toggle">
-        <i class="menu-icon tf-icons ti ti-file-dollar"></i>
-        <div>Finance</div>
-      </a>
-      <ul class="menu-sub">
-        <li class="menu-item">
-          <a href="{{ route('cashbook.read') }}" class="menu-link">
-            <div>Cash Book</div>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a href="{{ route('expense.show') }}" class="menu-link">
-            <div>Expenses</div>
-          </a>
-        </li>
-        <li class="menu-item">
-          <a href="{{ route('payments.show') }}" class="menu-link">
-            <div>Payments</div>
-          </a>
-        </li>
-
-        <li class="menu-item" style="">
-          <a href="javascript:void(0);" class="menu-link menu-toggle">
-            <div >Setup</div>
-          </a>
-          <ul class="menu-sub">
-            <li class="menu-item">
-              <a href="{{ route('account-head.read') }}" class="menu-link">
-                <div>Account Heads</div>
-              </a>
-            </li>
-            <li class="menu-item ">
-              <a href="{{ route('bank.index') }}" class="menu-link">
-                <div>Banks</div>
-              </a>
-            </li>
-          </ul>
-        </li>
-      </ul>
-    </li>
+   
     
   </ul>
   

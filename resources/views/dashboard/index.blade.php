@@ -13,15 +13,13 @@
       <div class="card-body">
         <div class="card-title">Schemes</div>
           <div class="row mb-5">
-            @if($totalPlotsSchemeWise)
-            @foreach($totalPlotsSchemeWise as $sp)
               <div class="col-lg-3 col-sm-6">
-                <a href="scheme-plots/{{$sp->sid}}">
+                <a href="scheme-plots/}">
                   <div class="card h-100">
                     <div class="card-body d-flex justify-content-between align-items-center">
                       <div class="card-title mb-0">
-                        <h5 class="mb-1 me-2">{{$sp->total_plots}}</h5>
-                        <p class="mb-0">{{$sp->scheme}}</p>
+                        <h5 class="mb-1 me-2"></h5>
+                        <p class="mb-0"></p>
                       </div>
                       <div class="card-icon">
                         <span class="badge bg-label-warning rounded p-2">
@@ -32,8 +30,6 @@
                   </div>
                 </a>
               </div>
-            @endforeach
-            @endif
           </div>
         </div>
      </div>
@@ -49,27 +45,23 @@
           </div>
           <div class="card-body">
             <ul class="p-0 m-0">
-              @if($expensesByHeads)
-              @foreach($expensesByHeads as $expense)
               <a href="/expense">
                 <li class="d-flex align-items-center mb-4 badge bg-label-gray p-2">
                 
                   <div class="d-flex w-100 flex-wrap align-items-center justify-content-between gap-2">
                     <div class="me-2">
                       <div class="d-flex align-items-center">
-                        <h6 class="mb-0 me-1">{{$expense->expense}}</h6>
+                        <h6 class="mb-0 me-1"></h6>
                       </div>
                     </div>
                     <div class="user-progress">
                       <p class="text-info fw-medium mb-0 d-flex align-items-center gap-1">
-                        {{$expense->total_amount}}
+                       
                       </p>
                     </div>
                   </div>
                 </li>
               </a>
-              @endforeach
-              @endif
             </ul>
           </div>
         </div>
@@ -83,29 +75,6 @@
             </div>
             <i class="menu-icon tf-icons ti ti-checkbox"></i>
           </div>
-          <div class="card-body">
-            <ul class="p-0 m-0">
-              @if($totalPaymentsByAllote)
-              @foreach($totalPaymentsByAllote as $ap)
-                <li class="d-flex align-items-center mb-4">
-                
-                  <div class="d-flex w-100 flex-wrap align-items-center badge bg-label-gray justify-content-between gap-2">
-                    <div class="me-2">
-                      <div class="d-flex align-items-center">
-                        <h6 class="mb-0 me-1">{{$ap->allote}}</h6>
-                      </div>
-                    </div>
-                    <div class="user-progress">
-                      <p class="text-info fw-medium mb-0 d-flex align-items-center gap-1">
-                        {{$ap->total_amount}}
-                      </p>
-                    </div>
-                  </div>
-                </li>
-              @endforeach
-              @endif
-            </ul>
-          </div>
         </div>
       </div>
       <div class="col-xxl-3 col-md-4">
@@ -117,29 +86,7 @@
             </div>
             <i class="menu-icon tf-icons ti ti-file-description"></i>
           </div>
-          <div class="card-body">
-            <ul class="p-0 m-0">
-              @if($totalPaymentsByAllote)
-              @foreach($totalPaymentsByAllote as $ap)
-                <li class="d-flex align-items-center mb-4">
-                
-                  <div class="d-flex w-100 badge bg-label-gray flex-wrap align-items-center justify-content-between gap-2">
-                    <div class="me-2">
-                      <div class="d-flex align-items-center">
-                        <h6 class="mb-0 me-1">{{$ap->allote}}</h6>
-                      </div>
-                    </div>
-                    <div class="user-progress">
-                      <p class="text-info fw-medium mb-0 d-flex align-items-center gap-1">
-                        {{$ap->total_amount}}
-                      </p>
-                    </div>
-                  </div>
-                </li>
-              @endforeach
-              @endif
-            </ul>
-          </div>
+        
         </div>
       </div>
     </div>

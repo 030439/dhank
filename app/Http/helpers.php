@@ -2,6 +2,7 @@
 use App\Models\Log;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Request;
+use Illuminate\Support\Optional;
 if (!function_exists('apiResponse')) {
     function apiResponse(bool $success, string $message, $data = null, int $statusCode = 200)
     {
@@ -24,6 +25,14 @@ if (!function_exists('apiResponse')) {
                 'details' => $details,
                 'ip_address' => Request::ip(),
             ]);
+        }
+    }
+    function optional_($value = null, callable $callback = null)
+    {
+        if (is_null($callback)) {
+            return new Optional($value);
+        } elseif (! is_null($value)) {
+            return $callback($value);
         }
     }
 }

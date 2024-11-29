@@ -22,12 +22,12 @@
               </div>
               <div class="col-md-4">
                 <label class="form-label" for="account-name">Account Name</label>
-                <input type="text" id="account-name" class="form-control" placeholder="Bank name" name="bank" />
+                <input type="text" id="account-name" class="form-control" placeholder="Bank name" name="account_name" />
               </div>
                 <div class="col-md-4">
                     <label for="accountType" class="form-label">Account Type </label>
                         <div class="dropdown bootstrap-select w-100 dropup">
-                            <select id="accountType" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                            <select id="accountType" name="account_type" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
                             <option selectd >Select</option>
                                 @if($types)
                                 @foreach($types as $type)
@@ -38,17 +38,16 @@
                         </div>
                 </div>
                 <div class="col-md-4">
-                    <label for="parent-account" class="form-label">Parent Account</label>
-                    <div class="dropdown bootstrap-select w-100 dropup">
-                        <select id="parent-account" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
-                            
-                        </select>
-                    </div>
+                    <label for="parent-account" class="form-label">Parent Account</label>                   
+                    <select id="SelExample"  name="parent_account_id">
+                      <option value="0">Delhi</option>
+                      <option value="1">Hyderabad</option>
+                    </select>
                 </div>
                 <div class="col-md-4">
                     <label for="balance-type" class="form-label">Balance Type </label>
                     <div class="dropdown bootstrap-select w-100 dropup">
-                        <select id="balance-type" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                        <select id="balance-type" name="opening_balance_type" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
                             <option data-tokens="credit">Credit</option>
                             <option data-tokens="debit">Debit</option>
                         </select>
@@ -57,7 +56,7 @@
                 
               <div class="col-md-4">
                 <label class="form-label" for="initial-balance">Initial Balance</label>
-                <input type="number" id="initial-balance" class="form-control" placeholder="0000000000" name="initial_balance" />
+                <input type="number" id="initial-balance" class="form-control" placeholder="0000000000" name="opening_balance" />
               </div>
 
               <div class="col-12">
@@ -88,7 +87,7 @@
         <script src="../../assets/vendor/libs/bootstrap-select/bootstrap-select.js"></script>
         <script src="../../assets/vendor/libs/typeahead-js/typeahead.js"></script>
         <script src="../../assets/vendor/libs/bloodhound/bloodhound.js"></script>
-
+        <script src="../../assets/vendor/libs/sweetalert2/sweetalert2.js"></script>
         <script src="../../assets/js/main.js"></script>
 
         <script src="../../assets/js/forms-selects.js"></script>
@@ -96,4 +95,18 @@
         <script src="../../assets/js/forms-typeahead.js"></script>
         <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
         <script src="../../assets/js/app-add-coa.js"></script>
+        <script>
+          $(document).ready(function(){ 
+            // Initialize select2
+            $("#SelExample").select2();
+            $("#SelExample").select2("val", "4");
+            $('#SelExample option:selected').text('Vizag');
+            // Read selected option
+            $('#but_read').click(function(){
+              var username = $('#SelExample option:selected').text();
+              var userid = $('#SelExample').val();
+              $('#result').text("id : " + userid + ", name : " + username);
+            });
+            });
+        </script>
     @endsection 

@@ -13,9 +13,9 @@ class ChartsOfAccount extends Model
     protected $primaryKey = 'account_id';  // Agar custom primary key ho
 
     protected $fillable = [
-        'code',
-        'name',
-        'type',
+        'account_code',
+        'account_name',
+        'account_type',
         'opening_balance',
         'opening_balance_type',
         'parent_account_id',

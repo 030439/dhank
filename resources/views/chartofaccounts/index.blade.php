@@ -13,8 +13,8 @@
       <!-- Users List Table -->
       <div class="card">
         
-        <div class="card-datatable table-responsive">
-                <table class="datatables-users table dataTable no-footer collapsed">
+        <div class="card-datatable table- ">
+                <table class="datatables-users dt-select-table table dataTable no-footer dt-checkboxes-select" style="width: 1399px;">
                   <thead class="border-top">
                    
                 </table>
@@ -34,7 +34,6 @@
   <script src="../../assets/vendor/libs/node-waves/node-waves.js"></script>
   <script src="../../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
   <script src="../../assets/vendor/libs/hammer/hammer.js"></script>
-  <script src="../../assets/vendor/libs/i18n/i18n.js"></script>
   <script src="../../assets/vendor/libs/typeahead-js/typeahead.js"></script>
   <script src="../../assets/vendor/js/menu.js"></script>
     <!-- endbuild -->
@@ -42,17 +41,11 @@
   <script src="../../assets/vendor/libs/moment/moment.js"></script>
   <script src="../../assets/vendor/libs/datatables-bs5/datatables-bootstrap5.js"></script>
   <script src="../../assets/vendor/libs/select2/select2.js"></script>
-  <script src="../../assets/vendor/libs/%40form-validation/popular.js"></script>
-  <script src="../../assets/vendor/libs/%40form-validation/bootstrap5.js"></script>
-  <script src="../../assets/vendor/libs/%40form-validation/auto-focus.js"></script>
-  <script src="../../assets/vendor/libs/cleavejs/cleave.js"></script>
-  <script src="../../assets/vendor/libs/cleavejs/cleave-phone.js"></script>
    <script src="../../assets/vendor/libs/sweetalert2/sweetalert2.js"></script>
     <!-- Main JS -->
     <script src="../../assets/js/main.js"></script>
     <!-- Page JS -->
     <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
-    <script src="../../assets/js/custom.js"></script>
     <script src="../../assets/js/chartsofaccount.js"></script>
 @endsection
           

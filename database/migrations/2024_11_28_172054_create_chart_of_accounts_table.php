@@ -13,10 +13,11 @@ return new class extends Migration
     {
         Schema::create('chart_of_accounts', function (Blueprint $table) {
             $table->integer('account_id');
-            
             $table->string('account_code')->nullable()->unique();  // Ensure this is unique
             $table->string('account_name');
             $table->string('account_type');
+            $table->integer('opening_balance');
+            $table->string('opening_balance_type');
             $table->integer('parent_account_id')->nullable(); // Ensure matching data type and allow null
             $table->timestamps();
             $table->softDeletes();

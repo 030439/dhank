@@ -30,7 +30,7 @@ class ChartsOfAccountService
         $perPage = $this->request->input('length', 10);
         $page = $this->request->input('page', 1);
         $joins = $this->request->input('joins', []);
-        $orderColumn = $this->request->input('orderColumn', 'id');
+        $orderColumn = $this->request->input('orderColumn', 'account_id');
         $orderDirection = $this->request->input('orderDirection', 'asc');
         $groupBy = $this->request->input('groupBy', []);
         $having = $this->request->input('having', []);
@@ -46,7 +46,7 @@ class ChartsOfAccountService
             $filters['account_code'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
             $filters['account_name'] = '%' . $searchValue . '%';
             $filters['account_type'] = '%' . $searchValue . '%';
-            $filters['created_at'] = '%' . $searchValue . '%';
+            $filters['opening_balance_type'] = '%' . $searchValue . '%';
         }
 
         // Fetch the records using QueryTrait's fetchRecords method
@@ -81,7 +81,7 @@ class ChartsOfAccountService
 
         $accounts=$parentAccounts->map(function ($parentAccount) {
             return [
-                'value' => $parentAccount->id, // assuming 'id' is a unique identifier
+                'value' => $parentAccount->account_id, // assuming 'id' is a unique identifier
                 'label' => $parentAccount->account_name // assuming 'name' holds the display name
             ];
         });
@@ -92,36 +92,37 @@ class ChartsOfAccountService
     }
     public function store()
     {   
-        $validator = Validator::make($this->request->all(), [
-            'name' => 'required',
-            'type' => 'required|in:asset,liability,equity,income,expense',
-            'parent_id' => 'nullable',
+        $validate = Validator::make($this->request->all(), [
+            'account_name' => 'required',
+            'account_type' => 'required|in:asset,liability,equity,income,expense',
+            'parent_account_id' => 'nullable',
             'opening_balance' => 'required|numeric',
+            'opening_balance_type' => 'required',
         ]);
 
-        if ($validator->fails()) {
+        if ($validate->fails()) {
             // Format the error messages as a single string with line breaks
-            $errorMessages = implode("\n", $validator->errors()->all());
+            $errorMessages = implode("\n", $validate->errors()->all());
         
             return response()->json([
                 'success' => false,
                 'message' => "\n" . $errorMessages
             ], 422); // Unprocessable Entity
         }
-
+        $validator = $validate->validated();
       
         $startingCodes = ['asset' => '01', 'liability' => '02', 'equity' => '03', 'income' => '04', 'expense' => '05'];
-    
+
         DB::beginTransaction();
     
         try {
-            $prefix = $startingCodes[$validated['type']];
-            $parentCode = optional(Account::find($validated['parent_id']))->code;
+            $prefix = $startingCodes[$validator['account_type']];
+            $parentCode = optional_(ChartsOfAccount::find($validator['parent_account_id']))->account_code;
     
-            $latestCode = Account::where('parent_id', $validated['parent_id'] ?? null)
-                ->where('code', 'like', $parentCode ? "$parentCode-%" : "$prefix-%")
-                ->orderBy('code', 'desc')
-                ->value('code');
+            $latestCode = ChartsOfAccount::where('parent_account_id', $validator['parent_account_id'] ?? null)
+                ->where('account_code', 'like', $parentCode ? "$parentCode-%" : "$prefix-%")
+                ->orderBy('account_code', 'desc')
+                ->value('account_code');
     
             $newNumber = $latestCode
                 ? (int)substr($latestCode, strrpos($latestCode, '-') + 1) + 1
@@ -130,12 +131,13 @@ class ChartsOfAccountService
             $newCode = $parentCode  ? "$parentCode-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT)
                                     : "$prefix-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT);
     
-            $newAccount=Account::create([
-                'name' => $validated['name'],
-                'code' => $newCode,
-                'type' => $validated['type'],
-                'parent_id' => $validated['parent_id'],
-                'opening_balance' => $validated['opening_balance'],
+            $newAccount=ChartsOfAccount::create([
+                'account_name' => $validator['account_name'],
+                'account_code' => $newCode,
+                'account_type' => $validator['account_type'],
+                'parent_account_id' => $validator['parent_account_id'],
+                'opening_balance_type' => $validator['opening_balance_type'],
+                'opening_balance' => $validator['opening_balance'],
             ]);
             $lastInsertedId = $newAccount->id;
             logAction('Chart of acccount Created ', $lastInsertedId);
