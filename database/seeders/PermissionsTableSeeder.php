@@ -25,43 +25,13 @@ class PermissionsTableSeeder extends Seeder
             ['name' => 'roles.create', 'guard_name' => 'web'],
             ['name' => 'roles.delete', 'guard_name' => 'web'],
 
-            ['name' => 'api.read', 'guard_name' => 'web'],
-            ['name' => 'api.write', 'guard_name' => 'web'],
-            ['name' => 'api.create', 'guard_name' => 'web'],
-            ['name' => 'api.delete', 'guard_name' => 'web'],
-
-            ['name' => 'payroll.read', 'guard_name' => 'web'],
-            ['name' => 'payroll.write', 'guard_name' => 'web'],
-            ['name' => 'payroll.create', 'guard_name' => 'web'],
-            ['name' => 'payroll.delete', 'guard_name' => 'web'],
+            ['name' => 'unit.read', 'guard_name' => 'web'],
+            ['name' => 'unit.write', 'guard_name' => 'web'],
+            ['name' => 'unit.create', 'guard_name' => 'web'],
+            ['name' => 'unit.delete', 'guard_name' => 'web'],
 
          
-            
 
-            ['name' => 'bank.read', 'guard_name' => 'web'],
-            ['name' => 'bank.write', 'guard_name' => 'web'],
-            ['name' => 'bank.create', 'guard_name' => 'web'],
-            ['name' => 'bank.delete', 'guard_name' => 'web'],
-
-            ['name' => 'payment.read', 'guard_name' => 'web'],
-            ['name' => 'payment.write', 'guard_name' => 'web'],
-            ['name' => 'payment.create', 'guard_name' => 'web'],
-            ['name' => 'payment.delete', 'guard_name' => 'web'],
-
-            ['name' => 'voucher.read', 'guard_name' => 'web'],
-            ['name' => 'voucher.write', 'guard_name' => 'web'],
-            ['name' => 'voucher.create', 'guard_name' => 'web'],
-            ['name' => 'voucher.delete', 'guard_name' => 'web'],
-
-            ['name' => 'ledger.read', 'guard_name' => 'web'],
-            ['name' => 'ledger.write', 'guard_name' => 'web'],
-            ['name' => 'ledger.create', 'guard_name' => 'web'],
-            ['name' => 'ledger.delete', 'guard_name' => 'web'],
-
-            ['name' => 'account-head.read', 'guard_name' => 'web'],
-            ['name' => 'account-head.write', 'guard_name' => 'web'],
-            ['name' => 'account-head.create', 'guard_name' => 'web'],
-            ['name' => 'account-head.delete', 'guard_name' => 'web'],
             
             ['name' => 'contactsType.index', 'guard_name' => 'web'],
             ['name' => 'contactsType.read', 'guard_name' => 'web'],

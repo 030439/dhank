@@ -4,14 +4,14 @@ namespace App\Services;
 
 use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
-use App\Models\ChartsOfAccount;
+use App\Models\Contact;
 use App\Models\ContactType;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Exception;
-class ChartsOfAccountService
+class ContactService
 {
     //
     use QueryTrait;
@@ -21,7 +21,7 @@ class ChartsOfAccountService
 
     public function __construct(Request $request)
     {
-        $this->table = 'chart_of_accounts'; // Define the table name for users
+        $this->table = 'contacts'; // Define the table name for users
         $this->request = $request; // Inject Request
     }
 
@@ -31,7 +31,7 @@ class ChartsOfAccountService
         $perPage = $this->request->input('length', 10);
         $page = $this->request->input('page', 1);
         $joins = $this->request->input('joins', []);
-        $orderColumn = $this->request->input('orderColumn', 'account_id');
+        $orderColumn = $this->request->input('orderColumn', 'id');
         $orderDirection = $this->request->input('orderDirection', 'asc');
         $groupBy = $this->request->input('groupBy', []);
         $having = $this->request->input('having', []);
@@ -39,21 +39,42 @@ class ChartsOfAccountService
         $draw=$this->request->get('draw');
         $searchValue = $this->request->get('search')['value']; // This is the value you want to search for
         
+        $columns = [
+            'contacts.id',
+            'contacts.name',
+            'contacts.phone',
+            'contacts.cnic',
+            'contacts.address',
+            'contacts.opening_balance',
+            'contacts.opening_balance_type',
+            'contact_type.name  as type',
+        ];
+        $joins = [
+            [
+                'table' => 'contact_type',
+                'first' => 'contacts.type',
+                'operator' => '=',
+                'second' => 'contact_type.id',
+                'type'=>'leftJoin'
+            ],
+        ];
         // Initialize an array for the conditions
         $filters = [];
 
         if (!empty($searchValue)) {
             // Using an associative array instead of a nested array
-            $filters['account_code'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
-            $filters['account_name'] = '%' . $searchValue . '%';
-            $filters['account_type'] = '%' . $searchValue . '%';
+            $filters['company_name'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
+            $filters['name'] = '%' . $searchValue . '%';
+            $filters['phone'] = '%' . $searchValue . '%';
+            $filters['cnic'] = '%' . $searchValue . '%';
             $filters['opening_balance_type'] = '%' . $searchValue . '%';
+            $filters['type'] = '%' . $searchValue . '%';
         }
 
         // Fetch the records using QueryTrait's fetchRecords method
         $result = $this->fetchRecords(
             $this->table,
-            $columns = ['*'],
+            $columns,
             $conditions = [],
             $filters,
             $joins,
@@ -91,6 +112,7 @@ class ChartsOfAccountService
             'acccounts' => $accounts
         ]);
     }
+
     public function parentAccountType(){
         $id=$this->request->input('id');
         $parentAccounts = ChartsOfAccount::where('account_type','=',$id)->get();
@@ -110,9 +132,11 @@ class ChartsOfAccountService
     public function store()
     {   
         $validate = Validator::make($this->request->all(), [
-            'account_name' => 'required',
-            'account_type' => 'required|in:asset,liability,equity,income,expense',
-            'parent_account_id' => 'nullable',
+            'type' => 'required|numeric',
+            'name' => 'required',
+            'phone' => 'required',
+            'address' => 'required',
+            'cnic' => 'nullable',
             'opening_balance' => 'required|numeric',
             'opening_balance_type' => 'required',
         ]);
@@ -127,43 +151,28 @@ class ChartsOfAccountService
             ], 422); // Unprocessable Entity
         }
         $validator = $validate->validated();
-      
-        $startingCodes = ['asset' => '01', 'liability' => '02', 'equity' => '03', 'income' => '04', 'expense' => '05'];
-
         DB::beginTransaction();
     
         try {
-            $prefix = $startingCodes[$validator['account_type']];
-            $parentCode = optional_(ChartsOfAccount::find($validator['parent_account_id']))->account_code;
-    
-            $latestCode = ChartsOfAccount::where('parent_account_id', $validator['parent_account_id'] ?? null)
-                ->where('account_code', 'like', $parentCode ? "$parentCode-%" : "$prefix-%")
-                ->orderBy('account_code', 'desc')
-                ->value('account_code');
-    
-            $newNumber = $latestCode
-                ? (int)substr($latestCode, strrpos($latestCode, '-') + 1) + 1
-                : 1;
-    
-            $newCode = $parentCode  ? "$parentCode-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT)
-                                    : "$prefix-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT);
-    
-            $newAccount=ChartsOfAccount::create([
-                'account_name' => $validator['account_name'],
-                'account_code' => $newCode,
-                'account_type' => $validator['account_type'],
-                'parent_account_id' => $validator['parent_account_id'],
-                'opening_balance_type' => $validator['opening_balance_type'],
-                'opening_balance' => $validator['opening_balance'],
+            $newAccount=Contact::create([
+                'type' => $this->request->input('type'),
+                'name' =>  $this->request->input('name'),
+                'phone' =>  $this->request->input('phone'),
+                'address' =>  $this->request->input('address'),
+                'cnic' =>  $this->request->input('cnic'),
+                'opening_balance' =>  $this->request->input('opening_balance'),
+                'opening_balance_type' => $this->request->input('opening_balance_type'),
+                'created_at' => now(),  // Add the current timestamp
+                'updated_at' => now(),
             ]);
             $lastInsertedId = $newAccount->id;
-            logAction('Chart of acccount Created ', $lastInsertedId);
+            logAction('Contact Created ', $lastInsertedId);
             DB::commit();
             
         
             // Success response
             return response()->json([
-                'message' => 'Chart of Account Created created successfully!',
+                'message' => 'Contact Created created successfully!',
                 'success' => true
             ]);
         } catch (\Exception $e) {
@@ -222,6 +231,7 @@ class ChartsOfAccountService
 
 
     }
+    
     public function ContactTypes(){
         return ContactType::select('id', 'name')->get()->map(function ($contactType) {
             return [

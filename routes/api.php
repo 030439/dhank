@@ -33,6 +33,7 @@ Route::middleware(['auth:sanctum','access'])->group(function () {
     ->prefix('contacts')
     ->group(function(){
         Route::post('store','store')->name('contacts.create');
+        Route::post('listing','listing')->name('contacts.read');
         Route::post('type/store','TypeStore')->name('contactsType.create');
     });
 

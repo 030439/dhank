@@ -27,7 +27,7 @@ $(function() {
             scrollX: true,
             pageLength: 10,
             ajax: {
-                url: "/api/chartsofaccount/listing",
+                url: "/api/contacts/listing",
                 headers: {
                     "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
                 },
@@ -35,48 +35,40 @@ $(function() {
                 dataSrc: "data" // Server response should contain the "data" key for rows
             },
             columns: [   // Map to 'name' in the returned JSON
-                { data: 'account_id',title:"code" },       // Map to 'id' in the returned JSON
-                { data: 'account_id',title:"name" },     // Map to 'name' in the returned JSON
-                { data: 'account_id',title:"type" },       // Map to 'id' in the returned JSON
-                { data: 'account_id',title:"parent" }, 
-                { data: 'account_id',title:"opening" },  
-                { data: 'account_id',title:"balance" },  
-                { data: 'account_id',title:"actions" },    
+                { data: 'id',title:"type" },       // Map to 'id' in the returned JSON
+                { data: 'id',title:"name" },     // Map to 'name' in the returned JSON
+                { data: 'id',title:"phone" },   
+                { data: 'id',title:"cnic" },  
+                { data: 'id',title:"opening_balance" },
+                { data: 'id',title:"balance_type" },
+                { data: 'id',title:"actions" },    
             ],
             columnDefs: [
-               
-
                 {
                     targets: 0,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.account_code + "</span>";
+                        return '<span class="text-heading">' + a.type + "</span>";
                     }
                     
                 },
                 {
                     targets: 1,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.account_name + "</span>";
+                        return '<span class="text-heading">' + a.name + "</span>";
                     }
                     
                 },
                 {
                     targets: 2,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.account_type + "</span>";
+                        return '<span class="text-heading">' + a.phone + "</span>";
                     }
                 },
+                
                 {
                     targets: 3,
                     render: function(t, e, a, s) {
-                        var parent;
-                        if(a.parent_account_id=""){
-                            parent=a.parent_account_id;
-                        }
-                        else{
-                            parent="-";
-                        }
-                        return '<span class="text-heading">' + parent + "</span>";
+                        return '<span class="text-heading">' + a.cnic + "</span>";
                     }
                 },
                 {
@@ -88,10 +80,10 @@ $(function() {
                 {
                     targets: 5,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.opening_balance_type + "</span>";
+                        return '<span class="text-heading">' + a.opening_balance_type+ "</span>";
                     }
                 },
-               
+            
                 
                 {
                     targets: -1,
@@ -227,140 +219,3 @@ $(function() {
     });
 });
 
-
-  function showToast(message, type) {
-    const toastContainer = document.getElementById("toastContainer");
-
-    const toast = document.createElement("div");
-    toast.classList.add("toast", "fade", "show", `bg-${type}`);
-    toast.setAttribute("role", "alert");
-    toast.setAttribute("aria-live", "assertive");
-    toast.setAttribute("aria-atomic", "true");
-
-    toast.innerHTML = `
-        <div class="toast-body text-white">
-            ${message}
-        </div>
-    `;
-
-    // Append the toast to the container
-    toastContainer.appendChild(toast);
-
-    // Remove toast after 5 seconds
-    setTimeout(() => {
-        toast.classList.remove("show");
-        toast.classList.add("hide");
-        toast.addEventListener("transitionend", () => toast.remove());
-    }, 5000);
-}
-  function showEditModal(id) {
-    // Populate modal fields or perform actions based on the `id`
-    console.log("Editing record with ID:", id);
-    getUser(id);
-    const addCCModal = new bootstrap.Modal(document.getElementById('addNewCCModal'));
-    addCCModal.show();
-}
-function saveScheme(scheme) {
-    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
-    $.ajax({
-        method: "post",
-        url: "/api/create-scheme",
-        data: { scheme: scheme },
-        headers: {
-            "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
-        },
-        success: function(data) {
-            if (data.success) {
-                // Handle success (reset form, show success message, etc.)
-                showToast(data.message, "success");
-                setTimeout(() => {
-                    window.location.href="/scheme-listing"; // Reload the page
-                }, 2000);
-            } else {
-                // Handle custom failure
-                showToast("Error: " + data.message, "danger");
-            }
-        },
-        error: function(jqXHR) {
-            // Capture server error message for unauthorized or other errors
-            const errorResponse = jqXHR.responseJSON;
-            if (errorResponse && errorResponse.error) {
-                showToast("Error: " + errorResponse.message, "danger");
-                setTimeout(() => {
-                    window.location.reload(); // Reload the page
-                }, 2000);
-            } else {
-                // Generic error message
-                showToast("An error occurred while saving the scheme.", "danger");
-            }
-        }
-    });
-}
-
-document.addEventListener("DOMContentLoaded", function () {
-    document.getElementById("schemeForm").addEventListener("submit", function (e) {
-        e.preventDefault(); // Prevent default form submission
-        let isValid = true;
-
-        // Reset all fields to remove previous error states
-        const fields = document.querySelectorAll(".form-control");
-        fields.forEach(field => {
-            field.classList.remove("is-invalid");
-            const errorContainer = field.nextElementSibling;
-            if (errorContainer && errorContainer.classList.contains("invalid-feedbacks")) {
-                errorContainer.style.display = "none";
-            }
-        });
-
-        // Validate Scheme Name
-        const schemeName = document.getElementById("schemeName");
-        if (schemeName.value.trim() === "") {
-            setError(schemeName, "Please enter the scheme name.");
-            isValid = false;
-        }
-
-        // Validate Area (must be a positive number)
-        const schemeArea = document.getElementById("schemeArea");
-        if (schemeArea.value.trim() === "" || isNaN(schemeArea.value) || parseFloat(schemeArea.value) <= 0) {
-            setError(schemeArea, "Please enter a valid area.");
-            isValid = false;
-        }
-
-        // Validate Number of Plots (must be a positive integer)
-        const numberOfPlots = document.getElementById("numberOfPlots");
-        if (numberOfPlots.value.trim() === "" || isNaN(numberOfPlots.value) || parseInt(numberOfPlots.value) <= 0) {
-            setError(numberOfPlots, "Please enter a valid number of plots.");
-            isValid = false;
-        }
-
-        // Validate Total Valuation (must be a positive number)
-        const totalValuation = document.getElementById("totalValuation");
-        if (totalValuation.value.trim() === "" || isNaN(totalValuation.value) || parseFloat(totalValuation.value) <= 0) {
-            setError(totalValuation, "Please enter a valid total valuation.");
-            isValid = false;
-        }
-
-        if (isValid) {
-            const scheme = {
-                schemeName: schemeName.value,
-                schemeArea: schemeArea.value,
-                numberOfPlots: numberOfPlots.value,
-                totalValuation: totalValuation.value
-            };
-
-            saveScheme(scheme);
-        }
-    });
-
-    // Function to set error message
-    function setError(element, message) {
-        element.classList.add("is-invalid");
-        const errorContainer = element.nextElementSibling;
-        if (errorContainer && errorContainer.classList.contains("invalid-feedbacks")) {
-            errorContainer.textContent = message;
-            errorContainer.style.display = "block";
-        }
-    }
-
-    // Example function to handle valid scheme data
-});

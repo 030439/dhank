@@ -20,7 +20,7 @@ class ContactController extends Controller
         return view('contacts.index');
     }
     public function listing(){
-        $result = $this->chartsofaccountservice->getAll();
+        $result = $this->contactservice->getAll();
         return ($result);
     }
     public function create(){

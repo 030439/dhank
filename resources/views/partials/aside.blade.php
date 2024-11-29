@@ -127,6 +127,34 @@
       </ul>
     </li>
 
+    <li class="menu-item" style="">
+      <a href="javascript:void(0);" class="menu-link menu-toggle">
+        <i class="menu-icon tf-icons ti ti-map"></i>
+        <div>Stock</div>
+      </a>
+      <ul class="menu-sub">
+        <li class="menu-item">
+              <a href="{{ route('contacts.index') }}" class="menu-link">
+                <div>Contacts </div>
+              </a>
+            </li>
+
+        <li class="menu-item" style="">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <div >Setup</div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a  class="menu-link" href="{{ route('unit.index') }}">
+                <div>Units</div>
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+
+
    
  
     <li class="menu-header small">

@@ -24,7 +24,7 @@
                 <label for="accountType" class="form-label">Account Type </label>
                 <div class="dropdown bootstrap-select w-100 dropup">
                     <select id="accountType" name="type" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
-                    <option selectd >Select</option>
+                    <option selected >Select</option>
                         @if($types)
                         @foreach($types as $type)
                         <option value="{{$type['id']}}">{{$type['name']}}</option>
@@ -58,6 +58,10 @@
               <div class="col-md-4">
                 <label class="form-label" for="initial-balance">Oepning  Amount</label>
                 <input type="number" id="initial-balance" class="form-control" placeholder="0000000000" name="opening_balance" />
+              </div>
+              <div class="col-md-12">
+                <label class="form-label" for="account-name"> Address</label>
+                <input type="text" id="account-name" class="form-control"  name="address" />
               </div>
 
               <div class="col-12">
