@@ -93,27 +93,76 @@ class SetupService
             'draw' => $draw,
         ];
     }
+    //get units and expense categories
     public function unitsAndExpCat(){
         $units = DB::table('units')->select('id', 'name')->get();
 
         $all_units=$units->map(function ($unit) {
             return [
-                'value' => $unit->id, // assuming 'id' is a unique identifier
-                'label' => $unit->name // assuming 'name' holds the display name
+                'id' => $unit->id, // assuming 'id' is a unique identifier
+                'name' => $unit->name, // assuming 'name' holds the display name
+                'conversion' => $unit->name
             ];
         });
-        $expense_category = DB::table('expense_category')->select('id', 'name')->get();
+        $expense_category = DB::table('expense_categories')->select('id', 'name')->get();
 
         $expenseCat=$expense_category->map(function ($exp_cat) {
             return [
-                'value' => $exp_cat->id, // assuming 'id' is a unique identifier
-                'label' => $exp_cat->name // assuming 'name' holds the display name
+                'id' => $exp_cat->id, // assuming 'id' is a unique identifier
+                'name' => $exp_cat->name // assuming 'name' holds the display name
             ];
         });
         return [
             'expenseCat' => $expenseCat,
             'units' => $all_units
         ];
+    }
+
+    //store expense category
+    public function expCatStore(){
+        $validate = Validator::make($this->request->all(), [
+            'name' => 'required',
+        ]);
+
+        if ($validate->fails()) {
+            // Format the error messages as a single string with line breaks
+            $errorMessages = implode("\n", $validate->errors()->all());
+        
+            return response()->json([
+                'success' => false,
+                'message' => "\n" . $errorMessages
+            ], 422); // Unprocessable Entity
+        }
+
+        DB::beginTransaction();
+    
+        try {
+    
+    
+            $lastInsertedId  = DB::table('expense_categories')->insert([
+                'name' => $this->request->input('name'),
+                'created_at' => now(), // Ensure timestamps are included
+                'updated_at' => now(),
+            ]);
+            logAction('Expense Category  Created ', $lastInsertedId);
+            DB::commit();
+            // Success response
+            return response()->json([
+                'message' => 'Expense category created successfully!',
+                'success' => true
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            \Log::error('Error creating account: ' . $e->getMessage());
+            return response()->json([
+                'message' =>  $e->getMessage(),
+                'success' => false
+            ]);
+        }
+
+
+
+
     }
 
    

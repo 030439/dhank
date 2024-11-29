@@ -30,6 +30,11 @@ class PermissionsTableSeeder extends Seeder
             ['name' => 'unit.create', 'guard_name' => 'web'],
             ['name' => 'unit.delete', 'guard_name' => 'web'],
 
+            ['name' => 'expense-category.read', 'guard_name' => 'web'],
+            ['name' => 'expense-category.write', 'guard_name' => 'web'],
+            ['name' => 'expense-category.create', 'guard_name' => 'web'],
+            ['name' => 'expense-category.delete', 'guard_name' => 'web'],
+
          
 
             

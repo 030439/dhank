@@ -62,7 +62,10 @@ Route::middleware('auth')->group(function () {
     Route::controller(SetupController::class)
     ->prefix('setup')
     ->group(function(){
+        
         Route::get('units','units')->name('unit.index');
+        Route::post('expense-category','expCatStore')->name('expense-category');
+        Route::post('unit','unitStore')->name('unit.store');
     });
 
 });

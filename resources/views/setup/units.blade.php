@@ -10,27 +10,31 @@
                     <div class="card h-100">
                     <div class="card-header d-flex justify-content-between">
                         <div class="card-title mb-0">
-                        <h5 class="mb-1">Plots Locations </h5>
+                        <h5 class="mb-1">Expense Categories  </h5>
                         </div>
                         <div class="dropdown">
                         <button class="btn btn-secondary add-new btn-primary waves-effect waves-light"  type="button" onclick="addPlotLocation()">
                                 <span><i class="ti ti-plus me-0 me-sm-1 ti-xs"></i>
-                                    <span class="d-none d-sm-inline-block">Add New Location</span>
+                                    <span class="d-none d-sm-inline-block">Add Expense Category</span>
                                 </span>
                             </button>
                         </div>
                     </div>
                     <div class="card-body">
                         <ul class="list-unstyled mb-0">
+                        @if ($units_expCat['expenseCat']->isNotEmpty())
+                        @foreach ($units_expCat['expenseCat'] as $expenses)
                             <li class="mb-6">
                                 <div class="d-flex align-items-center">
                                 <div class="d-flex justify-content-between w-100 flex-wrap gap-2">
                                     <div class="me-2">
-                                        <h6 class="mb-0"> $location->location_name </h6>
+                                        <h6 class="mb-0">{{ $expenses['name'] }}</h6>
                                     </div>
                                 </div>
                                 </div>
                             </li>
+                            @endforeach
+                            @endif
                         </ul>
                     </div>
                     </div>
@@ -39,27 +43,31 @@
                     <div class="card h-100">
                     <div class="card-header d-flex justify-content-between">
                         <div class="card-title mb-0">
-                        <h5 class="mb-1">Plots Sizes Lists</h5>
+                        <h5 class="mb-1">Units  Lists</h5>
                         </div>
                         <div class="dropdown">
                             <button class="btn btn-secondary add-new btn-primary waves-effect waves-light"  type="button" onclick="addPlotSize()">
                                 <span><i class="ti ti-plus me-0 me-sm-1 ti-xs"></i>
-                                    <span class="d-none d-sm-inline-block">Add New Ploat Size</span>
+                                    <span class="d-none d-sm-inline-block">Add New Unit </span>
                                 </span>
                             </button>
                         </div>
                     </div>
                     <div class="card-body">
                         <ul class="list-unstyled mb-0">
+                        @if ($units_expCat['units']->isNotEmpty())
+                        @foreach ($$units_expCat['units'] as $unit)
                             <li class="mb-6">
                                 <div class="d-flex align-items-center">
                                     <div class="d-flex justify-content-between w-100 flex-wrap gap-2">
                                         <div class="me-2">
-                                        <h6 class="mb-0"> $size->size </h6>
+                                        <h6 class="mb-0">{{ $unit['name'] }}</h6>
                                         </div>
                                     </div>
                                 </div>
                             </li>
+                        @endforeach
+                        @endif
                         </ul>
                     </div>
                     </div>
@@ -85,16 +93,16 @@
                     <div class="modal-body">
                         <button type="button" class="btn-close btn-pinned" data-bs-dismiss="modal" aria-label="Close"></button>
                         <div class="text-center mb-6">
-                        <h4 class="mb-2">Add New Location</h4>
+                        <h4 class="mb-2">Add New Expense Category</h4>
                         </div>
                         <form id="addPermissionForm" class="row" onsubmit="return false">
                         <div class="col-12 mb-4">
-                            <label class="form-label" for="modalPermissionName">Location Name</label>
-                            <input type="text" id="modalPermissionName" name="modalPermissionName" class="form-control" placeholder="location Name">
+                            <label class="form-label" for="modalPermissionName"> Name</label>
+                            <input type="text" id="modalPermissionName" name="name" class="form-control" placeholder="Expense Category">
                             <div class="fv-plugins-message-container invalid-feedbacks"></div>
                         </div>
                         <div class="col-12 text-center demo-vertical-spacing">
-                            <button type="submit" class="btn btn-primary me-4">Create Location</button>
+                            <button type="submit" class="btn btn-primary me-4">Submit </button>
                             <button type="reset" class="btn btn-label-secondary" data-bs-dismiss="modal" aria-label="Close">Discard</button>
                         </div>
                         </form>
@@ -109,16 +117,21 @@
                     <div class="modal-body">
                         <button type="button" class="btn-close btn-pinned" data-bs-dismiss="modal" aria-label="Close"></button>
                         <div class="text-center mb-6">
-                        <h4 class="mb-2">Add New Plot Size</h4>
+                        <h4 class="mb-2">Add Unit</h4>
                         </div>
                         <form id="addsizeForm" class="row" onsubmit="return false">
                         <div class="col-12 mb-4">
-                            <label class="form-label" for="modalPermissionName">Plot  Size</label>
-                            <input type="text" id="plotsizefiled" name="modalPermissionName" class="form-control" placeholder="plot size Name">
+                            <label class="form-label" for="modalPermissionName">Name</label>
+                            <input type="text" id="unit" name="name" class="form-control" placeholder="unit  Name">
+                            <div class="fv-plugins-message-container invalid-feedbacks"></div>
+                        </div>
+                        <div class="col-12 mb-4">
+                            <label class="form-label" for="modalPermissionName">Conversion</label>
+                            <input type="text" id="plotsizefiled" name="conversion" class="form-control" placeholder="unit conversion ">
                             <div class="fv-plugins-message-container invalid-feedbacks"></div>
                         </div>
                         <div class="col-12 text-center demo-vertical-spacing">
-                            <button type="submit" class="btn btn-primary me-4">Create Plot Size</button>
+                            <button type="submit" class="btn btn-primary me-4">Submit</button>
                             <button type="reset" class="btn btn-label-secondary" data-bs-dismiss="modal" aria-label="Close">Discard</button>
                         </div>
                         </form>
@@ -201,8 +214,8 @@
     function createLocation(location) {
         $.ajax({
             method: "POST",
-            url: "/setup/create-plot-location",
-            data: { location_name: location },
+            url: "/setup/expense-category",
+            data: { name: location },
             headers: {
                 "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
             },
@@ -225,12 +238,12 @@
         });
     }
 
-    function createSize(plotsize) {
+    function createSize(plotsize,conversion) {
         // Function to handle plot size creation logic
         $.ajax({
             method: "POST",
-            url: "/setup/create-plot-size",
-            data: { size: plotsize },
+            url: "/setup/unit",
+            data: { name: plotsize,conversion:conversion },
             headers: {
                 "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
             },
@@ -270,8 +283,14 @@
 
         // Validate Plot Size
         const plotsizefiled = document.getElementById("plotsizefiled");
+
+        const unit = document.getElementById("unit");
+        if (unit.value.trim() === "") {
+            setError(unit, "Unit  is required.");
+            isValid = false;
+        }
         if (plotsizefiled.value.trim() === "") {
-            setError(plotsizefiled, "Plot size is required.");
+            setError(plotsizefiled, "Conversion is required.");
             isValid = false;
         } else if (isNaN(plotsizefiled.value) || plotsizefiled.value <= 0) {
             setError(plotsizefiled, "Plot size must be a valid number greater than 0.");
@@ -280,7 +299,7 @@
 
         // Submit the form if valid
         if (isValid) {
-            createSize(plotsizefiled.value); // Pass the valid plot size to createSize function
+            createSize(plotsizefiled.value,unit.value); // Pass the valid plot size to createSize function
         }
     });
 
@@ -302,7 +321,7 @@
         // Validate Plot Location
         const location = document.getElementById("modalPermissionName");
         if (location.value.trim() === "") {
-            setError(location, "Plot location is required.");
+            setError(location, "Expense Name is required.");
             isValid = false;
         }
 

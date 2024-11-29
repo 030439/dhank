@@ -16,4 +16,9 @@ class SetupController extends Controller
         $units_expCat=$this->setupservice->unitsAndExpCat();
         return view('setup.units',compact('units_expCat'));
     }
+    //expense cateogy insertion
+    public function expCatStore(){
+        return $this->setupservice->expCatStore();
+    }
+    
 }
