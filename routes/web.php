@@ -7,7 +7,7 @@ use App\Http\Controllers\UsersController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\BankController;
-use App\Http\Controllers\SchemeController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\AccountController;
 
 
@@ -51,9 +51,9 @@ Route::middleware('auth')->group(function () {
     });
     //contacts managment
     Route::controller(ContactController::class)
-    ->prefix('charts-of-account')
+    ->prefix('contacts')
     ->group(function(){
-        Route::get('list','index')->name('charts.index');
+        Route::get('list','index')->name('contacts.index');
         Route::get('create','create');
         Route::post('parent-account/{id}','parentAccount');
     });
