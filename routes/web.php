@@ -58,6 +58,7 @@ Route::middleware('auth')->group(function () {
         Route::get('add-type','addtype')->name('contactsType.create');
         Route::get('create','create');
         Route::post('parent-account/{id}','parentAccount');
+        Route::post('parent-account-for-type/{id}','parentAccountType');
     });
 });
 

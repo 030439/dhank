@@ -206,7 +206,7 @@ $(function() {
                 text: '<i class="ti ti-plus ti-xs me-0 me-sm-2"></i><span class="d-none d-sm-inline-block">Add New Account Type</span>',
                 className: "add-new btn btn-primary mb-6 mb-md-0 waves-effect waves-light",
                 attr: {
-                    onclick: "window.location.href='/charts-of-account/add-type'"
+                    onclick: "window.location.href='/contacts/add-type'"
                 },
                 init: function (e, a, t) {
                     $(a).removeClass("btn-secondary");

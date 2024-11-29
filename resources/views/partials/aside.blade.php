@@ -118,8 +118,8 @@
           </a>
           <ul class="menu-sub">
             <li class="menu-item">
-              <a  class="menu-link">
-                <div>Plot size</div>
+              <a  class="menu-link" href="{{ route('contactsType.index') }}">
+                <div>Contact Type</div>
               </a>
             </li>
           </ul>
