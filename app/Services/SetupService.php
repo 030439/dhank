@@ -213,13 +213,10 @@ class SetupService
 
     }
     public function designStore(){
-       
-
         $validate = Validator::make($this->request->all(), [
             'name' => 'required',
             'code' => 'required',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-
         ]);
 
         if ($validate->fails()) {
@@ -236,7 +233,7 @@ class SetupService
     
         try {
     
-    
+            $media = new Media();
             $lastInsertedId  = DB::table('units')->insert([
                 'name' => $this->request->input('name'),
                 'conversion' => $this->request->input('conversion'),
