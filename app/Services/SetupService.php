@@ -269,7 +269,7 @@ class SetupService
 
     }
     
-
+../]]sdf
     //machines and design data fetch
     public function machinesAndDesigns(){
         $units = DB::table('designs')->select('id', 'name','code','image')->get();
