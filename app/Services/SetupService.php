@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Exception;
 class SetupService
 {
@@ -215,7 +216,7 @@ class SetupService
         $validate = Validator::make($this->request->all(), [
             'name' => 'required',
             'code' => 'required',
-            
+
         ]);
 
         if ($validate->fails()) {
