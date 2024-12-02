@@ -212,6 +212,34 @@ class SetupService
 
     }
 
+    //machines and design data fetch
+    public function machinesAndDesigns(){
+        $units = DB::table('designs')->select('id', 'name','code','image')->get();
+
+        $all_units=$units->map(function ($unit) {
+            return [
+                'id' => $unit->id, // assuming 'id' is a unique identifier
+                'name' => $unit->name, // assuming 'name' holds the display name
+                'code' => $unit->code,
+                'img' => $unit->image
+            ];
+        });
+        $expense_category = DB::table('machines')->select('id', 'area_code','head_code','size')->get();
+
+        $expenseCat=$expense_category->map(function ($exp_cat) {
+            return [
+                'id' => $exp_cat->id, // assuming 'id' is a unique identifier
+                'area' => $exp_cat->area_code, // assuming 'name' holds the display name
+                'head_code'=>$exp_cat->head_code,
+                'size'=>$exp_cat->size
+            ];
+        });
+        return [
+            'machines' => $expenseCat,
+            'designes' => $all_units
+        ];
+    }
+
    
 
   

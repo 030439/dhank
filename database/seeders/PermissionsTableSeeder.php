@@ -62,6 +62,12 @@ class PermissionsTableSeeder extends Seeder
             ['name' => 'charts.create', 'guard_name' => 'web'],
             ['name' => 'charts.delete', 'guard_name' => 'web'],
             ['name' => 'charts.index', 'guard_name' => 'web'],
+
+            ['name' => 'designs.read', 'guard_name' => 'web'],
+            ['name' => 'designs.write', 'guard_name' => 'web'],
+            ['name' => 'designs.create', 'guard_name' => 'web'],
+            ['name' => 'designs.delete', 'guard_name' => 'web'],
+            ['name' => 'designs.list', 'guard_name' => 'web'],
             
         ];
 
