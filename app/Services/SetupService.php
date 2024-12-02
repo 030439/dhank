@@ -213,9 +213,12 @@ class SetupService
 
     }
     public function designStore(){
+       
+
         $validate = Validator::make($this->request->all(), [
             'name' => 'required',
             'code' => 'required',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
 
         ]);
 
