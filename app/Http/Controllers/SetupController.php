@@ -20,5 +20,9 @@ class SetupController extends Controller
     public function expCatStore(){
         return $this->setupservice->expCatStore();
     }
-    
+    //unit with converion insertion
+    public function unitStore(){
+        return $this->setupservice->unitStore();
+    }
+
 }

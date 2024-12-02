@@ -146,7 +146,12 @@
           <ul class="menu-sub">
             <li class="menu-item">
               <a  class="menu-link" href="{{ route('unit.index') }}">
-                <div>Units</div>
+                <div>Units & Expense Categories</div>
+              </a>
+            </li>
+            <li class="menu-item">
+              <a  class="menu-link" href="{{ route('designs.index') }}">
+                <div>Machines & Designs</div>
               </a>
             </li>
           </ul>

@@ -54,7 +54,7 @@ Route::middleware('auth')->group(function () {
     ->group(function(){
         Route::get('list','index')->name('contacts.index');
         Route::get('type','type')->name('contactsType.index');
-        Route::get('add-type','addtype')->name('contactsType.create');
+        Route::get('add-type','addtype')->name('contactsType.read');
         Route::get('create','create');
         Route::post('parent-account/{id}','parentAccount');
         Route::post('parent-account-for-type/{id}','parentAccountType');
