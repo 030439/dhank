@@ -234,6 +234,14 @@ class SetupService
         try {
     
             $media = new Media();
+            $media = new Media();
+            $media->name = $request->input('image')->getClientOriginalName();
+            $media->file_name = $request->input('image')->getClientOriginalName();
+            $media->disk = 'public';
+            $media->mime_type = $request->file('image')->getMimeType();
+            $media->size = $request->file('image')->getSize();
+            $media->collection_name = 'images';
+            $media->save();
             $lastInsertedId  = DB::table('units')->insert([
                 'name' => $this->request->input('name'),
                 'conversion' => $this->request->input('conversion'),
