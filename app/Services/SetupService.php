@@ -268,63 +268,7 @@ class SetupService
 
 
     }
-    public function designStore(){
-        $validate = Validator::make($this->request->all(), [
-            'name' => 'required',
-            'code' => 'required',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
-        ]);
-
-        if ($validate->fails()) {
-            // Format the error messages as a single string with line breaks
-            $errorMessages = implode("\n", $validate->errors()->all());
-        
-            return response()->json([
-                'success' => false,
-                'message' => "\n" . $errorMessages
-            ], 422); // Unprocessable Entity
-        }
-
-        DB::beginTransaction();
     
-        try {
-    
-           
-            $lastInsertedId  = DB::table('units')->insert([
-                'name' => $this->request->input('name'),
-                'code' => $this->request->input('code'),
-                'created_at' => now(), // Ensure timestamps are included
-                'updated_at' => now(),
-            ]);
-            $media = new Media();
-            $media->name = $request->input('image')->getClientOriginalName();
-            $media->file_name = $request->input('image')->getClientOriginalName();
-            $media->disk = 'public';
-            $media->mime_type = $request->file('image')->getMimeType();
-            $media->size = $request->file('image')->getSize();
-            $media->collection_name = 'images';
-            $media->save();
-            logAction('Unit  Created ', $lastInsertedId);
-            DB::commit();
-            // Success response
-            return response()->json([
-                'message' => 'Unit category created successfully!',
-                'success' => true
-            ]);
-        } catch (\Exception $e) {
-            DB::rollBack();
-            \Log::error('Error creating account: ' . $e->getMessage());
-            return response()->json([
-                'message' =>  $e->getMessage(),
-                'success' => false
-            ]);
-        }
-
-
-
-
-    }
-
 
     //machines and design data fetch
     public function machinesAndDesigns(){
