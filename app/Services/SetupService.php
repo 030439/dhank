@@ -214,7 +214,8 @@ class SetupService
     public function designStore(){
         $validate = Validator::make($this->request->all(), [
             'name' => 'required',
-            'conversion' => 'required',
+            'code' => 'required',
+            
         ]);
 
         if ($validate->fails()) {
