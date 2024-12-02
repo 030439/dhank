@@ -1,0 +1,41 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('inventories', function (Blueprint $table) {
+            $table->id();
+            $table->string('name');
+            $table->float('opening_qty')->default(0); // Limit precision if needed
+            $table->float('total_qty')->default(0);
+            $table->decimal('opening_cost', 10, 2)->default(0);
+            $table->decimal('avg_cost', 10, 2)->default(0);
+            $table->string('type')->default('0'); // Default to string with '0'
+            $table->unsignedBigInteger('unit_id')->nullable()->default(0);; // Foreign key column
+            $table->timestamps();
+            $table->softDeletes();
+    
+            $table->foreign('unit_id')
+                ->references('id')
+                ->on('units')
+                ->onDelete('cascade'); // Cascade delete
+        });
+    }
+    
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('inventories');
+    }
+};

@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
-use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Exception;
 class SetupService
 {
@@ -212,11 +211,80 @@ class SetupService
 
 
     }
-    public function designStore(){
+
+      //design store with image 
+    public function designStore()
+    {
         $validate = Validator::make($this->request->all(), [
             'name' => 'required',
             'code' => 'required',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
+        ]);
+
+        if ($validate->fails()) {
+            // Format the error messages as a single string with line breaks
+            $errorMessages = implode("\n", $validate->errors()->all());
+
+            return response()->json([
+                'success' => false,
+                'message' => "\n" . $errorMessages,
+            ], 422); // Unprocessable Entity
+        }
+
+        DB::beginTransaction();
+
+        try {
+            // Insert the unit record and get its ID
+            $lastInsertedId = DB::table('designs')->insertGetId([
+                'name' => $this->request->input('name'),
+                'code' => $this->request->input('code'),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            // Handle the image upload and store it manually
+            $image = $this->request->file('image');
+            $fileName = $image->getClientOriginalName();
+            $filePath = $image->storeAs('images', $fileName, 'public');
+
+            // Insert media information directly into the media table
+            DB::table('media')->insert([
+                'name' => $fileName,
+                'file_name' => $fileName,
+                'disk' => 'public',
+                'mime_type' => $image->getMimeType(),
+                'size' => $image->getSize(),
+                'collection_name' => 'images',
+                'model_id' => $lastInsertedId, // ID of the unit
+                'model_type' => 'designs',       // Reference to the units table
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            logAction('design Created', $lastInsertedId);
+
+            DB::commit();
+
+            return response()->json([
+                'message' => 'design category created successfully!',
+                'success' => true,
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            \Log::error('Error creating account: ' . $e->getMessage());
+
+            return response()->json([
+                'message' => $e->getMessage(),
+                'success' => false,
+            ]);
+        }
+    }
+    //machine store 
+    public function machineStore(){
+        $validate = Validator::make($this->request->all(), [
+            'areaCode' => 'required',
+            'headCode' => 'required',
+            'size' => 'required',
         ]);
 
         if ($validate->fails()) {
@@ -232,27 +300,18 @@ class SetupService
         DB::beginTransaction();
     
         try {
-    
-           
-            $lastInsertedId  = DB::table('units')->insert([
-                'name' => $this->request->input('name'),
-                'code' => $this->request->input('code'),
+            $lastInsertedId  = DB::table('machines')->insert([
+                'area_code' => $this->request->input('areaCode'),
+                'head_code' => $this->request->input('headCode'),
+                'size' => $this->request->input('size'),
                 'created_at' => now(), // Ensure timestamps are included
                 'updated_at' => now(),
             ]);
-            $media = new Media();
-            $media->name = $request->input('image')->getClientOriginalName();
-            $media->file_name = $request->input('image')->getClientOriginalName();
-            $media->disk = 'public';
-            $media->mime_type = $request->file('image')->getMimeType();
-            $media->size = $request->file('image')->getSize();
-            $media->collection_name = 'images';
-            $media->save();
-            logAction('Unit  Created ', $lastInsertedId);
+            logAction('machines  Created ', $lastInsertedId);
             DB::commit();
             // Success response
             return response()->json([
-                'message' => 'Unit category created successfully!',
+                'message' => 'machines created successfully!',
                 'success' => true
             ]);
         } catch (\Exception $e) {
@@ -263,22 +322,27 @@ class SetupService
                 'success' => false
             ]);
         }
-
-
-
-
     }
+
     
     //machines and design data fetch
     public function machinesAndDesigns(){
-        $units = DB::table('designs')->select('id', 'name','code','image')->get();
+        $units = DB::table('designs')
+        ->select('id', 'name', 'code')
+        ->get();
 
-        $all_units=$units->map(function ($unit) {
+        $all_units = $units->map(function ($unit) {
+            // Fetch the related image from the media table
+            $image = DB::table('media')
+                ->where('model_id', $unit->id)
+                ->where('model_type', 'designs')
+                ->value('file_name');
+
             return [
-                'id' => $unit->id, // assuming 'id' is a unique identifier
-                'name' => $unit->name, // assuming 'name' holds the display name
+                'id' => $unit->id,
+                'name' => $unit->name,
                 'code' => $unit->code,
-                'img' => $unit->image
+                'img' => $image ? asset('storage/images/' . $image) : null,
             ];
         });
         $expense_category = DB::table('machines')->select('id', 'area_code','head_code','size')->get();

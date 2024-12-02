@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 use App\Services\SetupService;
+use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Illuminate\Http\Request;
 
 class SetupController extends Controller
@@ -29,8 +30,13 @@ class SetupController extends Controller
         $designs=$this->setupservice->machinesAndDesigns();
         return view('setup.machinesAndDesigns',compact('designs'));
     }
+    //design store with image
     public function designStore(){
         return $this->setupservice->designStore();
+    }
+    //machine store
+    public function machineStore(){
+        return $this->setupservice->machineStore();
     }
 
 }

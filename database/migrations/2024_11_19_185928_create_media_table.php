@@ -20,10 +20,10 @@ return new class extends Migration
             $table->string('disk');
             $table->string('conversions_disk')->nullable();
             $table->unsignedBigInteger('size');
-            $table->json('manipulations');
-            $table->json('custom_properties');
-            $table->json('generated_conversions');
-            $table->json('responsive_images');
+            $table->json('manipulations')->nullable()->change();
+            $table->json('custom_properties')->nullable()->change();
+            $table->json('generated_conversions')->nullable()->change();
+            $table->json('responsive_images')->nullable()->change();
             $table->unsignedInteger('order_column')->nullable()->index();
 
             $table->nullableTimestamps();
