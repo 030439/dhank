@@ -233,7 +233,13 @@ class SetupService
     
         try {
     
-            $media = new Media();
+           
+            $lastInsertedId  = DB::table('units')->insert([
+                'name' => $this->request->input('name'),
+                'conversion' => $this->request->input('conversion'),
+                'created_at' => now(), // Ensure timestamps are included
+                'updated_at' => now(),
+            ]);
             $media = new Media();
             $media->name = $request->input('image')->getClientOriginalName();
             $media->file_name = $request->input('image')->getClientOriginalName();
@@ -242,12 +248,6 @@ class SetupService
             $media->size = $request->file('image')->getSize();
             $media->collection_name = 'images';
             $media->save();
-            $lastInsertedId  = DB::table('units')->insert([
-                'name' => $this->request->input('name'),
-                'conversion' => $this->request->input('conversion'),
-                'created_at' => now(), // Ensure timestamps are included
-                'updated_at' => now(),
-            ]);
             logAction('Unit  Created ', $lastInsertedId);
             DB::commit();
             // Success response
