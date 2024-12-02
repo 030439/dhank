@@ -236,7 +236,7 @@ class SetupService
            
             $lastInsertedId  = DB::table('units')->insert([
                 'name' => $this->request->input('name'),
-                'conversion' => $this->request->input('conversion'),
+                'code' => $this->request->input('code'),
                 'created_at' => now(), // Ensure timestamps are included
                 'updated_at' => now(),
             ]);
