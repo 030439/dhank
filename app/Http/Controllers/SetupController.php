@@ -29,5 +29,8 @@ class SetupController extends Controller
         $designs=$this->setupservice->machinesAndDesigns();
         return view('setup.machinesAndDesigns',compact('designs'));
     }
+    public function designStore(){
+        return $this->setupservice->designStore();
+    }
 
 }
