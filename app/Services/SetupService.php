@@ -164,6 +164,53 @@ class SetupService
 
 
     }
+    public function unitStore(){
+        $validate = Validator::make($this->request->all(), [
+            'name' => 'required',
+            'conversion' => 'required',
+        ]);
+
+        if ($validate->fails()) {
+            // Format the error messages as a single string with line breaks
+            $errorMessages = implode("\n", $validate->errors()->all());
+        
+            return response()->json([
+                'success' => false,
+                'message' => "\n" . $errorMessages
+            ], 422); // Unprocessable Entity
+        }
+
+        DB::beginTransaction();
+    
+        try {
+    
+    
+            $lastInsertedId  = DB::table('units')->insert([
+                'name' => $this->request->input('name'),
+                'conversion' => $this->request->input('conversion'),
+                'created_at' => now(), // Ensure timestamps are included
+                'updated_at' => now(),
+            ]);
+            logAction('Unit  Created ', $lastInsertedId);
+            DB::commit();
+            // Success response
+            return response()->json([
+                'message' => 'Unit category created successfully!',
+                'success' => true
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            \Log::error('Error creating account: ' . $e->getMessage());
+            return response()->json([
+                'message' =>  $e->getMessage(),
+                'success' => false
+            ]);
+        }
+
+
+
+
+    }
     public function designStore(){
         $validate = Validator::make($this->request->all(), [
             'name' => 'required',
