@@ -13,7 +13,7 @@ use Exception;
 class InventoryService
 {
     //
-    use QueryTrait;
+    use QueryTrait,HandlesTransactions;
 
     protected $table;
     protected $request;
@@ -93,5 +93,27 @@ class InventoryService
             'recordsFiltered' => $result['recordsFiltered'],
             'draw' => $draw,
         ];
+    }
+    public function store(){
+        $validate = Validator::make($this->request->all(), [
+            'type' => 'required|numeric',
+            'name' => 'required',
+            'phone' => 'required',
+            'address' => 'required',
+            'cnic' => 'nullable',
+            'opening_balance' => 'required|numeric',
+            'opening_balance_type' => 'required',
+        ]);
+
+        if ($validate->fails()) {
+            // Format the error messages as a single string with line breaks
+            $errorMessages = implode("\n", $validate->errors()->all());
+        
+            return response()->json([
+                'success' => false,
+                'message' => "\n" . $errorMessages
+            ], 422); // Unprocessable Entity
+        }
+        dd($this->request->all());
     }
 }

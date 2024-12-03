@@ -79,7 +79,7 @@ Route::middleware('auth')->group(function () {
     ->group(function(){
         Route::get('list','index')->name('inventory.index');
         Route::get('add-inventory','create')->name('inventory.write');
-        Route::ost('store','store')->name('inventory.create');
+        Route::post('store','store')->name('inventory.create');
     });
 
 });

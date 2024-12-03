@@ -22,20 +22,12 @@
               </div>
               <div class="col-md-4">
                 <label class="form-label" for="name"> Name</label>
-                <input type="text" id="name" class="form-control" placeholder=" name" name="Name" />
+                <input type="text" id="name" class="form-control" placeholder=" name" name="name" />
               </div>
               <div class="col-md-4">
-                <label class="form-label" for="opening-qty">Opening Quantity</label>
-                <input type="number" id="opening-qty" class="form-control" placeholder="0000" name="opening-qty" />
-              </div>
-              <div class="col-md-4">
-                <label class="form-label" for="opening-cost">Opening Cost</label>
-                <input type="number" id="opening-cost" class="form-control" placeholder="000000" name="opening-cost" />
-              </div>
-                <div class="col-md-4">
                     <label for="unit" class="form-label">Unit Type </label>
                         <div class="dropdown bootstrap-select w-100 dropup">
-                            <select id="unit" name="unit" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                            <select id="unit" name="unit_id " class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
                             <option selectd >Select</option>
                                 @if($units)
                                 @foreach($units as $unit)
@@ -45,6 +37,19 @@
                             </select>
                         </div>
                 </div>
+                <div class="col-md-4">
+                        <label class="form-label" for="alignment-birthdate"> Date</label>
+                        <input type="date" id="alignment-birthdate" class="form-control" name="edate" placeholder="YYYY-MM-DD">
+                      </div>
+              <div class="col-md-4">
+                <label class="form-label" for="opening-qty">Opening Quantity</label>
+                <input type="number" id="opening-qty" class="form-control" placeholder="0000" name="opening_qty" />
+              </div>
+              <div class="col-md-4">
+                <label class="form-label" for="opening-cost">Opening Cost</label>
+                <input type="number" id="opening-cost" class="form-control" placeholder="000000" name="opening_cost" />
+              </div>
+                
               <div class="col-12">
                 <button type="submit" id="add-btn" name="submitButton" class="btn btn-primary">Submit</button>
               </div>
@@ -67,7 +72,6 @@
         <script src="../../assets/vendor/libs/i18n/i18n.js"></script>
         <script src="../../assets/vendor/libs/typeahead-js/typeahead.js"></script>
         <script src="../../assets/vendor/js/menu.js"></script>
-
         <script src="../../assets/vendor/libs/select2/select2.js"></script>
         <script src="../../assets/vendor/libs/tagify/tagify.js"></script>
         <script src="../../assets/vendor/libs/bootstrap-select/bootstrap-select.js"></script>
@@ -80,7 +84,6 @@
         <script src="../../assets/js/forms-tagify.js"></script>
         <script src="../../assets/js/forms-typeahead.js"></script>
         <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
-        <script src="../../assets/js/app-add-coa.js"></script>
         <script>
             $(document).ready(function(){ 
             // Initialize select2
@@ -112,7 +115,7 @@
                     // Create a new FormData object from the form
                     const formData = new FormData(document.getElementById("bankform"));
 
-                    fetch("/api/inventory/store", {
+                    fetch("/inventory/store", {
                         method: "POST",
                         body: formData,
                         headers: {
