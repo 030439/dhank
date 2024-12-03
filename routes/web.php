@@ -8,6 +8,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\SetupController;
+use App\Http\Controllers\InventoryController;
 
 
 use App\Http\Controllers\ChartOfAccount;
@@ -69,6 +70,13 @@ Route::middleware('auth')->group(function () {
         Route::get('machines-and-designs','machinesAndDesigns')->name('designs.index');
         Route::post('machine','machineStore')->name('designs.delete');
         Route::post('design','designStore')->name('designs.store');
+    });
+
+    //inventory management
+    Route::controller(InventoryController::class)
+    ->prefix('inventory')
+    ->group(function(){
+        Route::get('list','index')->name('inventory.index');
     });
 
 });

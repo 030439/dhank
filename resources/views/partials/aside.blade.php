@@ -134,8 +134,8 @@
       </a>
       <ul class="menu-sub">
         <li class="menu-item">
-              <a href="{{ route('contacts.index') }}" class="menu-link">
-                <div>Contacts </div>
+              <a href="{{ route('inventory.index') }}" class="menu-link">
+                <div>Inventory </div>
               </a>
             </li>
 
