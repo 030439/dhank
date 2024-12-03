@@ -26,6 +26,7 @@ class InventoryController extends Controller
         $units = $setupservice->getunits();
         return view('inventory.create', compact('units')); // Corrected syntax
     }
+    //inventory store
     public function store(){
         return $this->inventoryservice->store();
     }
