@@ -118,6 +118,10 @@ class SetupService
         ];
     }
 
+    public function getunits(){
+        return DB::table('units')->select('id', 'name')->get();
+    }
+
     //store expense category
     public function expCatStore(){
         $validate = Validator::make($this->request->all(), [

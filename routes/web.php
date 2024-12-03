@@ -65,6 +65,7 @@ Route::middleware('auth')->group(function () {
     ->group(function(){
         
         Route::get('units','units')->name('unit.index');
+        Route::get('getunits','getunits');
         Route::post('expense-category','expCatStore')->name('expense-category');
         Route::post('unit','unitStore')->name('unit.store');
         Route::get('machines-and-designs','machinesAndDesigns')->name('designs.index');
@@ -77,6 +78,8 @@ Route::middleware('auth')->group(function () {
     ->prefix('inventory')
     ->group(function(){
         Route::get('list','index')->name('inventory.index');
+        Route::get('add-inventory','create')->name('inventory.write');
+        Route::ost('store','store')->name('inventory.create');
     });
 
 });

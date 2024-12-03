@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 use App\Services\InventoryService;
+use App\Services\SetupService;
 use Illuminate\Http\Request;
 
 class InventoryController extends Controller
@@ -13,9 +14,20 @@ class InventoryController extends Controller
         $this->inventoryservice = $inventoryservice;
        
     }
-
+    //inventory index 
     public function index()
     {
         return view('inventory.index');
     }
+    //inventory create form
+    public function create(Request $req)
+    {
+        $setupservice = new SetupService($req);
+        $units = $setupservice->getunits();
+        return view('inventory.create', compact('units')); // Corrected syntax
+    }
+    public function store(){
+        return $this->inventoryservice->store();
+    }
+    
 }
