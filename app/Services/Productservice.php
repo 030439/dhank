@@ -70,12 +70,12 @@ class Productservice
             $filters['opening_cost'] = '%' . $searchValue . '%';
             $filters['unit'] = '%' . $searchValue . '%';
         }
-
+        $conditions[] = ['inventories.type', '=', "finish"];
         // Fetch the records using QueryTrait's fetchRecords method
         $result = $this->fetchRecords(
             $this->table,
             $columns,
-            $conditions = [],
+            $conditions,
             $filters,
             $joins,
             $orderColumn,
@@ -95,7 +95,7 @@ class Productservice
             'draw' => $draw,
         ];
     }
-    
+
     public function store(){
 
         $validate = Validator::make($this->request->all(), [

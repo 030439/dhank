@@ -15,6 +15,6 @@ class FinishController extends Controller
     }
     public function index()
     {
-        return view('inventory.index');
+        return view('products.index');
     }
 }

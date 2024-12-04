@@ -70,12 +70,12 @@ class InventoryService
             $filters['opening_cost'] = '%' . $searchValue . '%';
             $filters['unit'] = '%' . $searchValue . '%';
         }
-
+        $conditions[] = ['inventories.type', '=', "inventory"];
         // Fetch the records using QueryTrait's fetchRecords method
         $result = $this->fetchRecords(
             $this->table,
             $columns,
-            $conditions = ['type'=>"inventory"],
+            $conditions,
             $filters,
             $joins,
             $orderColumn,
