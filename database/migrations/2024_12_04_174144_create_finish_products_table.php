@@ -13,7 +13,18 @@ return new class extends Migration
     {
         Schema::create('finish_products', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->unsignedBigInteger('inv_id');
+            $table->float('inv_qty')->default(0);
+            $table->date('edate');
             $table->timestamps();
+            $table->softDeletes();
+
+             $table->foreign('inv_id')
+                ->references('id')
+                ->on('inventories')
+                ->onDelete('cascade'); // Cascade delete
+            
         });
     }
 

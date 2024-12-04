@@ -145,7 +145,7 @@
             </li>
             <li class="menu-item">
               <a  class="menu-link" href="{{ route('finish-products.index') }}">
-                <div>Products</div>
+                <div>Finish Products</div>
               </a>
             </li>
           </ul>
