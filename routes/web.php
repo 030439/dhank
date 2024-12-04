@@ -9,6 +9,7 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\SetupController;
 use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\FinishController;
 
 
 use App\Http\Controllers\ChartOfAccount;
@@ -81,7 +82,15 @@ Route::middleware('auth')->group(function () {
         Route::post('listing','listing')->name('inventory.read');
         Route::get('add-inventory','create')->name('inventory.write');
         Route::post('store','store')->name('inventory.create');
-        
+    });
+    //Finish Products controller
+    Route::controller(FinishController::class)
+    ->prefix('finish-products')
+    ->group(function(){
+        Route::get('list','index')->name('finish-products.index');
+        Route::post('listing','listing')->name('inventory.read');
+        Route::get('add-inventory','create')->name('inventory.write');
+        Route::post('store','store')->name('inventory.create');
     });
 
 });
