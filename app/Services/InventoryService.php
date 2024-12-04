@@ -75,7 +75,7 @@ class InventoryService
         $result = $this->fetchRecords(
             $this->table,
             $columns,
-            $conditions = [],
+            $conditions = ['type'=>"inventory"],
             $filters,
             $joins,
             $orderColumn,
@@ -118,7 +118,7 @@ class InventoryService
         $data=$this->request->all();
         $data['total_qty']=$this->request->input('opening_qty');
         $data['avg_cost']=$this->request->input('opening_cost');
-        $data['type']='debit';
+        $data['type']='inventory';
         $data['opening_cost']=$opening_cost;
         DB::beginTransaction();
     

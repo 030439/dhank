@@ -1,0 +1,168 @@
+<?php
+
+namespace App\Services;
+
+use App\Traits\QueryTrait;
+use Illuminate\Http\Request;
+use App\Models\FinishProduct;
+use App\Models\InventoryTrack;
+use App\Models\Transaction;
+use App\Models\GeneralLedger;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
+use Illuminate\Http\JsonResponse;
+use Exception;
+class Productservice
+{
+    //
+    use QueryTrait;
+
+    protected $table;
+    protected $request;
+
+    public function __construct(Request $request)
+    {
+        $this->table = 'inventories'; // Define the table name for users
+        $this->request = $request; // Inject Request
+    }
+
+    public function listing()
+    {
+        // Use request parameters with fallback defaults
+        $perPage = $this->request->input('length', 10);
+        $page = $this->request->input('page', 1);
+        $joins = $this->request->input('joins', []);
+        $orderColumn = $this->request->input('orderColumn', 'id');
+        $orderDirection = $this->request->input('orderDirection', 'asc');
+        $groupBy = $this->request->input('groupBy', []);
+        $having = $this->request->input('having', []);
+        $paginate = $this->request->input('paginate', true);
+        $draw=$this->request->get('draw');
+        $searchValue = $this->request->get('search')['value']; // This is the value you want to search for
+        
+        $columns = [
+            'inventories.id as id',
+            'inventories.name',
+            'inventories.opening_qty',
+            'inventories.total_qty',
+            'inventories.opening_cost',
+            'inventories.avg_cost',
+            'units.name  as unit',
+        ];
+        $joins = [
+            [
+                'table' => 'units',
+                'first' => 'inventories.unit_id',
+                'operator' => '=',
+                'second' => 'units.id',
+                'type'=>'leftJoin'
+            ],
+        ];
+        // Initialize an array for the conditions
+        $filters = [];
+
+        if (!empty($searchValue)) {
+            // Using an associative array instead of a nested array
+            $filters['opening_qty'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
+            $filters['name'] = '%' . $searchValue . '%';
+            $filters['avg_cost'] = '%' . $searchValue . '%';
+            $filters['opening_cost'] = '%' . $searchValue . '%';
+            $filters['unit'] = '%' . $searchValue . '%';
+        }
+
+        // Fetch the records using QueryTrait's fetchRecords method
+        $result = $this->fetchRecords(
+            $this->table,
+            $columns,
+            $conditions = [],
+            $filters,
+            $joins,
+            $orderColumn,
+            $orderDirection,
+            $groupBy ,
+            $having ,
+            $perPage ,
+            $page ,
+            $paginate = true
+        );
+
+        // Return only the data if pagination is enabled, or full response if not paginated
+        return[
+            'data' => $result['data'],
+            'recordsTotal' => $result['recordsTotal'],
+            'recordsFiltered' => $result['recordsFiltered'],
+            'draw' => $draw,
+        ];
+    }
+    
+    public function store(){
+
+        $validate = Validator::make($this->request->all(), [
+            'name' => 'required|unique:inventories,name',
+            'opening_qty' => 'required',
+            'opening_cost' => 'required',
+            'unit_id' => 'required',
+            'edate' => 'required'
+        ]);
+
+        if ($validate->fails()) {
+            // Format the error messages as a single string with line breaks
+            $errorMessages = implode("\n", $validate->errors()->all());
+        
+            return response()->json([
+                'success' => false,
+                'message' => "\n" . $errorMessages
+            ], 422); // Unprocessable Entity
+        }
+        $opening_cost=$this->request->input('opening_qty')*$this->request->input('opening_cost');
+        $data=$this->request->all();
+        $data['total_qty']=$this->request->input('opening_qty');
+        $data['avg_cost']=$this->request->input('opening_cost');
+        $data['type']='debit';
+        $data['opening_cost']=$opening_cost;
+        DB::beginTransaction();
+    
+        try {
+           $inventory=Inventory::create($data);
+            $lastInsertedId = $inventory->id;
+            $track=['inv_id'=>$lastInsertedId,'in'=>$this->request->input('opening_qty'),'out'=>0,'total_cost'=>$opening_cost,'narrtion'=>'opening','entry_id'=>$lastInsertedId];
+            InventoryTrack::create($track);
+            $transaction = Transaction::create([
+                'account_id'  => 4,
+                'debit'        => $opening_cost,
+                'credit'       =>0,
+                'narration'    =>"inventory opening account",
+                'transaction_type'=>"opening",
+                'entry_id'=>$lastInsertedId,
+                'tdate'=>$this->request->input('edate')
+            ]);
+            $tid=$transaction->id;
+            $leger=[
+                'account_id'=>4,
+                'transaction_id'=>$tid,
+                'debit'        => $opening_cost,
+                'credit'       =>0,
+                'tdate'=>$this->request->input('edate')
+            ];
+            GeneralLedger::create($leger);
+            
+            logAction('Inverntory Created ', $lastInsertedId);
+            DB::commit();
+            // Success response
+            return response()->json([
+                'message' => 'Inventory  created successfully!',
+                'success' => true
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            \Log::error('Error creating inventory: ' . $e->getMessage());
+            return response()->json([
+                'message' =>  $e->getMessage(),
+                'success' => false
+            ]);
+        }
+        
+
+    }
+}
