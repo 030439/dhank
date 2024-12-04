@@ -20,6 +20,7 @@ return new class extends Migration
             $table->decimal('avg_cost', 10, 2)->default(0);
             $table->string('type')->default('0'); // Default to string with '0'
             $table->unsignedBigInteger('unit_id')->nullable()->default(0);; // Foreign key column
+            $table->date('edate');
             $table->timestamps();
             $table->softDeletes();
     

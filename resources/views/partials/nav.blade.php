@@ -14,7 +14,7 @@
         <!-- Search -->
         <div class="navbar-nav align-items-center">
           <div class="nav-item navbar-search-wrapper mb-0">
-                  <i>{{ __('Welcome!') }} / <?php echo $breadCrumb;?></i>
+                  <i>{{ __('Home') }} / <?php echo $breadCrumb;?></i>
             
           </div>
         </div>

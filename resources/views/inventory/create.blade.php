@@ -1,6 +1,6 @@
 @extends('layout.app')
-<?php $breadCrumb='Banks / <span class="text-primary">create</span></i>'?>
-@section('title', 'create bank')
+<?php $breadCrumb='inventory / <span class="text-primary">add-inventory</span></i>'?>
+@section('title', 'add-inventory')
 @section('content')
 <div class="content-wrapper">
 
@@ -17,7 +17,7 @@
 
             <form id="bankform" class="row g-6" onSubmit="return false">
               <div class="col-12">
-                <h6>1. Account Details</h6>
+                <h6> Inventory Details</h6>
                 <hr class="mt-0" />
               </div>
               <div class="col-md-4">
@@ -27,7 +27,7 @@
               <div class="col-md-4">
                     <label for="unit" class="form-label">Unit Type </label>
                         <div class="dropdown bootstrap-select w-100 dropup">
-                            <select id="unit" name="unit_id " class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                            <select id="unit" name="unit_id" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
                             <option selectd >Select</option>
                                 @if($units)
                                 @foreach($units as $unit)
@@ -147,7 +147,7 @@
 
                             // Redirect after success
                             setTimeout(function() {
-                                window.location.href = "/charts-of-account/list";
+                                window.location.href = "/inventory/list";
                             }, 2000); 
                         } else {
                             Swal.fire({

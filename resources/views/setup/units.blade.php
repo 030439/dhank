@@ -81,7 +81,7 @@
                                         @foreach ($units_expCat['units'] as $unit)
                                         <tr>
                                         <td><span class="fw-medium">{{ $unit['name'] }}</span></td>
-                                        <td><span class="fw-medium">{{ $unit['name'] }}</span></td>
+                                        <td><span class="fw-medium">{{ $unit['conversion'] }}</span></td>
                                         <td>
                                             <div class="dropdown">
                                             <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ti ti-dots-vertical"></i></button>
@@ -266,12 +266,12 @@
         });
     }
 
-    function createSize(plotsize,conversion) {
+    function createSize(conversion,name) {
         // Function to handle plot size creation logic
         $.ajax({
             method: "POST",
             url: "/setup/unit",
-            data: { name: plotsize,conversion:conversion },
+            data: { name: name,conversion:conversion },
             headers: {
                 "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
             },

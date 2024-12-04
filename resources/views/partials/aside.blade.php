@@ -133,11 +133,23 @@
         <div>Stock</div>
       </a>
       <ul class="menu-sub">
-        <li class="menu-item">
-              <a href="{{ route('inventory.index') }}" class="menu-link">
-                <div>Inventory </div>
+      <li class="menu-item" style="">
+          <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <div >Inventory</div>
+          </a>
+          <ul class="menu-sub">
+            <li class="menu-item">
+              <a  class="menu-link" href="{{ route('inventory.index') }}">
+                <div>Raw Materials</div>
               </a>
             </li>
+            <li class="menu-item">
+              <a  class="menu-link" href="{{ route('finish-products.index') }}">
+                <div>Products</div>
+              </a>
+            </li>
+          </ul>
+        </li>
 
         <li class="menu-item" style="">
           <a href="javascript:void(0);" class="menu-link menu-toggle">

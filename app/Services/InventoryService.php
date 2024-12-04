@@ -3,8 +3,11 @@
 namespace App\Services;
 
 use App\Traits\QueryTrait;
-use App\Traits\HandlesTransactions;
 use Illuminate\Http\Request;
+use App\Models\Inventory;
+use App\Models\InventoryTrack;
+use App\Models\Transaction;
+use App\Models\GeneralLedger;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
@@ -13,18 +16,18 @@ use Exception;
 class InventoryService
 {
     //
-    use QueryTrait,HandlesTransactions;
+    use QueryTrait;
 
     protected $table;
     protected $request;
 
     public function __construct(Request $request)
     {
-        $this->table = 'contacts'; // Define the table name for users
+        $this->table = 'inventories'; // Define the table name for users
         $this->request = $request; // Inject Request
     }
 
-    public function getAll()
+    public function listing()
     {
         // Use request parameters with fallback defaults
         $perPage = $this->request->input('length', 10);
@@ -39,21 +42,20 @@ class InventoryService
         $searchValue = $this->request->get('search')['value']; // This is the value you want to search for
         
         $columns = [
-            'contacts.id',
-            'contacts.name',
-            'contacts.phone',
-            'contacts.cnic',
-            'contacts.address',
-            'contacts.opening_balance',
-            'contacts.opening_balance_type',
-            'contact_type.name  as type',
+            'inventories.id as id',
+            'inventories.name',
+            'inventories.opening_qty',
+            'inventories.total_qty',
+            'inventories.opening_cost',
+            'inventories.avg_cost',
+            'units.name  as unit',
         ];
         $joins = [
             [
-                'table' => 'contact_type',
-                'first' => 'contacts.type',
+                'table' => 'units',
+                'first' => 'inventories.unit_id',
                 'operator' => '=',
-                'second' => 'contact_type.id',
+                'second' => 'units.id',
                 'type'=>'leftJoin'
             ],
         ];
@@ -62,12 +64,11 @@ class InventoryService
 
         if (!empty($searchValue)) {
             // Using an associative array instead of a nested array
-            $filters['company_name'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
+            $filters['opening_qty'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
             $filters['name'] = '%' . $searchValue . '%';
-            $filters['phone'] = '%' . $searchValue . '%';
-            $filters['cnic'] = '%' . $searchValue . '%';
-            $filters['opening_balance_type'] = '%' . $searchValue . '%';
-            $filters['type'] = '%' . $searchValue . '%';
+            $filters['avg_cost'] = '%' . $searchValue . '%';
+            $filters['opening_cost'] = '%' . $searchValue . '%';
+            $filters['unit'] = '%' . $searchValue . '%';
         }
 
         // Fetch the records using QueryTrait's fetchRecords method
@@ -95,14 +96,13 @@ class InventoryService
         ];
     }
     public function store(){
+
         $validate = Validator::make($this->request->all(), [
-            'type' => 'required|numeric',
-            'name' => 'required',
-            'phone' => 'required',
-            'address' => 'required',
-            'cnic' => 'nullable',
-            'opening_balance' => 'required|numeric',
-            'opening_balance_type' => 'required',
+            'name' => 'required|unique:inventories,name',
+            'opening_qty' => 'required',
+            'opening_cost' => 'required',
+            'unit_id' => 'required',
+            'edate' => 'required'
         ]);
 
         if ($validate->fails()) {
@@ -114,6 +114,54 @@ class InventoryService
                 'message' => "\n" . $errorMessages
             ], 422); // Unprocessable Entity
         }
-        dd($this->request->all());
+        $opening_cost=$this->request->input('opening_qty')*$this->request->input('opening_cost');
+        $data=$this->request->all();
+        $data['total_qty']=$this->request->input('opening_qty');
+        $data['avg_cost']=$this->request->input('opening_cost');
+        $data['type']='debit';
+        $data['opening_cost']=$opening_cost;
+        DB::beginTransaction();
+    
+        try {
+           $inventory=Inventory::create($data);
+            $lastInsertedId = $inventory->id;
+            $track=['inv_id'=>$lastInsertedId,'in'=>$this->request->input('opening_qty'),'out'=>0,'total_cost'=>$opening_cost,'narrtion'=>'opening','entry_id'=>$lastInsertedId];
+            InventoryTrack::create($track);
+            $transaction = Transaction::create([
+                'account_id'  => 4,
+                'debit'        => $opening_cost,
+                'credit'       =>0,
+                'narration'    =>"inventory opening account",
+                'transaction_type'=>"opening",
+                'entry_id'=>$lastInsertedId,
+                'tdate'=>$this->request->input('edate')
+            ]);
+            $tid=$transaction->id;
+            $leger=[
+                'account_id'=>4,
+                'transaction_id'=>$tid,
+                'debit'        => $opening_cost,
+                'credit'       =>0,
+                'tdate'=>$this->request->input('edate')
+            ];
+            GeneralLedger::create($leger);
+            
+            logAction('Inverntory Created ', $lastInsertedId);
+            DB::commit();
+            // Success response
+            return response()->json([
+                'message' => 'Inventory  created successfully!',
+                'success' => true
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            \Log::error('Error creating inventory: ' . $e->getMessage());
+            return response()->json([
+                'message' =>  $e->getMessage(),
+                'success' => false
+            ]);
+        }
+        
+
     }
 }

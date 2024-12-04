@@ -8,4 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class GeneralLedger extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'account_id',
+        'transaction_id',
+        'debit',
+        'credit',
+        'tdate'
+    ];
 }

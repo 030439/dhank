@@ -27,7 +27,7 @@ $(function() {
             scrollX: true,
             pageLength: 10,
             ajax: {
-                url: "/api/chartsofaccount/listing",
+                url: "/inventory/listing",
                 headers: {
                     "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
                 },
@@ -35,13 +35,12 @@ $(function() {
                 dataSrc: "data" // Server response should contain the "data" key for rows
             },
             columns: [   // Map to 'name' in the returned JSON
-                { data: 'account_id',title:"code" },       // Map to 'id' in the returned JSON
-                { data: 'account_id',title:"name" },     // Map to 'name' in the returned JSON
-                { data: 'account_id',title:"type" },       // Map to 'id' in the returned JSON
-                { data: 'account_id',title:"parent" }, 
-                { data: 'account_id',title:"opening" },  
-                { data: 'account_id',title:"balance" },  
-                { data: 'account_id',title:"actions" },    
+                { data: 'name',title:"Name" },       // Map to 'id' in the returned JSON
+                { data: 'opening_qty',title:"Opening-Qty" },     // Map to 'name' in the returned JSON
+                { data: 'total_qty',title:"Total-Qty" },       // Map to 'id' in the returned JSON
+                { data: 'unit',title:"Unit" }, 
+                { data: 'avg_cost',title:"Average-Cost" },   
+                { data: 'id',title:"actions" }, 
             ],
             columnDefs: [
                
@@ -49,49 +48,35 @@ $(function() {
                 {
                     targets: 0,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.account_code + "</span>";
+                        return '<span class="text-heading">' + a.name + "</span>";
                     }
                     
                 },
                 {
                     targets: 1,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.account_name + "</span>";
+                        return '<span class="text-heading">' + a.opening_qty + "</span>";
                     }
                     
                 },
                 {
                     targets: 2,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.account_type + "</span>";
+                        return '<span class="text-heading">' + a.total_qty + "</span>";
                     }
                 },
                 {
                     targets: 3,
                     render: function(t, e, a, s) {
-                        var parent;
-                        if(a.parent_account_id=""){
-                            parent=a.parent_account_id;
-                        }
-                        else{
-                            parent="-";
-                        }
-                        return '<span class="text-heading">' + parent + "</span>";
+                        return '<span class="text-heading">' + a.unit + "</span>";
                     }
                 },
                 {
                     targets: 4,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.opening_balance + "</span>";
+                        return '<span class="text-heading">' + a.avg_cost + "</span>";
                     }
                 },
-                {
-                    targets: 5,
-                    render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.opening_balance_type + "</span>";
-                    }
-                },
-               
                 
                 {
                     targets: -1,
@@ -203,7 +188,7 @@ $(function() {
                 }],
             },
             {
-                text: '<i class="ti ti-plus ti-xs me-0 me-sm-2"></i><span class="d-none d-sm-inline-block">Add New Account</span>',
+                text: '<i class="ti ti-plus ti-xs me-0 me-sm-2"></i><span class="d-none d-sm-inline-block">Add New Inventory</span>',
                 className: "add-new btn btn-primary mb-6 mb-md-0 waves-effect waves-light",
                 attr: {
                     onclick: "window.location.href='/inventory/add-inventory'"

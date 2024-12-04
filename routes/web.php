@@ -78,8 +78,10 @@ Route::middleware('auth')->group(function () {
     ->prefix('inventory')
     ->group(function(){
         Route::get('list','index')->name('inventory.index');
+        Route::post('listing','listing')->name('inventory.read');
         Route::get('add-inventory','create')->name('inventory.write');
         Route::post('store','store')->name('inventory.create');
+        
     });
 
 });

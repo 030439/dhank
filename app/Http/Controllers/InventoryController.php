@@ -19,6 +19,10 @@ class InventoryController extends Controller
     {
         return view('inventory.index');
     }
+    public function listing(){
+        return $this->inventoryservice->listing();
+    }
+    
     //inventory create form
     public function create(Request $req)
     {
