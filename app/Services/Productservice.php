@@ -103,7 +103,8 @@ class Productservice
             'name' => 'required|unique:inventories,name',
             'opening_qty' => 'required',
             'opening_cost' => 'required',
-            'unit_id' => 'required',
+            'products.*' => 'required|integer|exists:inventories,id',
+            'qty.*' => 'required|integer|min:1',
             'edate' => 'required'
         ]);
 
@@ -116,21 +117,35 @@ class Productservice
                 'message' => "\n" . $errorMessages
             ], 422); // Unprocessable Entity
         }
-        $opening_cost=$this->request->input('opening_qty')*$this->request->input('opening_cost');
-        $data=$this->request->all();
-        $data['total_qty']=$this->request->input('opening_qty');
-        $data['avg_cost']=$this->request->input('opening_cost');
-        $data['type']='debit';
-        $data['opening_cost']=$opening_cost;
+    
         DB::beginTransaction();
     
         try {
-           $inventory=Inventory::create($data);
+            $products = $this->request->input('products');
+            $quantities = $this->request->input('qty');
+            foreach ($products as $index => $productId) {
+                $records=[];
+                $records['name']=$this->request->input('name');
+                $records['inv_id']=$products[$index];
+                $records['inv_qty']=$quantities[$index];
+                $records['edate']=$this->request->input('edate');
+                FinishProduct::create($records);
+            }
+            $opening_cost=$this->request->input('opening_qty')*$this->request->input('opening_cost');
+            $data['name']=$this->request->input('name');
+            $data['opening_qty']=$this->request->input('opening_qty');
+            $data['edate']=$this->request->input('edate');
+            $data['total_qty']=$this->request->input('opening_qty');
+            $data['avg_cost']=$this->request->input('opening_cost');
+            $data['type']='finish';
+            $data['opening_cost']=$opening_cost;
+
+            $inventory=Inventory::create($data);
             $lastInsertedId = $inventory->id;
             $track=['inv_id'=>$lastInsertedId,'in'=>$this->request->input('opening_qty'),'out'=>0,'total_cost'=>$opening_cost,'narrtion'=>'opening','entry_id'=>$lastInsertedId];
             InventoryTrack::create($track);
             $transaction = Transaction::create([
-                'account_id'  => 4,
+                'account_id'  => 5,
                 'debit'        => $opening_cost,
                 'credit'       =>0,
                 'narration'    =>"inventory opening account",
@@ -140,13 +155,13 @@ class Productservice
             ]);
             $tid=$transaction->id;
             $leger=[
-                'account_id'=>4,
+                'account_id'=>5,
                 'transaction_id'=>$tid,
                 'debit'        => $opening_cost,
                 'credit'       =>0,
                 'tdate'=>$this->request->input('edate')
             ];
-            GeneralLedger::create($leger);
+             GeneralLedger::create($leger);
             
             logAction('Inverntory Created ', $lastInsertedId);
             DB::commit();

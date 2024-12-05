@@ -24,42 +24,40 @@
                 <label class="form-label" for="name"> Name</label>
                 <input type="text" id="name" class="form-control" placeholder=" name" name="name" />
               </div>
-            <div class="col-md-3">
-                    <label class="form-label" for="alignment-birthdate"> Date</label>
-                    <input type="date" id="alignment-birthdate" class="form-control" name="edate" placeholder="YYYY-MM-DD">
-            </div>
-              <div class="col-md-3">
-                <label class="form-label" for="opening-qty">Opening Quantity</label>
-                <input type="number" id="opening-qty" class="form-control" placeholder="0000" name="opening_qty" />
-              </div>
-              <div class="col-md-3">
-                <label class="form-label" for="opening-cost">Opening Cost</label>
-                <input type="number" id="opening-cost" class="form-control" placeholder="000000" name="opening_cost" />
-              </div>
-              <div class="col-12 row" id="directory">
-                <div class="col-md-4">
-                    <label for="raw_material_id-0" class="form-label">Raw Product/Inventory </label>
-                    <div class="dropdown bootstrap-select w-100 dropup">
-                        <select id="raw_material_id-0" name="products[]" title="0" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
-                            <option selectd >Select</option>
-                            @if($inventory)
-                            @foreach($inventory as $product)
-                            <option value="{{$product->id}}" >{{$product->name}}</option>
-                            @endforeach
-                            @endif
-                        </select>
+                <div class="col-md-3">
+                        <label class="form-label" for="alignment-birthdate"> Date</label>
+                        <input type="date" id="alignment-birthdate" class="form-control" name="edate" placeholder="YYYY-MM-DD">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label" for="opening-qty">Opening Quantity</label>
+                    <input type="number" id="opening-qty" class="form-control" placeholder="0000" name="opening_qty" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label" for="opening-cost">Opening Cost</label>
+                    <input type="number" id="opening-cost" class="form-control" placeholder="000000" name="opening_cost" />
+                </div>
+                <div class="col-12 row" id="directory">
+                    <div class="col-md-4">
+                        <label for="raw_material_id-0" class="form-label">Raw Product/Inventory </label>
+                        <div class="dropdown bootstrap-select w-100 dropup">
+                            <select id="raw_material_id-0" name="products[]" title="0" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                                <option selected >Select</option>
+                                @if($inventory)
+                                @foreach($inventory as $product)
+                                <option value="{{$product->id}}" >{{$product->name}}</option>
+                                @endforeach
+                                @endif
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label" for="opening-cost">Quantity</label>
+                        <input type="text" id="opening-cost" class="form-control" placeholder="000000" name="qty[]" />
+                    </div>
+                    <div class="col-md-2">
+                        <p class="plus-custom btn btn-info mt-6 mcustom"><i class="fa fa-plus"></i></p>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <label class="form-label" for="opening-cost">Quantity</label>
-                    <input type="text" id="opening-cost" class="form-control" placeholder="000000" name="qty[]" />
-                </div>
-                <div class="col-md-2">
-                    <p class="plus-custom btn btn-info mt-6 mcustom"><i class="fa fa-plus"></i></p>
-                </div>
-            </div>
-               
-              
                 
                 <div class="col-12">
                 <button type="submit" id="add-btn" name="submitButton" class="btn btn-primary">Submit</button>
@@ -194,7 +192,7 @@
 
                             // Redirect after success
                             setTimeout(function() {
-                                window.location.href = "/inventory/list";
+                                window.location.href = "/finish-products/list";
                             }, 2000); 
                         } else {
                             Swal.fire({
@@ -215,77 +213,75 @@
                 }, 1000); // Delay of 1 second (1000 milliseconds)
             }
         </script>
-          <script>
-        
-
-        document.addEventListener('DOMContentLoaded', () => {
-          let counter = 1;
-            function addNewFields() {
-                let newElement = document.createElement('div');
-                newElement.classList.add( 'align-items-end', 'w-100', 'flex-wrap', 'd-flex');
-                let innerContent = `
-                <div class="col-md-12 row">
-                <div class="col-md-4 ">
-                    <label for="raw_material_id-${counter}" class="form-label"> </label>
-                    <div class="dropdown bootstrap-select w-100 dropup">
-                        <select title="${counter}" id="raw_material_id-${counter}" name="products[]"  class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
-                           
-                        </select>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+            let counter = 1;
+                function addNewFields() {
+                    let newElement = document.createElement('div');
+                    newElement.classList.add( 'align-items-end', 'w-100', 'flex-wrap', 'd-flex');
+                    let innerContent = `
+                    <div class="col-md-12 row">
+                    <div class="col-md-4 ">
+                        <label for="raw_material_id-${counter}" class="form-label"> </label>
+                        <div class="dropdown bootstrap-select w-100 dropup">
+                            <select title="${counter}" id="raw_material_id-${counter}" name="products[]"  class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                            
+                            </select>
+                        </div>
                     </div>
+
+                
+                    <div class="col-md-4">
+                    <label class="form-label" for="opening-cost"></label>
+                    <input type="text" id="opening-cost" class="form-control" placeholder="000000" name="qty[]" />
                 </div>
-
-               
-                <div class="col-md-4">
-                <label class="form-label" for="opening-cost"></label>
-                <input type="text" id="opening-cost" class="form-control" placeholder="000000" name="qty[]" />
-              </div>
-                    
-                    
-                    <div class="col-md-1">
-                        <p class="mcustom btn btn-info mt-6 plus-custom"><i class="fa fa-plus"></i></p>
-                    </div>
-                    <div class="col-md-1">
-                        <p class="mcustom btn btn-danger mt-6 minus-custom"><i class="fa fa-minus"></i></p>
-                    </div></div>`;
-                    
-                newElement.innerHTML = innerContent;
-    
-                let container = document.getElementById('directory');
-                container.appendChild(newElement);
-                var fid=counter;
-                    parentAccount("raw_material_id-"+fid);
-                newElement.querySelector('.plus-custom').addEventListener('click', () => {
+                        
+                        
+                        <div class="col-md-1">
+                            <p class="mcustom btn btn-info mt-6 plus-custom"><i class="fa fa-plus"></i></p>
+                        </div>
+                        <div class="col-md-1">
+                            <p class="mcustom btn btn-danger mt-6 minus-custom"><i class="fa fa-minus"></i></p>
+                        </div></div>`;
+                        
+                    newElement.innerHTML = innerContent;
+        
+                    let container = document.getElementById('directory');
+                    container.appendChild(newElement);
                     var fid=counter;
-                    addNewFields();
-                    parentAccount("raw_material_id-"+fid);
-                    newElement.querySelector('.plus-custom').parentElement.style.display = 'none';
-                });
-    
-                counter++;
-                newElement.querySelector('.minus-custom').addEventListener('click', () => {
-                    container.removeChild(newElement);
-                    newElement.querySelector('.plus-custom').parentElement.style.display = 'block';
-                    const buttons = document.querySelectorAll('.plus-custom');
-                    const lastButton = buttons[buttons.length - 1];
-                    lastButton.parentElement.style.display = 'block';
-                });
-                $(".select22").each((_i, e) => {
-                    var $e = $(e);
-                    $e.select2({
-                    theme: 'bootstrap4',
-                      width: '100%' ,
-                      dropdownParent: $e.parent()
+                        parentAccount("raw_material_id-"+fid);
+                    newElement.querySelector('.plus-custom').addEventListener('click', () => {
+                        var fid=counter;
+                        addNewFields();
+                        parentAccount("raw_material_id-"+fid);
+                        newElement.querySelector('.plus-custom').parentElement.style.display = 'none';
                     });
-                  })
-            }
-    
-            document.querySelectorAll('.plus-custom').forEach((button) => {
-                button.addEventListener('click', () => {
-                    addNewFields();
-                    button.parentElement.style.display = 'none';
+        
+                    counter++;
+                    newElement.querySelector('.minus-custom').addEventListener('click', () => {
+                        container.removeChild(newElement);
+                        newElement.querySelector('.plus-custom').parentElement.style.display = 'block';
+                        const buttons = document.querySelectorAll('.plus-custom');
+                        const lastButton = buttons[buttons.length - 1];
+                        lastButton.parentElement.style.display = 'block';
+                    });
+                    $(".select22").each((_i, e) => {
+                        var $e = $(e);
+                        $e.select2({
+                        theme: 'bootstrap4',
+                        width: '100%' ,
+                        dropdownParent: $e.parent()
+                        });
+                    })
+                }
+        
+                document.querySelectorAll('.plus-custom').forEach((button) => {
+                    button.addEventListener('click', () => {
+                        addNewFields();
+                        button.parentElement.style.display = 'none';
+                    });
                 });
             });
-        });
-    </script>
+        </script>
 
     @endsection 

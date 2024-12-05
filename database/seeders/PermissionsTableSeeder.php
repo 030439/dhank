@@ -80,6 +80,12 @@ class PermissionsTableSeeder extends Seeder
             ['name' => 'finish-products.create', 'guard_name' => 'web'],
             ['name' => 'finish-products.delete', 'guard_name' => 'web'],
             ['name' => 'finish-products.list', 'guard_name' => 'web'],
+            
+            ['name' => 'designs.read', 'guard_name' => 'web'],
+            ['name' => 'designs.write', 'guard_name' => 'web'],
+            ['name' => 'designs.create', 'guard_name' => 'web'],
+            ['name' => 'designs.delete', 'guard_name' => 'web'],
+            ['name' => 'designs.list', 'guard_name' => 'web'],
         ];
 
         // Insert permissions

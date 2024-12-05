@@ -11,6 +11,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\SetupController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\FinishController;
+use App\Http\Controllers\DesignController;
 
 
 use App\Http\Controllers\ChartOfAccount;
@@ -93,6 +94,14 @@ Route::middleware('auth')->group(function () {
         Route::get('add','create')->name('finish-products.write');
         Route::post('store','store')->name('finish-products.create');
         Route::post('get-inventory-products','getInventoryProducts');
+    });
+    Route::controller(DesignController::class)
+    ->prefix('designs')
+    ->group(function(){
+        Route::get('list','index')->name('designs.index');
+        Route::post('listing','listing')->name('finish-products.read');
+        Route::get('add','create')->name('finish-products.write');
+        Route::post('store','store')->name('finish-products.create');
     });
 
 });

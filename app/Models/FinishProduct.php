@@ -8,4 +8,10 @@ use Illuminate\Database\Eloquent\Model;
 class FinishProduct extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'name',
+        'inv_id',
+        'inv_qty',
+        'edate',
+    ];
 }
