@@ -35,9 +35,9 @@
 
 
     <!-- Apps & Pages -->
-    <li class="menu-header small">
+    <!-- <li class="menu-header small">
       <span class="menu-header-text" >User - Accounts</span>
-    </li>
+    </li> -->
  
    
     <li class="menu-item  ">
@@ -70,9 +70,9 @@
   
 
     <!-- plot setup  -->
-    <li class="menu-header small">
+    <!-- <li class="menu-header small">
       <span class="menu-header-text">Apps &amp; Pages</span>
-    </li>
+    </li> -->
     <li class="menu-item" style="">
       <a href="javascript:void(0);" class="menu-link menu-toggle">
         <i class="menu-icon tf-icons ti ti-map"></i>
@@ -84,19 +84,6 @@
                 <div>Listing </div>
               </a>
             </li>
-
-        <li class="menu-item" style="">
-          <a href="javascript:void(0);" class="menu-link menu-toggle">
-            <div >Setup</div>
-          </a>
-          <ul class="menu-sub">
-            <li class="menu-item">
-              <a  class="menu-link">
-                <div>Plot size</div>
-              </a>
-            </li>
-          </ul>
-        </li>
       </ul>
     </li>
 
@@ -148,6 +135,11 @@
                 <div>Finish Products</div>
               </a>
             </li>
+            <!-- <li class="menu-item">
+              <a  class="menu-link" href="{{ route('designs.index') }}">
+                <div>Designs</div>
+              </a>
+            </li> -->
           </ul>
         </li>
 
@@ -162,7 +154,7 @@
               </a>
             </li>
             <li class="menu-item">
-              <a  class="menu-link" href="{{ route('designs.index') }}">
+              <a  class="menu-link" href="{{ route('machine.index') }}">
                 <div>Machines & Designs</div>
               </a>
             </li>
@@ -172,12 +164,20 @@
     </li>
 
 
-   
- 
-    <li class="menu-header small">
-      <span class="menu-header-text" >Finance</span>
+    <li class="menu-item" style="">
+      <a href="javascript:void(0);" class="menu-link menu-toggle">
+        <i class="menu-icon tf-icons ti ti-map"></i>
+        <div>Purchase</div>
+      </a>
+      <ul class="menu-sub">
+      <li class="menu-item" style="">
+          <a href="{{ route('purchase.index') }}" class="menu-link">
+            <div >Purchase List</div>
+          </a>
+        </li>
+      </ul>
     </li>
-
+ 
    
     
   </ul>

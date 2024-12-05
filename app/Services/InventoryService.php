@@ -42,6 +42,7 @@ class InventoryService
         $searchValue = $this->request->get('search')['value']; // This is the value you want to search for
         
         $columns = [
+            
             'inventories.id as id',
             'inventories.name',
             'inventories.opening_qty',

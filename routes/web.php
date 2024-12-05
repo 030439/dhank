@@ -71,9 +71,9 @@ Route::middleware('auth')->group(function () {
         Route::get('getunits','getunits');
         Route::post('expense-category','expCatStore')->name('expense-category');
         Route::post('unit','unitStore')->name('unit.store');
-        Route::get('machines-and-designs','machinesAndDesigns')->name('designs.index');
-        Route::post('machine','machineStore')->name('designs.delete');
-        Route::post('design','designStore')->name('designs.store');
+        Route::get('machines-and-designs','machinesAndDesigns')->name('machine.index');
+        Route::post('machine','machineStore')->name('machine.delete');
+        Route::post('design','designStore')->name('machine.store');
     });
 
     //inventory management

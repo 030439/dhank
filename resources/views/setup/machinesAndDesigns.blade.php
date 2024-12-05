@@ -130,17 +130,32 @@
                         <h4 class="mb-2">Add New Design </h4>
                         </div>
                         <form id="addPermissionForm" class="row" onsubmit="return false">
-                        <div class="col-12 mb-4">
+                        <div class="col-6 mb-4">
                             <label class="form-label" for="modalPermissionName"> Name</label>
                             <input type="text" id="modalPermissionName" name="name" class="form-control" placeholder="Design Name">
                             <div class="fv-plugins-message-container invalid-feedbacks"></div>
                         </div>
-                        <div class="col-12 mb-4">
+                        <div class="col-6 mb-4">
                             <label class="form-label" for="dcode"> Code</label>
                             <input type="text" id="dcode" name="code" class="form-control" placeholder="Design Code">
                             <div class="fv-plugins-message-container invalid-feedbacks"></div>
                         </div>
-                        <div class="col-12 mb-4">
+                        <div class="col-6 mb-4">
+                            <label class="form-label" for="open"> Opening Quantity</label>
+                            <input type="number" id="open" name="open" class="form-control" placeholder="00000">
+                            <div class="fv-plugins-message-container invalid-feedbacks"></div>
+                        </div>
+                        <div class="col-6 mb-4">
+                            <label class="form-label" for="cost"> Opening Cost</label>
+                            <input type="number" id="cost" name="cost" class="form-control" placeholder="00000">
+                            <div class="fv-plugins-message-container invalid-feedbacks"></div>
+                        </div>
+                        <div class="col-6 mb-4">
+                            <label class="form-label" for="edate"> date </label>
+                            <input type="date" id="edate" name="edate" class="form-control" >
+                            <div class="fv-plugins-message-container invalid-feedbacks"></div>
+                        </div>
+                        <div class="col-6 mb-4">
                             <label class="form-label" for="designImage"> Image</label>
                             <input type="file" id="designImage" name="designImage" class="form-control">
                             <div class="fv-plugins-message-container invalid-feedbacks"></div>
@@ -203,8 +218,9 @@
 <script src="../../assets/vendor/libs/hammer/hammer.js"></script>
 <script src="../../assets/vendor/libs/i18n/i18n.js"></script>
 <script src="../../assets/vendor/libs/typeahead-js/typeahead.js"></script>
+<script src="../../assets/vendor/libs/sweetalert2/sweetalert2.js"></script>
 <script src="../../assets/vendor/js/menu.js"></script>
-
+<script src="../../assets/js/extended-ui-sweetalert2.js"></script>
 <!-- endbuild -->
 
 
@@ -260,34 +276,78 @@
         toast.addEventListener("transitionend", () => toast.remove());
     }, 5000);
 }
-    function createDesign(formData) {
-        $.ajax({
-            method: "POST",
-            url: "/setup/design",
-            data: formData,
-            processData: false, // Prevent jQuery from processing the data
-            contentType: false, 
-            headers: {
-                "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
-            },
-            success: function(data) {
-                
-                if (data.success == true) {
-                    // Handle success (you could reset the form, show success message, etc.)
-                    showToast(data.message, "success");
-                    setTimeout(() => {
-                         window.location.reload(); // Reload the page
-                    }, 2000);
-                } else {
-                    // Handle failure
-                    showToast("Error: " + data.message, "danger");
-                }
-            },
-            error: function() {
-                console.error('Could not load roles.');
+
+function createDesign(formData) {
+                // Show loading dialog for 1 second before submitting the form
+                Swal.fire({
+                    title: "Processing...",
+                    text: "Please wait",
+                    icon: "info",
+                    showConfirmButton: false,
+                    allowOutsideClick: false,
+                    allowEscapeKey: false,
+                    willOpen: () => {
+                        Swal.showLoading(); // Show the loading spinner
+                    },
+                });
+
+                // Wait for 1 second before submitting the form
+                setTimeout(function () {
+                    // Create a new FormData object from the form
+
+                    fetch("/setup/design", {
+                        method: "POST",
+                        body: formData,
+                        headers: {
+                            "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
+                        },
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            Swal.close(); // Close the loading dialog
+                        
+                            Swal.fire({
+                                icon: 'error',
+                                text: response,
+                            });
+                        }
+                        return response.json(); // Assuming JSON response
+                    })
+                    .then(data => {
+                        Swal.close(); // Close the loading dialog
+                        
+                        if (data.success) {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Success!',
+                                text: data.message,
+                                showConfirmButton: false,
+                                timer: 2000
+                            });
+
+                            // Redirect after success
+                            setTimeout(function() {
+                                window.location.reload();
+                            }, 2000); 
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error',
+                                text: data.message,
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        Swal.close(); // Close the loading dialog
+                        
+                        Swal.fire({
+                            icon: 'error',
+                            text: error,
+                        });
+                    });
+                }, 1000); // Delay of 1 second (1000 milliseconds)
             }
-        });
-    }
+   
 
     function createMachine(areaCode,headCode,size) {
         // Function to handle plot size creation logic
@@ -383,6 +443,21 @@
             setError(dcode, " Design Code is required.");
             isValid = false;
         }
+        const cost = document.getElementById("cost");
+        if (cost.value.trim() === "") {
+            setError(cost, " Cost  is required.");
+            isValid = false;
+        }
+        const open = document.getElementById("open");
+        if (open.value.trim() === "") {
+            setError(open, " Opening Qty  is required.");
+            isValid = false;
+        }
+        const edate = document.getElementById("edate");
+        if (edate.value.trim() === "") {
+            setError(edate, " date  is required.");
+            isValid = false;
+        }
         const designImage = document.getElementById("designImage");
         if (designImage.files.length === 0) {
             setError(designImage, "Image is required.");
@@ -393,6 +468,9 @@
         if (isValid) {
             const formData = new FormData();
             formData.append("name", location.value);
+            formData.append("opening_qty", open.value);
+            formData.append("opening_cost", cost.value);
+            formData.append("edate", edate.value);
             formData.append("code", dcode.value);
             formData.append("image", designImage.files[0]); // Add the image file
 

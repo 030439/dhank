@@ -7,6 +7,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use App\Models\Inventory;
+use App\Models\InventoryTrack;
+use App\Models\Transaction;
+use App\Models\GeneralLedger;
 use Illuminate\Http\JsonResponse;
 use Exception;
 class SetupService
@@ -221,6 +225,9 @@ class SetupService
     {
         $validate = Validator::make($this->request->all(), [
             'name' => 'required',
+            'opening_qty' => 'required',
+            'opening_cost' => 'required',
+            'edate' => 'required',
             'code' => 'required',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
@@ -264,6 +271,38 @@ class SetupService
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
+            $opening_cost=$this->request->input('opening_qty')*$this->request->input('opening_cost');
+            $data['name']=$this->request->input('name');
+            $data['opening_qty']=$this->request->input('opening_qty');
+            $data['edate']=$this->request->input('edate');
+            $data['total_qty']=$this->request->input('opening_qty');
+            $data['avg_cost']=$this->request->input('opening_cost');
+            $data['type']='finish';
+            $data['opening_cost']=$opening_cost;
+
+            $inventory=Inventory::create($data);
+            $lastInsertedId = $inventory->id;
+            $track=['inv_id'=>$lastInsertedId,'in'=>$this->request->input('opening_qty'),'out'=>0,'total_cost'=>$opening_cost,'narrtion'=>'opening','entry_id'=>$lastInsertedId];
+            InventoryTrack::create($track);
+            $transaction = Transaction::create([
+                'account_id'  => 6,
+                'debit'        => $opening_cost,
+                'credit'       =>0,
+                'narration'    =>"inventory opening account",
+                'transaction_type'=>"opening",
+                'entry_id'=>$lastInsertedId,
+                'tdate'=>$this->request->input('edate')
+            ]);
+            $tid=$transaction->id;
+            $leger=[
+                'account_id'=>6,
+                'transaction_id'=>$tid,
+                'debit'        => $opening_cost,
+                'credit'       =>0,
+                'tdate'=>$this->request->input('edate')
+            ];
+             GeneralLedger::create($leger);
+            
 
             logAction('design Created', $lastInsertedId);
 
