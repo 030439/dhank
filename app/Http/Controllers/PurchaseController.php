@@ -15,7 +15,7 @@ class PurchaseController extends Controller
     //inventory index 
     public function index()
     {
-        return view('inventory.index');
+        return view('purchase.index');
     }
     public function listing(){
         return $this->purchaseservice->listing();
