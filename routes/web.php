@@ -85,6 +85,8 @@ Route::middleware('auth')->group(function () {
         Route::post('listing','listing')->name('inventory.read');
         Route::get('add-inventory','create')->name('inventory.write');
         Route::post('store','store')->name('inventory.create');
+        Route::post('get-inventory-products-type','getInventoryProductsType');
+        Route::post('get-inventory-item-by-type','getInventoryProductsByType');
     });
     //Finish Products controller
     Route::controller(FinishController::class)
@@ -109,6 +111,7 @@ Route::middleware('auth')->group(function () {
     ->group(function(){
         Route::get('list','index')->name('purchase.index');
         Route::post('listing','listing')->name('purchase.read');
+        Route::get('create','create')->name('purchase.create');
     });
 
 });
