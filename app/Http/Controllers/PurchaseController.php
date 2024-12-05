@@ -1,15 +1,15 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Services\Purchaseservice;
 use Illuminate\Http\Request;
 
 class PurchaseController extends Controller
 {
-    protected $inventoryservice;
-    public function __construct(InventoryService $inventoryservice)
+    protected $purchaseservice;
+    public function __construct(Purchaseservice $purchaseservice)
     {
-        $this->inventoryservice = $inventoryservice;
+        $this->purchaseservice = $purchaseservice;
        
     }
     //inventory index 
@@ -18,6 +18,6 @@ class PurchaseController extends Controller
         return view('inventory.index');
     }
     public function listing(){
-        return $this->inventoryservice->listing();
+        return $this->purchaseservice->listing();
     }
 }
