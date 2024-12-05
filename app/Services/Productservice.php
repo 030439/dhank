@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
+use App\Models\Inventory;
 use App\Models\FinishProduct;
 use App\Models\InventoryTrack;
 use App\Models\Transaction;
@@ -165,4 +166,24 @@ class Productservice
         
 
     }
+    public function fetchAllInventory()
+    {
+        return \DB::select('SELECT id, name FROM inventories');
+    }
+
+    public function fetchAllInventories(){
+        $parentAccounts = Inventory::select('id','name')->get();
+
+        $accounts=$parentAccounts->map(function ($parentAccount) {
+            return [
+                'value' => $parentAccount->id, // assuming 'id' is a unique identifier
+                'label' => $parentAccount->name // assuming 'name' holds the display name
+            ];
+        });
+        return response()->json([
+            'success' => true,
+            'products' => $accounts
+        ]);
+    }
+
 }

@@ -1,5 +1,6 @@
 <?php
 
+
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RolePermissionController;
@@ -88,9 +89,10 @@ Route::middleware('auth')->group(function () {
     ->prefix('finish-products')
     ->group(function(){
         Route::get('list','index')->name('finish-products.index');
-        Route::post('listing','listing')->name('inventory.read');
-        Route::get('add-inventory','create')->name('inventory.write');
-        Route::post('store','store')->name('inventory.create');
+        Route::post('listing','listing')->name('finish-products.read');
+        Route::get('add','create')->name('finish-products.write');
+        Route::post('store','store')->name('finish-products.create');
+        Route::post('get-inventory-products','getInventoryProducts');
     });
 
 });
