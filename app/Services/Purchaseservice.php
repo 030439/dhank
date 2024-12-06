@@ -100,12 +100,13 @@ class Purchaseservice
     public function store(){
 
         $validate = Validator::make($this->request->all(), [
-            'name' => 'required|unique:inventories,name',
-            'opening_qty' => 'required',
-            'opening_cost' => 'required',
+            'supplier' => 'required|unique:inventories,name',
+            'tcharges' => 'required',
+            'cdate' => 'required',
             'products.*' => 'required|integer|exists:inventories,id',
-            'qty.*' => 'required|integer|min:1',
-            'edate' => 'required'
+            'unit.*' => 'required|integer|min:1',
+            'qty.*' => 'required|integer',
+            'total.*' => 'required'
         ]);
 
         if ($validate->fails()) {

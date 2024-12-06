@@ -23,164 +23,146 @@
   <div class="menu-inner-shadow"></div>
 
   
-  
   <ul class="menu-inner py-1">
-    <!-- Dashboards -->
+    <!-- Dashboard -->
+    <li class="menu-item {{ request()->routeIs('dashboard.index') ? 'active' : '' }}">
+        <a href="{{ route('dashboard.index') }}" class="menu-link">
+            <i class="menu-icon tf-icons ti ti-smart-home"></i>
+            <div data-i18n="Dashboards">Dashboards</div>
+        </a>
+    </li>
+    <!-- Users -->
+    <li class="menu-item {{ request()->routeIs('users.*') ? 'active open' : '' }}">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons ti ti-users"></i>
+            <div data-i18n="Users">Users</div>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item {{ request()->routeIs('users.index') ? 'active' : '' }}">
+                <a href="{{ route('users.index') }}" class="menu-link">
+                    <div data-i18n="List">List</div>
+                </a>
+            </li>
+        </ul>
+    </li>
+
+    <!-- Roles Management -->
+    <li class="menu-item {{ request()->routeIs('roles.*') ? 'active open' : '' }}">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class='menu-icon tf-icons ti ti-settings'></i>
+            <div >Roles & Permissions</div>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item {{ request()->routeIs('roles.index') ? 'active' : '' }}">
+                <a href="{{ route('roles.index') }}" class="menu-link">
+                    <div data-i18n="Roles">Roles</div>
+                </a>
+            </li>
+        </ul>
+    </li>
+
+    <!-- Charts Of Account -->
     <li class="menu-item">
-      <a href="{{route('dashboard.index')}}" class="menu-link ">
-        <i class="menu-icon tf-icons ti ti-smart-home"></i>
-        <div data-i18n="Dashboards">Dashboards</div>
-      </a>
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons ti ti-map"></i>
+            <div>Charts Of Account</div>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item">
+                <a href="{{ route('charts.index') }}" class="menu-link">
+                    <div>Listing</div>
+                </a>
+            </li>
+        </ul>
     </li>
 
-
-    <!-- Apps & Pages -->
-    <!-- <li class="menu-header small">
-      <span class="menu-header-text" >User - Accounts</span>
-    </li> -->
- 
-   
-    <li class="menu-item  ">
-      <a href="javascript:void(0);" class="menu-link menu-toggle">
-        <i class="menu-icon tf-icons ti ti-users"></i>
-        <div data-i18n="Users">Users</div>
-      </a>
-      <ul class="menu-sub">
-        <li class="menu-item ">
-          <a href="{{ route('users.index') }}" class="menu-link">
-            <div data-i18n="List">List</div>
-          </a>
-        </li>
-      </ul>
-    </li>
+    <!-- Contacts -->
     <li class="menu-item">
-      <a href="javascript:void(0);" class="menu-link menu-toggle">
-        <i class='menu-icon tf-icons ti ti-settings'></i>
-        <div data-i18n="Roles & Permissions">Roles Management</div>
-      </a>
-      <ul class="menu-sub">
-        <li class="menu-item">
-          <a href="{{ route('roles.index') }}" class="menu-link">
-            <div data-i18n="Roles">Roles</div>
-          </a>
-        </li>
-      </ul>
-    </li>
-    <!-- allote -->
-  
-
-    <!-- plot setup  -->
-    <!-- <li class="menu-header small">
-      <span class="menu-header-text">Apps &amp; Pages</span>
-    </li> -->
-    <li class="menu-item" style="">
-      <a href="javascript:void(0);" class="menu-link menu-toggle">
-        <i class="menu-icon tf-icons ti ti-map"></i>
-        <div>Charts Of Account</div>
-      </a>
-      <ul class="menu-sub">
-        <li class="menu-item">
-              <a href="{{ route('charts.index') }}" class="menu-link">
-                <div>Listing </div>
-              </a>
-            </li>
-      </ul>
-    </li>
-
-    <li class="menu-item" style="">
-      <a href="javascript:void(0);" class="menu-link menu-toggle">
-        <i class="menu-icon tf-icons ti ti-map"></i>
-        <div>Contacts</div>
-      </a>
-      <ul class="menu-sub">
-        <li class="menu-item">
-              <a href="{{ route('contacts.index') }}" class="menu-link">
-                <div>Contacts </div>
-              </a>
-            </li>
-
-        <li class="menu-item" style="">
-          <a href="javascript:void(0);" class="menu-link menu-toggle">
-            <div >Setup</div>
-          </a>
-          <ul class="menu-sub">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons ti ti-map"></i>
+            <div>Contacts</div>
+        </a>
+        <ul class="menu-sub">
             <li class="menu-item">
-              <a  class="menu-link" href="{{ route('contactsType.index') }}">
-                <div>Contact Type</div>
-              </a>
-            </li>
-          </ul>
-        </li>
-      </ul>
-    </li>
-
-    <li class="menu-item" style="">
-      <a href="javascript:void(0);" class="menu-link menu-toggle">
-        <i class="menu-icon tf-icons ti ti-map"></i>
-        <div>Stock</div>
-      </a>
-      <ul class="menu-sub">
-      <li class="menu-item" style="">
-          <a href="javascript:void(0);" class="menu-link menu-toggle">
-            <div >Inventory</div>
-          </a>
-          <ul class="menu-sub">
-            <li class="menu-item">
-              <a  class="menu-link" href="{{ route('inventory.index') }}">
-                <div>Raw Materials</div>
-              </a>
+                <a href="{{ route('contacts.index') }}" class="menu-link">
+                    <div>Contacts</div>
+                </a>
             </li>
             <li class="menu-item">
-              <a  class="menu-link" href="{{ route('finish-products.index') }}">
-                <div>Finish Products</div>
-              </a>
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <div>Setup</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item">
+                        <a href="{{ route('contactsType.index') }}" class="menu-link">
+                            <div>Contact Type</div>
+                        </a>
+                    </li>
+                </ul>
             </li>
-            <!-- <li class="menu-item">
-              <a  class="menu-link" href="{{ route('designs.index') }}">
-                <div>Designs</div>
-              </a>
-            </li> -->
-          </ul>
-        </li>
-
-        <li class="menu-item" style="">
-          <a href="javascript:void(0);" class="menu-link menu-toggle">
-            <div >Setup</div>
-          </a>
-          <ul class="menu-sub">
-            <li class="menu-item">
-              <a  class="menu-link" href="{{ route('unit.index') }}">
-                <div>Units & Expense Categories</div>
-              </a>
-            </li>
-            <li class="menu-item">
-              <a  class="menu-link" href="{{ route('machine.index') }}">
-                <div>Machines & Designs</div>
-              </a>
-            </li>
-          </ul>
-        </li>
-      </ul>
+        </ul>
     </li>
 
-
-    <li class="menu-item" style="">
-      <a href="javascript:void(0);" class="menu-link menu-toggle">
-        <i class="menu-icon tf-icons ti ti-map"></i>
-        <div>Purchase</div>
-      </a>
-      <ul class="menu-sub">
-      <li class="menu-item" style="">
-          <a href="{{ route('purchase.index') }}" class="menu-link">
-            <div >Purchase List</div>
-          </a>
-        </li>
-      </ul>
+    <!-- Stock -->
+    <li class="menu-item">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons ti ti-map"></i>
+            <div>Stock</div>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <div>Inventory</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item">
+                        <a href="{{ route('inventory.index') }}" class="menu-link">
+                            <div>Raw Materials</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ route('finish-products.index') }}" class="menu-link">
+                            <div>Finish Products</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            <li class="menu-item">
+                <a href="javascript:void(0);" class="menu-link menu-toggle">
+                    <div>Setup</div>
+                </a>
+                <ul class="menu-sub">
+                    <li class="menu-item">
+                        <a href="{{ route('unit.index') }}" class="menu-link">
+                            <div>Units & Expense Categories</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ route('machine.index') }}" class="menu-link">
+                            <div>Machines & Designs</div>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+        </ul>
     </li>
- 
-   
-    
-  </ul>
+
+    <!-- Purchase -->
+    <li class="menu-item">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons ti ti-map"></i>
+            <div>Purchase</div>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item">
+                <a href="{{ route('purchase.index') }}" class="menu-link">
+                    <div>Purchase List</div>
+                </a>
+            </li>
+        </ul>
+    </li>
+</ul>
+
   
   
 

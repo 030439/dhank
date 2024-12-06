@@ -1,6 +1,6 @@
 @extends('layout.app')
-<?php $breadCrumb='Finish-products / <span class="text-primary">add-finish-product</span></i>'?>
-@section('title', 'add-finish-product')
+<?php $breadCrumb='Purchase / <span class="text-primary">create</span></i>'?>
+@section('title', 'create-purchase')
 @section('content')
  <!-- Content wrapper -->
  <div class="content-wrapper">
@@ -15,40 +15,45 @@
 <!-- Invoice Add-->
 <div class="col-lg-12 col-12 mb-lg-0">
 <div class="card invoice-preview-card p-sm-12 p-6">
-<div class="card-body invoice-preview-header rounded">
-<div class="d-flex flex-wrap flex-column flex-sm-row justify-content-between text-heading">
+<div class=" rounded">
+    <div class="d-flex flex-wrap flex-column flex-sm-row justify-content-between text-heading">
 
-  <div class="col-md-12 col-12 pe-0 ps-0 ps-md-2">
-    <dl class="row mb-0">
-        <dd class="col-sm-6">
-        <span class="fw-normal">Supplier</span>
-            <select class="form-select ">
-                @if($suppliers)
-                @foreach($suppliers as $supplier)
-                <option value="{{$supplier->id}}">{{$supplier->name}}</option>
-                @endforeach
-                @endif
-            </select>
-        </dd>
-      <dd class="col-sm-6">
-        <span class="fw-normal">Date</span>
-        <input type="text" class="form-control invoice-date" placeholder="YYYY-MM-DD" />
-      </dd>
-    </dl>
-  </div>
-</div>
+    <div class="col-md-12 ">
+        <dl class="row">
+            <dd class="col-sm-4">
+                <span class="fw-normal">Supplier</span>
+                <select class="form-select" name="supplier" id="supplier-name">
+                    <option selected >Select</option>
+                    @if($suppliers)
+                    @foreach($suppliers as $supplier)
+                    <option value="{{$supplier->id}}">{{$supplier->name}}</option>
+                    @endforeach
+                    @endif
+                </select>
+            </dd>
+            <dd class="col-sm-4">
+                <span class="fw-normal">Date</span>
+                <input type="text" name="cdate" id="cdate" class="form-control invoice-date" placeholder="YYYY-MM-DD" />
+            </dd>
+            <dd class="col-sm-4">
+                <span class="fw-normal">Transport Charges</span>
+                <input type="number" name="tcharges" id="tcharges" class="form-control" placeholder="000000" />
+            </dd>
+        </dl>
+    </div>
+    </div>
 </div>
 
 
 <div class="card-body pt-0 px-0">
 <form class="source-item" id="source-item">
   <div class="mb-4" data-repeater-list="group-a">
-    <div class="repeater-wrapper pt-0 pt-md-9" data-repeater-item>
+    <div class="repeater-wrapper pt-0 " data-repeater-item>
       <div class="d-flex border rounded position-relative pe-0">
         <div class="row w-100 p-6">
           <div class="col-md-3 col-12 ">
             <p class="h6 repeater-title">Inventory Type </p>
-            <select class="form-select item-details mb-6" title="0" id="inv-type-0">
+            <select class="form-select item-details mb-6" title="0"  id="inv-type-0">
                 <option value="inventory" >Raw Products</option>
                 <option value="finish" >Finish</option>
                 <option value="design" >Design</option>
@@ -88,18 +93,16 @@
     </div>
   </div>
   <div class="row">
-    <div class="col-12">
-      <button type="button" class="btn btn-sm btn-primary" data-repeater-create><i class='ti ti-plus ti-14px me-1_5'></i>Add Item</button>
+    <div class="col-12 ">
+      <button type="button" class="btn btn-sm btn-primary  float-end" data-repeater-create><i class='ti ti-plus ti-14px me-1_5'></i>Add Item</button>
     </div>
   </div>
+  <hr class="my-0 mt-3">
+  <div class="col-12 mt-2">
+      <button type="button" id="add-btn" class="btn btn-sm btn-primary" ><i class='ti ti-check'></i>Submit Purchase</button>
+    </div>
 </form>
 </div>
-<hr class="my-0">
-<div class="card-body px-0">
-
-
-</div>
-<hr class="my-0">
 
 </div>
 </div>
@@ -171,6 +174,6 @@
 
 <!-- Page-specific JS -->
 <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
-<script src="../../assets/js/app-invoice-add.js"></script>
+<script src="../../assets/js/add-purchase.js"></script>
 
     @endsection 

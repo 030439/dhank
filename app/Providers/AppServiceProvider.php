@@ -19,9 +19,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        view()->composer('partials.nav', function ($view) {
-            $view->with('current_locale', app()->getLocale());
-            $view->with('available_locales', config('app.available_locales'));
+        view()->composer('*', function ($view) {
+            if (Auth::check()) {
+                $user = Auth::user();
+                $user->load('roles', 'permissions');
+            }
         });
     }
 }

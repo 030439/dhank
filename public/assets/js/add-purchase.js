@@ -36,7 +36,7 @@ function itemsByType(id,type) {
     });
 }
 const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
-const formButton = document.getElementById("add-btn");
+
 
 function confirmForm(event) {
     // Show loading dialog for 1 second before submitting the form
@@ -56,13 +56,15 @@ function confirmForm(event) {
     setTimeout(function () {
         // Create a new FormData object from the form
         const formData = new FormData(document.getElementById("source-item"));
-        const additionalElement1 = document.getElementById("additional-element1").value;
-        const additionalElement2 = document.getElementById("additional-element2").value;
+        const supplier = document.getElementById("supplier-name").value;
+        const tcharges = document.getElementById("tcharges").value;
+        const cdate = document.getElementById("cdate").value;
 
         // Append them to the FormData object
-        formData.append("additionalKey1", additionalElement1);
-        formData.append("additionalKey2", additionalElement2);
-        fetch("/finish-products/store", {
+        formData.append("supplier", supplier);
+        formData.append("cdate", cdate);
+        formData.append("cdtchargesate", tcharges);
+        fetch("/purchase/store", {
             method: "POST",
             body: formData,
             headers: {

@@ -111,7 +111,8 @@ Route::middleware('auth')->group(function () {
     ->group(function(){
         Route::get('list','index')->name('purchase.index');
         Route::post('listing','listing')->name('purchase.read');
-        Route::get('create','create')->name('purchase.create');
+        Route::get('create','create')->name('purchase.write');
+        Route::post('store','store')->name('purchase.create');
     });
 
 });

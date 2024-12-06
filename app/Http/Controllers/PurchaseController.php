@@ -25,4 +25,7 @@ class PurchaseController extends Controller
         $suppliers=$this->purchaseservice->getSuppliers();
         return view('purchase.create',compact("suppliers")); // Corrected syntax
     }
+    public function store(){
+        return $this->purchaseservice->store();
+    }
 }
