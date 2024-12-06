@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\Inventory;
 use App\Models\InventoryTrack;
 use App\Models\Transaction;
+use App\Models\Contact;
 use App\Models\GeneralLedger;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
@@ -188,6 +189,9 @@ class Purchaseservice
             'success' => true,
             'products' => $accounts
         ]);
+    }
+    public function getSuppliers(){
+        return Contact::select('id', 'name')->where('type', 2)->get();
     }
 
 }

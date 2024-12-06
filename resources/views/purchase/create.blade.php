@@ -23,10 +23,11 @@
         <dd class="col-sm-6">
         <span class="fw-normal">Supplier</span>
             <select class="form-select ">
-                <option value="Jordan Stevenson">Jordan Stevenson</option>
-                <option value="Wesley Burland">Wesley Burland</option>
-                <option value="Vladamir Koschek">Vladamir Koschek</option>
-                <option value="Tyne Widmore">Tyne Widmore</option>
+                @if($suppliers)
+                @foreach($suppliers as $supplier)
+                <option value="{{$supplier->id}}">{{$supplier->name}}</option>
+                @endforeach
+                @endif
             </select>
         </dd>
       <dd class="col-sm-6">
@@ -40,7 +41,7 @@
 
 
 <div class="card-body pt-0 px-0">
-<form class="source-item">
+<form class="source-item" id="source-item">
   <div class="mb-4" data-repeater-list="group-a">
     <div class="repeater-wrapper pt-0 pt-md-9" data-repeater-item>
       <div class="d-flex border rounded position-relative pe-0">
@@ -113,110 +114,63 @@
   </div>
 @endsection
 @section('files')
+<!-- jQuery -->
 <script src="../../assets/vendor/libs/jquery/jquery.js"></script>
+
+<!-- Popper.js -->
 <script src="../../assets/vendor/libs/popper/popper.js"></script>
+
+<!-- Bootstrap -->
 <script src="../../assets/vendor/js/bootstrap.js"></script>
+
+<!-- Node Waves -->
 <script src="../../assets/vendor/libs/node-waves/node-waves.js"></script>
+
+<!-- Perfect Scrollbar -->
 <script src="../../assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.js"></script>
+
+<!-- Hammer.js -->
 <script src="../../assets/vendor/libs/hammer/hammer.js"></script>
+
+<!-- i18n -->
+<script src="../../assets/vendor/libs/i18n/i18n.js"></script>
+
+<!-- Select2 -->
 <script src="../../assets/vendor/libs/select2/select2.js"></script>
+
+<!-- Tagify -->
+<script src="../../assets/vendor/libs/tagify/tagify.js"></script>
+
+<!-- Bootstrap Select -->
 <script src="../../assets/vendor/libs/bootstrap-select/bootstrap-select.js"></script>
+
+<!-- Typeahead.js -->
 <script src="../../assets/vendor/libs/typeahead-js/typeahead.js"></script>
-<script src="../../assets/vendor/js/menu.js"></script>
 
-<!-- endbuild -->
+<!-- Bloodhound -->
+<script src="../../assets/vendor/libs/bloodhound/bloodhound.js"></script>
 
-<!-- Vendors JS -->
+<!-- SweetAlert2 -->
+<script src="../../assets/vendor/libs/sweetalert2/sweetalert2.js"></script>
+
+<!-- Flatpickr -->
 <script src="../../assets/vendor/libs/flatpickr/flatpickr.js"></script>
+
+<!-- Cleave.js -->
 <script src="../../assets/vendor/libs/cleavejs/cleave.js"></script>
 <script src="../../assets/vendor/libs/cleavejs/cleave-phone.js"></script>
+
+<!-- jQuery Repeater -->
 <script src="../../assets/vendor/libs/jquery-repeater/jquery-repeater.js"></script>
+
+<!-- Menu -->
+<script src="../../assets/vendor/js/menu.js"></script>
 
 <!-- Main JS -->
 <script src="../../assets/js/main.js"></script>
 
-
-<!-- Page JS -->
+<!-- Page-specific JS -->
+<script src="../../assets/js/extended-ui-sweetalert2.js"></script>
 <script src="../../assets/js/app-invoice-add.js"></script>
-
-        <script>
-             const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
-            const formButton = document.getElementById("add-btn");
-
-            formButton.addEventListener("click", function () {
-                confirmForm();
-            });
-            function confirmForm(event) {
-                // Show loading dialog for 1 second before submitting the form
-                Swal.fire({
-                    title: "Processing...",
-                    text: "Please wait",
-                    icon: "info",
-                    showConfirmButton: false,
-                    allowOutsideClick: false,
-                    allowEscapeKey: false,
-                    willOpen: () => {
-                        Swal.showLoading(); // Show the loading spinner
-                    },
-                });
-
-                // Wait for 1 second before submitting the form
-                setTimeout(function () {
-                    // Create a new FormData object from the form
-                    const formData = new FormData(document.getElementById("bankform"));
-
-                    fetch("/finish-products/store", {
-                        method: "POST",
-                        body: formData,
-                        headers: {
-                            "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
-                        },
-                    })
-                    .then(response => {
-                        if (!response.ok) {
-                            Swal.close(); // Close the loading dialog
-                        
-                            Swal.fire({
-                                icon: 'error',
-                                text: response,
-                            });
-                        }
-                        return response.json(); // Assuming JSON response
-                    })
-                    .then(data => {
-                        Swal.close(); // Close the loading dialog
-                        
-                        if (data.success) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Success!',
-                                text: data.message,
-                                showConfirmButton: false,
-                                timer: 2000
-                            });
-
-                            // Redirect after success
-                            setTimeout(function() {
-                                window.location.href = "/finish-products/list";
-                            }, 2000); 
-                        } else {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Error',
-                                text: data.message,
-                            });
-                        }
-                    })
-                    .catch(error => {
-                        Swal.close(); // Close the loading dialog
-                        
-                        Swal.fire({
-                            icon: 'error',
-                            text: error,
-                        });
-                    });
-                }, 1000); // Delay of 1 second (1000 milliseconds)
-            }
-        </script>
 
     @endsection 

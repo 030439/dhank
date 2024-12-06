@@ -35,6 +35,88 @@ function itemsByType(id,type) {
         }
     });
 }
+const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
+const formButton = document.getElementById("add-btn");
+
+function confirmForm(event) {
+    // Show loading dialog for 1 second before submitting the form
+    Swal.fire({
+        title: "Processing...",
+        text: "Please wait",
+        icon: "info",
+        showConfirmButton: false,
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        willOpen: () => {
+            Swal.showLoading(); // Show the loading spinner
+        },
+    });
+
+    // Wait for 1 second before submitting the form
+    setTimeout(function () {
+        // Create a new FormData object from the form
+        const formData = new FormData(document.getElementById("source-item"));
+        const additionalElement1 = document.getElementById("additional-element1").value;
+        const additionalElement2 = document.getElementById("additional-element2").value;
+
+        // Append them to the FormData object
+        formData.append("additionalKey1", additionalElement1);
+        formData.append("additionalKey2", additionalElement2);
+        fetch("/finish-products/store", {
+            method: "POST",
+            body: formData,
+            headers: {
+                "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
+            },
+        })
+        .then(response => {
+            if (!response.ok) {
+                Swal.close(); // Close the loading dialog
+            
+                Swal.fire({
+                    icon: 'error',
+                    text: response,
+                });
+            }
+            return response.json(); // Assuming JSON response
+        })
+        .then(data => {
+            Swal.close(); // Close the loading dialog
+            
+            if (data.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Success!',
+                    text: data.message,
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+
+                // Redirect after success
+                setTimeout(function() {
+                    window.location.href = "/finish-products/list";
+                }, 2000); 
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: data.message,
+                });
+            }
+        })
+        .catch(error => {
+            Swal.close(); // Close the loading dialog
+            
+            Swal.fire({
+                icon: 'error',
+                text: error,
+            });
+        });
+    }, 1000); // Delay of 1 second (1000 milliseconds)
+}
+$("#add-btn").on('click',function(){
+    confirmForm();
+})
 !(function () {
     // Field Formatting with Cleave.js
     var e = document.querySelectorAll(".invoice-item-price"),

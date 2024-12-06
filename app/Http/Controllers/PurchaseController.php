@@ -20,8 +20,9 @@ class PurchaseController extends Controller
     public function listing(){
         return $this->purchaseservice->listing();
     }
-    public function create(Request $req)
+    public function create()
     {
-        return view('purchase.create'); // Corrected syntax
+        $suppliers=$this->purchaseservice->getSuppliers();
+        return view('purchase.create',compact("suppliers")); // Corrected syntax
     }
 }
