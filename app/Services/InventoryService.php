@@ -179,4 +179,18 @@ class InventoryService
             'types' => $accounts
         ]);
     }
+    public function getInventoryProductsByType(){
+        $type=$this->request->input('type');
+        $parentAccounts = Inventory::select('id','name')->where('type',$type)->get();
+        $accounts=$parentAccounts->map(function ($parentAccount) {
+            return [
+                'value' => $parentAccount->id, // assuming 'id' is a unique identifier
+                'label' => $parentAccount->name // assuming 'name' holds the display name
+            ];
+        });
+        return response()->json([
+            'success' => true,
+            'types' => $accounts
+        ]);
+    }
 }
