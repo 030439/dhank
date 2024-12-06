@@ -32,6 +32,7 @@
         </a>
     </li>
     <!-- Users -->
+     
     <li class="menu-item {{ request()->routeIs('users.*') ? 'active open' : '' }}">
         <a href="javascript:void(0);" class="menu-link menu-toggle">
             <i class="menu-icon tf-icons ti ti-users"></i>
@@ -62,13 +63,13 @@
     </li>
 
     <!-- Charts Of Account -->
-    <li class="menu-item">
+    <li class="menu-item {{ request()->routeIs('charts.*') ? 'active open' : '' }}">
         <a href="javascript:void(0);" class="menu-link menu-toggle">
             <i class="menu-icon tf-icons ti ti-map"></i>
             <div>Charts Of Account</div>
         </a>
         <ul class="menu-sub">
-            <li class="menu-item">
+            <li class="menu-item {{ request()->routeIs('charts.index') ? 'active' : '' }}">
                 <a href="{{ route('charts.index') }}" class="menu-link">
                     <div>Listing</div>
                 </a>
@@ -77,23 +78,23 @@
     </li>
 
     <!-- Contacts -->
-    <li class="menu-item">
+    <li class="menu-item {{ request()->routeIs('contacts.*') ||request()->routeIs('contactsType.*') ? 'active open' : '' }}">
         <a href="javascript:void(0);" class="menu-link menu-toggle">
             <i class="menu-icon tf-icons ti ti-map"></i>
             <div>Contacts</div>
         </a>
         <ul class="menu-sub">
-            <li class="menu-item">
+            <li class="menu-item {{ request()->routeIs('contacts.index') ? 'active' : '' }}">
                 <a href="{{ route('contacts.index') }}" class="menu-link">
                     <div>Contacts</div>
                 </a>
             </li>
-            <li class="menu-item">
+            <li class="menu-item {{ request()->routeIs('contactsType.*') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
                     <div>Setup</div>
                 </a>
                 <ul class="menu-sub">
-                    <li class="menu-item">
+                    <li class="menu-item {{ request()->routeIs('contactsType.index') ? 'active' : '' }}">
                         <a href="{{ route('contactsType.index') }}" class="menu-link">
                             <div>Contact Type</div>
                         </a>
@@ -110,12 +111,13 @@
             <div>Stock</div>
         </a>
         <ul class="menu-sub">
-            <li class="menu-item">
+            <li class="menu-item ">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
                     <div>Inventory</div>
                 </a>
                 <ul class="menu-sub">
-                    <li class="menu-item">
+                    <li class="menu-item {{ request()->routeIs('inventory
+                    .index') ? 'active' : '' }}">
                         <a href="{{ route('inventory.index') }}" class="menu-link">
                             <div>Raw Materials</div>
                         </a>
