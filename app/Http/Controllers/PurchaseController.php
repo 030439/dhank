@@ -29,6 +29,6 @@ class PurchaseController extends Controller
         return $this->purchaseservice->store();
     }
     public function detail($id){
-        dd($id);
+        return view('purchase.detail',['id'=>$id]);
     }
 }
