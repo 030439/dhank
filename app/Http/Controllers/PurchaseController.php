@@ -28,4 +28,7 @@ class PurchaseController extends Controller
     public function store(){
         return $this->purchaseservice->store();
     }
+    public function detail($id){
+        dd($id);
+    }
 }
