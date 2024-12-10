@@ -5,7 +5,10 @@ namespace App\Services;
 use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
 use App\Models\Purchase;
+use App\Models\Inventory;
+use App\Models\InventoryTrack;
 use App\Models\PurchaseDetail;
+use App\Models\ExpenseLedger;
 use App\Models\ContactLedger;
 use App\Models\Transaction;
 use App\Models\Contact;
@@ -44,20 +47,18 @@ class Purchaseservice
         $searchValue = $this->request->get('search')['value']; // This is the value you want to search for
         
         $columns = [
-            'inventories.id as id',
-            'inventories.name',
-            'inventories.opening_qty',
-            'inventories.total_qty',
-            'inventories.opening_cost',
-            'inventories.avg_cost',
-            'units.name  as unit',
+            'purchases.id as id',
+            'purchases.edate',
+            'purchases.tcharges',
+            'purchases.gtotal',
+            'contacts.name as supplier',
         ];
         $joins = [
             [
-                'table' => 'units',
-                'first' => 'inventories.unit_id',
+                'table' => 'contacts',
+                'first' => 'purchases.supplier_id',
                 'operator' => '=',
-                'second' => 'units.id',
+                'second' => 'contacts.id',
                 'type'=>'leftJoin'
             ],
         ];
@@ -66,16 +67,15 @@ class Purchaseservice
 
         if (!empty($searchValue)) {
             // Using an associative array instead of a nested array
-            $filters['opening_qty'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
-            $filters['name'] = '%' . $searchValue . '%';
-            $filters['avg_cost'] = '%' . $searchValue . '%';
-            $filters['opening_cost'] = '%' . $searchValue . '%';
-            $filters['unit'] = '%' . $searchValue . '%';
+            $filters['supplier'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
+            $filters['gtotal'] = '%' . $searchValue . '%';
+            $filters['tcharges'] = '%' . $searchValue . '%';
+            $filters['edate'] = '%' . $searchValue . '%';
         }
-        $conditions[] = ['inventories.type', '=', "finish"];
+        $conditions=[];
         // Fetch the records using QueryTrait's fetchRecords method
         $result = $this->fetchRecords(
-            $this->table,
+            "purchases",
             $columns,
             $conditions,
             $filters,
@@ -109,11 +109,11 @@ class Purchaseservice
             'total.*' => 'required',
             'invType.*' => 'required',
         ]);
-
+    
         if ($validate->fails()) {
             // Format the error messages as a single string with line breaks
             $errorMessages = implode("\n", $validate->errors()->all());
-        
+    
             return response()->json([
                 'success' => false,
                 'message' => "\n" . $errorMessages
@@ -121,129 +121,221 @@ class Purchaseservice
         }
     
         DB::beginTransaction();
-        $products=$this->request->input('products');
-        $price=$this->request->input('price');
-        $qty=$this->request->input('qty');
-        $totals=$this->request->input('total');
-        $supplier=$this->request->input('supplier');
-        $cdate=$this->request->input('cdate');
-        $tcharges=$this->request->input('tcharges');
-        $invType=$this->request->input('invType');
-        $gtotal=0;
-        //total price 
+        $products = $this->request->input('products');
+        $price = $this->request->input('price');
+        $qty = $this->request->input('qty');
+        $totals = $this->request->input('total');
+        $supplier = $this->request->input('supplier');
+        $cdate = $this->request->input('cdate');
+        $tcharges = $this->request->input('tcharges');
+        $invType = $this->request->input('invType');
+        $grandTotal = 0;
+    
+        // Total price calculation
         foreach($totals as $total){
-            $gtotal=$total_+$total;
+            $grandTotal += $total; // Accumulate total
         }
     
         try {
-            $data['supplier_id']=$supplier;
-            $data['tcharges']=$tcharges;
-            $data['edate']=$cdate;
-            $data['gtotal']=$gtotal;
-            $data['created_at']=now();
-            $data['updated_at']=now();
-            //first general detail for purchase go in the purchases table
-            $inventory=Purchase::create($data);
+            $data = [
+                'supplier_id' => $supplier,
+                'tcharges' => $tcharges,
+                'edate' => $cdate,
+                'gtotal' => $grandTotal,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ];
+    
+            // First general detail for purchase goes in the purchases table
+            $inventory = Purchase::create($data);
             $lastInsertedId = $inventory->id;
-            foreach($products as $index=> $item){
-                $pd['pid']=$lastInsertedId;
-                $pd['invType']=$invType[$index];
-                $pd['item']=$item;
-                $pd['unitprice']=$price[$index];
-                $pd['quantity']=$qty[$index];
-                $pd['total']=$totals[$index];
-                $pd['created_at']=now();
-                $pd['updated_at']=now();
-                //purchase detail for deep detail of purchase
+    
+            foreach($products as $index => $item){
+                $pd = [
+                    'pid' => $lastInsertedId,
+                    'invType' => $invType,
+                    'item' => $item,
+                    'unitprice' => $price[$index],
+                    'quantity' => $qty[$index],
+                    'total' => $totals[$index],
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ];
+                // Purchase detail for deep detail of purchase
+            
                 PurchaseDetail::create($pd);
-                $coa = $invType[$index] == 'inventory' ? 4 : 
-                ($invType[$index] == 'finish' ? 5 : 
-                ($invType[$index] == 'design' ? 6 : null));
-                if($coa){
-                    //fetch by id and update inventories table 
-                    $inventory = Inventory::find($item); // Find the existing inventory by its ID
-                        if ($inventory) {
-                            $inventory->total_qty += $qty[$index]; // Add the new value to the existing one
-                            $inventory->avg_cost += $price[$index]; // Add the new value to the existing one
-                            $inventory->save(); // Save the updated record
-                            $track=['inv_id'=>$item,'in'=>$qty[$index],'out'=>0,'total_cost'=>$price[$index],'narrtion'=>'purchase','entry_id'=>$lastInsertedId];
-                            //now track inventory 
-                            InventoryTrack::create($track);
-                        } else {
-                            // Handle the case where the inventory record is not found
-                            throw new Exception("Inventory record not found.");
-                        }
+    
+               
+                if($invType=="inventory"){
+                    $coa=4;
+                }elseif($invType=="finish"){
+                    $coa=5;
+                }
+                elseif($invType=="design"){
+                    $coa=6;
+                }
+                else{
+                    $coa="";
+                }
+    
+                if($coa>0) {
+                    $inventory = Inventory::find($item);
+                  
+                    if ($inventory) {
+                        $inventory->total_qty += $qty[$index];
+                        $inventory->avg_cost += $totals[$index];
+                        $inventory->save();
+                        // Now track inventory
+                        InventoryTrack::create([
+                            'inv_id' => $item,
+                            'in' => $qty[$index],
+                            'out' => 0,
+                            'total_cost' => $totals[$index],
+                            'narrtion' => 'purchase',
+                            'entry_id' => $lastInsertedId,
+                        ]);
+                    } else {
+                        throw new Exception("Inventory record not found.");
+                    }
+                }else{
+                    throw new Exception("Inventory record not found.");
                 }
             }
-
+    
+            // Create transactions and ledger entries
             $transaction = Transaction::create([
-                'account_id'  => $coa,
-                'contact_id'  => $supplier,
-                'debit'        => $gtotal,
-                'credit'       =>0,
-                'narration'    =>"purchase",
-                'transaction_type'=>"purchase",
-                'entry_id'=>$lastInsertedId,
-                'tdate'=>$cdate
+                'account_id' => $coa,
+                'contact_id' => $supplier,
+                'debit' => $grandTotal,
+                'credit' => 0,
+                'narration' => "purchase",
+                'transaction_type' => "purchase",
+                'entry_id' => $lastInsertedId,
+                'tdate' => $cdate,
             ]);
-            $tid=$transaction->id;
-            $leger=[
-                'account_id'=>2,
-                'contact_id'  => $supplier,
-                'transaction_id'=>$tid,
-                'debit'        => $gtotal,
-                'credit'       =>0,
-                'tdate'=>$this->request->input('edate')
-            ];
-            GeneralLedger::create($leger);
-
+    
+            $tid = $transaction->id;
+            GeneralLedger::create([
+                'account_id' => 2,
+                'contact_id' => $supplier,
+                'transaction_id' => $tid,
+                'debit' => $grandTotal,
+                'credit' => 0,
+                'tdate' => $cdate,
+            ]);
+    
             $stransaction = Transaction::create([
-                'account_id'  => 2,
-                'contact_id'  => $supplier,
-                'debit'        => $gtotal,
-                'credit'       =>0,
-                'narration'    =>"purchase",
-                'transaction_type'=>"purchase",
-                'entry_id'=>$lastInsertedId,
-                'tdate'=>$cdate
+                'account_id' => 2,
+                'contact_id' => $supplier,
+                'debit' => $grandTotal,
+                'credit' => 0,
+                'narration' => "purchase",
+                'transaction_type' => "purchase",
+                'entry_id' => $lastInsertedId,
+                'tdate' => $cdate,
             ]);
-            $stid=$stransaction->id;
-            $sleger=[
-                'account_id'=>5,
-                'transaction_id'=>$stid,
-                'debit'        => $opening_cost,
-                'credit'       =>0,
-                'tdate'=>$this->request->input('edate')
-            ];
-            GeneralLedger::create($sleger);
-            $contactLedger=[
-                'contact_id'=>$supplier,
-                'payment_vid'=>$stid,
-                'received_vid'=>0,
-                'credit'       =>$gtotal,
-                'debit'       =>0,
-                'narration'       =>"",
-                'status'       =>1,
-            ];
-            ContactLedger::create($contactLedger);
+    
+            $stid = $stransaction->id;
+            GeneralLedger::create([
+                'account_id' => 5,
+                'transaction_id' => $stid,
+                'debit' => $grandTotal,
+                'credit' => 0,
+                'tdate' => $cdate,
+            ]);
+    
+            ContactLedger::create([
+                'contact_id' => $supplier,
+                'payment_vid' => $stid,
+                'received_vid' => 0,
+                'credit' => $grandTotal,
+                'debit' => 0,
+                'narration' => "Material Purchase",
+                'status' => 1,
+            ]);
+            //expnse effect for contacts
+            $etransaction = Transaction::create([
+                'account_id' => 2,
+                'contact_id' => $supplier,
+                'credit' => $tcharges,
+                'debit' => 0,
+                'narration' => "Transport expense",
+                'transaction_type' => "expense",
+                'entry_id' => $lastInsertedId,
+                'tdate' => $cdate,
+            ]);
+    
+            $etid = $etransaction->id;
+            GeneralLedger::create([
+                'account_id' => 5,
+                'transaction_id' => $etid,
+                'credit' => $tcharges,
+                'debit' => 0,
+                'tdate' => $cdate,
+            ]);
+    
+            ContactLedger::create([
+                'contact_id' => $supplier,
+                'payment_vid' => $etid,
+                'received_vid' => 0,
+                'credit' => $tcharges,
+                'narration' => "Transport Charges",
+                'debit' => 0,
+                'narration' => "",
+                'status' => 1,
+            ]);
+
+
+            //expnse effect for Expense Account
+            $etransaction = Transaction::create([
+                'account_id' => $coa,
+                'contact_id' => $supplier,
+                'debit' => $tcharges,
+                'credit' => 0,
+                'narration' => "Transport expense",
+                'transaction_type' => "expense",
+                'entry_id' => $lastInsertedId,
+                'tdate' => $cdate,
+            ]);
+    
+            $e_tid = $etransaction->id;
+            GeneralLedger::create([
+                'account_id' => 5,
+                'transaction_id' => $e_tid,
+                'debit' => $tcharges,
+                'credit' => 0,
+                'tdate' => $cdate,
+            ]);
+    
+            ExpenseLedger::create([
+                'coa' => 7,
+                'payment_vid' => $lastInsertedId,
+                'received_vid' => 0,
+                'debit' => $tcharges,
+                'credit' => 0,
+                'narration' => "Transport Charges",
+                'status' => 1,
+            ]);
+
+
             logAction('Purchase Created ', $lastInsertedId);
             DB::commit();
+    
             // Success response
             return response()->json([
-                'message' => 'Purchase  created successfully!',
+                'message' => 'Purchase created successfully!',
                 'success' => true
             ]);
         } catch (\Exception $e) {
             DB::rollBack();
-            \Log::error('Error creating inventory: ' . $e->getMessage());
+            \Log::error('Error creating purchase: ' . $e->getMessage());
             return response()->json([
-                'message' =>  $e->getMessage(),
+                'message' => $e->getMessage(),
                 'success' => false
             ]);
         }
-        
-
     }
+    
     public function fetchAllInventory()
     {
         return \DB::select('SELECT id, name FROM inventories');

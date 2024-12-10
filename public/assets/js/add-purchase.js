@@ -107,11 +107,13 @@ function confirmForm(event) {
         const supplier = document.getElementById("supplier-name").value;
         const tcharges = document.getElementById("tcharges").value;
         const cdate = document.getElementById("cdate").value;
+        const invType = document.getElementById("inv-type-0").value;
 
         // Append them to the FormData object
         formData.append("supplier", supplier);
         formData.append("cdate", cdate);
         formData.append("tcharges", tcharges);
+        formData.append("invType",invType);
         fetch("/purchase/store", {
             method: "POST",
             body: formData,
@@ -216,7 +218,6 @@ $("#add-btn").on('click',function(){
                 $(this)
                     .find("input, select, textarea")
                     .each(function () {
-                        console.log($(this).attr('title'));
                         const baseName = $(this)
                             .attr("id");
                             let baseWithoutDigit = baseName.replace(/\d+/, ""); // Remove the old number
@@ -224,7 +225,7 @@ $("#add-btn").on('click',function(){
                             $(this).attr("id", newId);
                             var get_id=("products");
                             var type_=$(".item-details").val();
-                            itemsByTypes(newId,type_);
+                             itemsByTypes("product-"+rowIndex,type_);
                     });
 
                 // Initialize tooltips dynamically

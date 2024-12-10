@@ -42,6 +42,7 @@
             <dd class="col-md-3">
             <span class="fw-normal">Inventory Type </span>
               <select name="invType" class="form-select item-details mb-6" title="0"  id="inv-type-0">
+                  <option selected>Select Type</option>
                   <option value="inventory" >Raw Products</option>
                   <option value="finish" >Finish</option>
                   <option value="design" >Design</option>
@@ -62,13 +63,13 @@
         
           <div class="col-md-7 col-12 ">
             <p class="h6 repeater-title">Item</p>
-            <div class="dropdown bootstrap-select w-100 dropup">
-                <select id="product-0" name="products[]" title="0" class="selectpicker w-100 products" data-style="btn-default" data-live-search="true" tabindex="null">
+            <div class=" -select w-100 dropup">
+                <select id="product-0" name="products[]" title="0" class=" form-control w-100 products">
                     <option selected >Select</option>
                 </select>
             </div>
-           
           </div>
+
           <div class="col-md-5 col-12">
             <p class="h6 repeater-title">unit</p>
             <input type="text" id="unit-0" class="form-control" placeholder="000000" name="unit[]" />
