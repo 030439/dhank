@@ -1,5 +1,6 @@
 "use strict";
-const pid=$("pid").val();
+const pid=$("pid").attr('title');
+alert(pid);
 const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
 $(function() {
     let e, a, s;
