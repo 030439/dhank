@@ -1,5 +1,27 @@
 "use strict";
 function populateDropdown(selectId, items) {
+    // Get all elements with the class selectId
+    const selectElements = document.getElementsByClassName(selectId);
+
+    // Loop through all the select elements with the given class
+    Array.from(selectElements).forEach(selectElement => {
+        // Reset existing options
+        selectElement.innerHTML = "";
+
+        // Add new options dynamically
+        items.forEach(item => {
+            const option = document.createElement("option");
+            option.value = item.value;
+            option.textContent = item.label;
+            selectElement.appendChild(option);
+        });
+
+        // Reinitialize select2 for each select element (if using jQuery and select2)
+        $(selectElement).select2();
+    });
+}
+
+function populateDropdowns(selectId, items) {
     const selectElement = document.getElementById(selectId);
     selectElement.innerHTML = ""; // Reset options
     items.forEach(item => {
@@ -10,6 +32,7 @@ function populateDropdown(selectId, items) {
     });
     $("#"+selectId).select2();
 }
+
 function itemsByType(id,type) {
     $.ajax({
         method: "POST",
@@ -21,6 +44,31 @@ function itemsByType(id,type) {
         success: function(data) {
             if (data.success) {
                 populateDropdown(id, data.types);
+            } else {
+                alert("Error: " + data.message);
+            }
+        },
+        error: function(jqXHR) {
+            const errorResponse = jqXHR.responseJSON;
+            if (errorResponse && errorResponse.error) {
+                alert("Error: " + errorResponse.message);
+            } else {
+                alert("Failed to load scheme details.");
+            }
+        }
+    });
+}
+function itemsByTypes(id,type) {
+    $.ajax({
+        method: "POST",
+        url: "/inventory/get-inventory-item-by-type",
+        data:{type:type},
+        headers: {
+            "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
+        },
+        success: function(data) {
+            if (data.success) {
+                populateDropdowns(id, data.types);
             } else {
                 alert("Error: " + data.message);
             }
@@ -154,7 +202,7 @@ $("#add-btn").on('click',function(){
             var type_ = $(this).val();
             const getInvId = $(this).attr("id");
             let getInvIdDigit = getInvId.match(/\d+/);
-            var get_id=("product-"+getInvIdDigit);
+            var get_id=("products");
             itemsByType(get_id,type_);
         });
 
@@ -173,8 +221,10 @@ $("#add-btn").on('click',function(){
                             .attr("id");
                             let baseWithoutDigit = baseName.replace(/\d+/, ""); // Remove the old number
                             let newId = `${baseWithoutDigit}${rowIndex}`; // Append the new number
-                    
                             $(this).attr("id", newId);
+                            var get_id=("products");
+                            var type_=$(".item-details").val();
+                            itemsByTypes(newId,type_);
                     });
 
                 // Initialize tooltips dynamically

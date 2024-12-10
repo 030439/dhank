@@ -4,8 +4,8 @@ namespace App\Services;
 
 use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
-use App\Models\Inventory;
-use App\Models\InventoryTrack;
+use App\Models\Purchase;
+use App\Models\PurchaseDetail;
 use App\Models\Transaction;
 use App\Models\Contact;
 use App\Models\GeneralLedger;
@@ -105,7 +105,8 @@ class Purchaseservice
             'products.*' => 'required|integer|exists:inventories,id',
             'price.*' => 'required|integer|min:1',
             'qty.*' => 'required|integer',
-            'total.*' => 'required'
+            'total.*' => 'required',
+            'invType.*' => 'required',
         ]);
 
         if ($validate->fails()) {
@@ -126,44 +127,95 @@ class Purchaseservice
         $supplier=$this->request->input('supplier');
         $cdate=$this->request->input('cdate');
         $tcharges=$this->request->input('tcharges');
-        $total_=0;
+        $invType=$this->request->input('invType');
+        $gtotal=0;
         //total price 
         foreach($totals as $total){
-            $total_=$total_+$total;
+            $gtotal=$total_+$total;
         }
     
         try {
-            $opening_cost=$this->request->input('opening_qty')*$this->request->input('opening_cost');
-            $data['name']=$this->request->input('name');
-            $data['opening_qty']=$this->request->input('opening_qty');
-            $data['edate']=$this->request->input('edate');
-            $data['total_qty']=$this->request->input('opening_qty');
-            $data['avg_cost']=$this->request->input('opening_cost');
-            $data['type']='finish';
-            $data['opening_cost']=$opening_cost;
-
-            $inventory=Inventory::create($data);
+            $data['supplier_id']=$supplier;
+            $data['tcharges']=$tcharges;
+            $data['edate']=$cdate;
+            $data['gtotal']=$gtotal;
+            $data['created_at']=now();
+            $data['updated_at']=now();
+            //first general detail for purchase go in the purchases table
+            $inventory=Purchase::create($data);
             $lastInsertedId = $inventory->id;
-            $track=['inv_id'=>$lastInsertedId,'in'=>$this->request->input('opening_qty'),'out'=>0,'total_cost'=>$opening_cost,'narrtion'=>'opening','entry_id'=>$lastInsertedId];
-            InventoryTrack::create($track);
+            foreach($products as $index=> $item){
+                $pd['pid']=$lastInsertedId;
+                $pd['invType']=$invType[$index];
+                $pd['item']=$item;
+                $pd['unitprice']=$price[$index];
+                $pd['quantity']=$qty[$index];
+                $pd['total']=$totals[$index];
+                $pd['created_at']=now();
+                $pd['updated_at']=now();
+                //purchase detail for deep detail of purchase
+                PurchaseDetail::create($pd);
+                $coa = $invType[$index] == 'inventory' ? 4 : 
+                ($invType[$index] == 'finish' ? 5 : 
+                ($invType[$index] == 'design' ? 6 : null));
+                if($coa){
+                    //fetch by id and update inventories table 
+                    $inventory = Inventory::find($item); // Find the existing inventory by its ID
+                        if ($inventory) {
+                            $inventory->total_qty += $qty[$index]; // Add the new value to the existing one
+                            $inventory->avg_cost += $price[$index]; // Add the new value to the existing one
+                            $inventory->save(); // Save the updated record
+                            $track=['inv_id'=>$item,'in'=>$qty[$index],'out'=>0,'total_cost'=>$price[$index],'narrtion'=>'purchase','entry_id'=>$lastInsertedId];
+                            //now track inventory 
+                            InventoryTrack::create($track);
+                        } else {
+                            // Handle the case where the inventory record is not found
+                            throw new Exception("Inventory record not found.");
+                        }
+                }
+            }
+
             $transaction = Transaction::create([
-                'account_id'  => 5,
-                'debit'        => $opening_cost,
+                'account_id'  => $coa,
+                'contact_id'  => $supplier,
+                'debit'        => $gtotal,
                 'credit'       =>0,
-                'narration'    =>"inventory opening account",
-                'transaction_type'=>"opening",
+                'narration'    =>"purchase",
+                'transaction_type'=>"purchase",
                 'entry_id'=>$lastInsertedId,
-                'tdate'=>$this->request->input('edate')
+                'tdate'=>$cdate
             ]);
             $tid=$transaction->id;
             $leger=[
-                'account_id'=>5,
+                'account_id'=>2,
+                'contact_id'  => $supplier,
                 'transaction_id'=>$tid,
+                'debit'        => $gtotal,
+                'credit'       =>0,
+                'tdate'=>$this->request->input('edate')
+            ];
+            GeneralLedger::create($leger);
+
+            $stransaction = Transaction::create([
+                'account_id'  => 2,
+                'contact_id'  => $supplier,
+                'debit'        => $gtotal,
+                'credit'       =>0,
+                'narration'    =>"purchase",
+                'transaction_type'=>"purchase",
+                'entry_id'=>$lastInsertedId,
+                'tdate'=>$cdate
+            ]);
+            $stid=$stransaction->id;
+            $sleger=[
+                'account_id'=>5,
+                'transaction_id'=>$stid,
                 'debit'        => $opening_cost,
                 'credit'       =>0,
                 'tdate'=>$this->request->input('edate')
             ];
-             GeneralLedger::create($leger);
+            GeneralLedger::create($sleger);
+            
             
             logAction('Inverntory Created ', $lastInsertedId);
             DB::commit();

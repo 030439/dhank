@@ -20,7 +20,7 @@
 
     <div class="col-md-12 ">
         <dl class="row">
-            <dd class="col-sm-4">
+            <dd class="col-sm-3">
                 <span class="fw-normal">Supplier</span>
                 <select class="form-select" name="supplier" id="supplier-name">
                     <option selected >Select</option>
@@ -31,13 +31,21 @@
                     @endif
                 </select>
             </dd>
-            <dd class="col-sm-4">
+            <dd class="col-sm-3">
                 <span class="fw-normal">Date</span>
                 <input type="text" name="cdate" id="cdate" class="form-control invoice-date" placeholder="YYYY-MM-DD" />
             </dd>
-            <dd class="col-sm-4">
+            <dd class="col-sm-3">
                 <span class="fw-normal">Transport Charges</span>
                 <input type="number" name="tcharges" id="tcharges" class="form-control" placeholder="000000" />
+            </dd>
+            <dd class="col-md-3">
+            <span class="fw-normal">Inventory Type </span>
+              <select name="invType" class="form-select item-details mb-6" title="0"  id="inv-type-0">
+                  <option value="inventory" >Raw Products</option>
+                  <option value="finish" >Finish</option>
+                  <option value="design" >Design</option>
+              </select>
             </dd>
         </dl>
     </div>
@@ -51,24 +59,17 @@
     <div class="repeater-wrapper pt-0 " data-repeater-item>
       <div class="d-flex border rounded position-relative pe-0">
         <div class="row w-100 p-6">
-          <div class="col-md-3 col-12 ">
-            <p class="h6 repeater-title">Inventory Type </p>
-            <select class="form-select item-details mb-6" title="0"  id="inv-type-0">
-                <option value="inventory" >Raw Products</option>
-                <option value="finish" >Finish</option>
-                <option value="design" >Design</option>
-            </select>
-          </div>
+        
           <div class="col-md-7 col-12 ">
             <p class="h6 repeater-title">Item</p>
             <div class="dropdown bootstrap-select w-100 dropup">
-                <select id="product-0" name="products[]" title="0" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                <select id="product-0" name="products[]" title="0" class="selectpicker w-100 products" data-style="btn-default" data-live-search="true" tabindex="null">
                     <option selected >Select</option>
                 </select>
             </div>
            
           </div>
-          <div class="col-md-2 col-12">
+          <div class="col-md-5 col-12">
             <p class="h6 repeater-title">unit</p>
             <input type="text" id="unit-0" class="form-control" placeholder="000000" name="unit[]" />
           </div>
