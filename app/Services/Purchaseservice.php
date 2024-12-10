@@ -98,13 +98,12 @@ class Purchaseservice
     }
 
     public function store(){
-
         $validate = Validator::make($this->request->all(), [
             'supplier' => 'required|unique:inventories,name',
             'tcharges' => 'required',
             'cdate' => 'required',
             'products.*' => 'required|integer|exists:inventories,id',
-            'unit.*' => 'required|integer|min:1',
+            'price.*' => 'required|integer|min:1',
             'qty.*' => 'required|integer',
             'total.*' => 'required'
         ]);
@@ -120,6 +119,18 @@ class Purchaseservice
         }
     
         DB::beginTransaction();
+        $products=$this->request->input('products');
+        $price=$this->request->input('price');
+        $qty=$this->request->input('qty');
+        $totals=$this->request->input('total');
+        $supplier=$this->request->input('supplier');
+        $cdate=$this->request->input('cdate');
+        $tcharges=$this->request->input('tcharges');
+        $total_=0;
+        //total price 
+        foreach($totals as $total){
+            $total_=$total_+$total;
+        }
     
         try {
             $opening_cost=$this->request->input('opening_qty')*$this->request->input('opening_cost');

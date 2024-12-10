@@ -63,7 +63,7 @@ function confirmForm(event) {
         // Append them to the FormData object
         formData.append("supplier", supplier);
         formData.append("cdate", cdate);
-        formData.append("cdtchargesate", tcharges);
+        formData.append("tcharges", tcharges);
         fetch("/purchase/store", {
             method: "POST",
             body: formData,

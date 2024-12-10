@@ -13,7 +13,23 @@ return new class extends Migration
     {
         Schema::create('purchase_detail', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('pid');
+            $table->string('invType');
+            $table->unsignedBigInteger('item');
+            $table->decimal('unitprice',10,2);
+            $table->decimal('quantity',10,2);
+            $table->decimal('total',10,2);
             $table->timestamps();
+
+            $table->foreign('pid')
+            ->references('id')
+            ->on('purchases')
+            ->onDelete('cascade');
+
+            $table->foreign('item')
+            ->references('id')
+            ->on('inventories')
+            ->onDelete('cascade');
         });
     }
 

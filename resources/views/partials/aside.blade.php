@@ -48,7 +48,7 @@
     </li>
 
     <!-- Roles Management -->
-    <li class="menu-item {{ request()->routeIs('roles.*') ? 'active open' : '' }}">
+    <li class="menu-item {{ request()->routeIs('roles.index') ? 'active open' : '' }}">
         <a href="javascript:void(0);" class="menu-link menu-toggle">
             <i class='menu-icon tf-icons ti ti-settings'></i>
             <div >Roles & Permissions</div>
