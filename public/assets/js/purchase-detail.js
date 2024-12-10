@@ -1,6 +1,5 @@
 "use strict";
 const pid=$("#pid").attr('title');
-alert(pid);
 const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
 $(function() {
     let e, a, s;
@@ -29,9 +28,15 @@ $(function() {
             scrollX: true,
             pageLength: 10,
             ajax: {
-                url: "/purchase/listing",
+                url: "/purchase/detail",
                 headers: {
                     "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
+                },
+                if (pid) {
+                    // Split the date range into start and end dates
+                    var dates = dateRange.split(' to ');
+                    d.startDate = dates[0]; // From date
+                    d.endDate = dates[1];   // To date
                 },
                 type: "POST", // Ensure the correct HTTP method is used
                 dataSrc: "data" // Server response should contain the "data" key for rows
