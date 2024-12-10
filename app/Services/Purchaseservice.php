@@ -6,6 +6,7 @@ use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
 use App\Models\Purchase;
 use App\Models\PurchaseDetail;
+use App\Models\ContactLedger;
 use App\Models\Transaction;
 use App\Models\Contact;
 use App\Models\GeneralLedger;
@@ -215,13 +216,21 @@ class Purchaseservice
                 'tdate'=>$this->request->input('edate')
             ];
             GeneralLedger::create($sleger);
-            
-            
-            logAction('Inverntory Created ', $lastInsertedId);
+            $contactLedger=[
+                'contact_id'=>$supplier,
+                'payment_vid'=>$stid,
+                'received_vid'=>0,
+                'credit'       =>$gtotal,
+                'debit'       =>0,
+                'narration'       =>"",
+                'status'       =>1,
+            ];
+            ContactLedger::create($contactLedger);
+            logAction('Purchase Created ', $lastInsertedId);
             DB::commit();
             // Success response
             return response()->json([
-                'message' => 'Inventory  created successfully!',
+                'message' => 'Purchase  created successfully!',
                 'success' => true
             ]);
         } catch (\Exception $e) {

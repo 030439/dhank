@@ -12,11 +12,12 @@ class ContactLedger extends Model
     use HasFactory;
     protected $fillable = [
         'payment_vid',
-        'account_name',
-        'account_type',
-        'opening_balance',
-        'opening_balance_type',
-        'parent_account_id',
+        'received_vid',
+        'credit',
+        'debit',
+        'narration',
+        'status',
+        'contact_id',
          // 'subtype',
     ];
 
