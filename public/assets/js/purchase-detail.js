@@ -32,11 +32,11 @@ $(function() {
                 headers: {
                     "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
                 },
-                if (pid) {
-                    // Split the date range into start and end dates
-                    var dates = dateRange.split(' to ');
-                    d.startDate = dates[0]; // From date
-                    d.endDate = dates[1];   // To date
+                data: function(d) {
+                    if (pid) {
+                        // Split the date range into start and end dates
+                        var pid = pid;
+                    }
                 },
                 type: "POST", // Ensure the correct HTTP method is used
                 dataSrc: "data" // Server response should contain the "data" key for rows
