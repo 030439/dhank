@@ -12,7 +12,7 @@
 
       <!-- Users List Table -->
       <div class="card">
-        <span id="pid"></span>
+        <span id="pid" title="{{$id}}"></span>
         <div class="card-datatable table- ">
                 <table class="datatables-users dt-select-table table dataTable no-footer dt-checkboxes-select" style="width: 1399px;">
                   <thead class="border-top">
