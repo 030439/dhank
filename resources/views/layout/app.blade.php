@@ -30,7 +30,6 @@
       @include('partials.nav')
       @yield('content')
       @include('partials.footer')
-     
       @yield('files') 
   </body>
 </html>

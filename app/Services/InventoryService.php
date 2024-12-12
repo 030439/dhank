@@ -65,11 +65,11 @@ class InventoryService
 
         if (!empty($searchValue)) {
             // Using an associative array instead of a nested array
-            $filters['opening_qty'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
-            $filters['name'] = '%' . $searchValue . '%';
-            $filters['avg_cost'] = '%' . $searchValue . '%';
-            $filters['opening_cost'] = '%' . $searchValue . '%';
-            $filters['unit'] = '%' . $searchValue . '%';
+            $filters['inventories.opening_qty'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
+            $filters['inventories.name'] = '%' . $searchValue . '%';
+            $filters['inventories.avg_cost'] = '%' . $searchValue . '%';
+            $filters['inventories.opening_cost'] = '%' . $searchValue . '%';
+            $filters['units.name'] = '%' . $searchValue . '%';
         }
         $conditions[] = ['inventories.type', '=', "inventory"];
         // Fetch the records using QueryTrait's fetchRecords method

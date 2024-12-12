@@ -63,12 +63,12 @@ class ContactService
 
         if (!empty($searchValue)) {
             // Using an associative array instead of a nested array
-            $filters['company_name'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
-            $filters['name'] = '%' . $searchValue . '%';
-            $filters['phone'] = '%' . $searchValue . '%';
-            $filters['cnic'] = '%' . $searchValue . '%';
-            $filters['opening_balance_type'] = '%' . $searchValue . '%';
-            $filters['type'] = '%' . $searchValue . '%';
+            $filters['contacts.name'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
+            $filters['contacts.address'] = '%' . $searchValue . '%';
+            $filters['contacts.phone'] = '%' . $searchValue . '%';
+            $filters['contacts.cnic'] = '%' . $searchValue . '%';
+            $filters['contacts.opening_balance_type'] = '%' . $searchValue . '%';
+            $filters['contact_type.name'] = '%' . $searchValue . '%';
         }
 
         // Fetch the records using QueryTrait's fetchRecords method

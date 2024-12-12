@@ -102,9 +102,10 @@ $(function() {
                     render: function(t, e, a, s) {
                         return `
                             <div class="d-flex align-items-center">
-                                <a href="scheme-plots/${a.id}" 
+                                <a href="javascript:;" 
                                    class="btn btn-icon btn-text-secondary waves-effect waves-light rounded-pill edit-record" 
-                                   data-id="${a.id}">
+                                   data-id="${a.id}" 
+                                   onclick="showEditModal(${a.id})">
                                     <i class="ti ti-eye ti-md"></i>
                                 </a>
                                 <a href="${r}" class="btn btn-icon btn-text-secondary waves-effect waves-light rounded-pill">

@@ -94,15 +94,15 @@ $(function() {
                         return `
                             <div class="d-flex align-items-center">
                                 <a href="javascript:;" 
-                                   class="btn btn-icon btn-text-secondary waves-effect waves-light rounded-pill edit-record" 
+                                   class="text-info" 
                                    data-id="${a.id}" 
                                    onclick="showEditModal(${a.id})">
                                     <i class="ti ti-eye ti-md"></i>
                                 </a>
-                                <a href="${r}" class="btn btn-icon btn-text-secondary waves-effect waves-light rounded-pill">
+                                <a href="${r}" class="text-warning">
                                     <i class="ti ti-edit ti-md"></i>
                                 </a>
-                                <a href="javascript:;" class="btn btn-icon btn-text-secondary waves-effect waves-light rounded-pill"
+                                <a href="javascript:;" class="text-danger"
                                     onclick="deleteFunction('/api/banks/delete', ${a.id})">
                                     <i class="ti ti-trash ti-md"></i>
                                 </a>

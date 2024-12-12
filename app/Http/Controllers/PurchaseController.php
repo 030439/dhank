@@ -31,4 +31,7 @@ class PurchaseController extends Controller
     public function detail($id){
         return view('purchase.detail',['id'=>$id]);
     }
+    public function detailListing(){
+        return $this->purchaseservice->detailListing();
+    }
 }

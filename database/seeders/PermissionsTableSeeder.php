@@ -14,7 +14,6 @@ class PermissionsTableSeeder extends Seeder
     {
         // Define permissions
         $permissions = [
-
             ['name' => 'user.read', 'guard_name' => 'web'],
             ['name' => 'user.write', 'guard_name' => 'web'],
             ['name' => 'user.create', 'guard_name' => 'web'],
@@ -25,24 +24,73 @@ class PermissionsTableSeeder extends Seeder
             ['name' => 'roles.create', 'guard_name' => 'web'],
             ['name' => 'roles.delete', 'guard_name' => 'web'],
 
-            ['name' => 'unit.read', 'guard_name' => 'web'],
-            ['name' => 'unit.write', 'guard_name' => 'web'],
-            ['name' => 'unit.create', 'guard_name' => 'web'],
-            ['name' => 'unit.delete', 'guard_name' => 'web'],
+            ['name' => 'api.read', 'guard_name' => 'web'],
+            ['name' => 'api.write', 'guard_name' => 'web'],
+            ['name' => 'api.create', 'guard_name' => 'web'],
+            ['name' => 'api.delete', 'guard_name' => 'web'],
 
-            ['name' => 'expense-category.read', 'guard_name' => 'web'],
-            ['name' => 'expense-category.write', 'guard_name' => 'web'],
-            ['name' => 'expense-category.create', 'guard_name' => 'web'],
-            ['name' => 'expense-category.delete', 'guard_name' => 'web'],
+            ['name' => 'payroll.read', 'guard_name' => 'web'],
+            ['name' => 'payroll.write', 'guard_name' => 'web'],
+            ['name' => 'payroll.create', 'guard_name' => 'web'],
+            ['name' => 'payroll.delete', 'guard_name' => 'web'],
 
-         
+            ['name' => 'scheme.read', 'guard_name' => 'web'],
+            ['name' => 'scheme.write', 'guard_name' => 'web'],
+            ['name' => 'scheme.create', 'guard_name' => 'web'],
+            ['name' => 'scheme.delete', 'guard_name' => 'web'],
 
+            ['name' => 'plot.read', 'guard_name' => 'web'],
+            ['name' => 'plot.write', 'guard_name' => 'web'],
+            ['name' => 'plot.create', 'guard_name' => 'web'],
+            ['name' => 'plot.delete', 'guard_name' => 'web'],
+            ['name' => 'plot.list', 'guard_name' => 'web'],
+            ['name' => 'plot.account', 'guard_name' => 'web'],
             
-            ['name' => 'contactsType.index', 'guard_name' => 'web'],
-            ['name' => 'contactsType.read', 'guard_name' => 'web'],
-            ['name' => 'contactsType.write', 'guard_name' => 'web'],
-            ['name' => 'contactsType.create', 'guard_name' => 'web'],
-            ['name' => 'contactsType.delete', 'guard_name' => 'web'],
+
+            ['name' => 'allote.read', 'guard_name' => 'web'],
+            ['name' => 'allote.write', 'guard_name' => 'web'],
+            ['name' => 'allote.create', 'guard_name' => 'web'],
+            ['name' => 'allote.delete', 'guard_name' => 'web'],
+
+            ['name' => 'allotment.read', 'guard_name' => 'web'],
+            ['name' => 'allotment.write', 'guard_name' => 'web'],
+            ['name' => 'allotment.create', 'guard_name' => 'web'],
+            ['name' => 'allotment.delete', 'guard_name' => 'web'],
+
+            ['name' => 'schedule.read', 'guard_name' => 'web'],
+            ['name' => 'schedule.write', 'guard_name' => 'web'],
+            ['name' => 'schedule.create', 'guard_name' => 'web'],
+            ['name' => 'schedule.delete', 'guard_name' => 'web'],
+
+            ['name' => 'bank.read', 'guard_name' => 'web'],
+            ['name' => 'bank.write', 'guard_name' => 'web'],
+            ['name' => 'bank.create', 'guard_name' => 'web'],
+            ['name' => 'bank.delete', 'guard_name' => 'web'],
+
+            ['name' => 'payment.read', 'guard_name' => 'web'],
+            ['name' => 'payment.write', 'guard_name' => 'web'],
+            ['name' => 'payment.create', 'guard_name' => 'web'],
+            ['name' => 'payment.delete', 'guard_name' => 'web'],
+
+            ['name' => 'voucher.read', 'guard_name' => 'web'],
+            ['name' => 'voucher.write', 'guard_name' => 'web'],
+            ['name' => 'voucher.create', 'guard_name' => 'web'],
+            ['name' => 'voucher.delete', 'guard_name' => 'web'],
+
+            ['name' => 'ledger.read', 'guard_name' => 'web'],
+            ['name' => 'ledger.write', 'guard_name' => 'web'],
+            ['name' => 'ledger.create', 'guard_name' => 'web'],
+            ['name' => 'ledger.delete', 'guard_name' => 'web'],
+
+            ['name' => 'account-head.read', 'guard_name' => 'web'],
+            ['name' => 'account-head.write', 'guard_name' => 'web'],
+            ['name' => 'account-head.create', 'guard_name' => 'web'],
+            ['name' => 'account-head.delete', 'guard_name' => 'web'],
+
+            ['name' => 'invoice.read', 'guard_name' => 'web'],
+            ['name' => 'invoice.write', 'guard_name' => 'web'],
+            ['name' => 'invoice.create', 'guard_name' => 'web'],
+            ['name' => 'invoice.delete', 'guard_name' => 'web'],
 
             ['name' => 'permissions.read', 'guard_name' => 'web'],
             ['name' => 'permissions.write', 'guard_name' => 'web'],
@@ -50,48 +98,12 @@ class PermissionsTableSeeder extends Seeder
             ['name' => 'permissions.delete', 'guard_name' => 'web'],
             ['name' => 'permissions.list', 'guard_name' => 'web'],
 
-            ['name' => 'contacts.index', 'guard_name' => 'web'],
-            ['name' => 'contacts.read', 'guard_name' => 'web'],
-            ['name' => 'contacts.write', 'guard_name' => 'web'],
-            ['name' => 'contacts.create', 'guard_name' => 'web'],
-            ['name' => 'contacts.delete', 'guard_name' => 'web'],
-            ['name' => 'contacts.list', 'guard_name' => 'web'],
-            //charts of account
-            ['name' => 'charts.read', 'guard_name' => 'web'],
-            ['name' => 'charts.write', 'guard_name' => 'web'],
-            ['name' => 'charts.create', 'guard_name' => 'web'],
-            ['name' => 'charts.delete', 'guard_name' => 'web'],
-            ['name' => 'charts.index', 'guard_name' => 'web'],
-
-            ['name' => 'machine.read', 'guard_name' => 'web'],
-            ['name' => 'machine.write', 'guard_name' => 'web'],
-            ['name' => 'machine.create', 'guard_name' => 'web'],
-            ['name' => 'machine.delete', 'guard_name' => 'web'],
-            ['name' => 'machine.list', 'guard_name' => 'web'],
-
-            ['name' => 'inventory.read', 'guard_name' => 'web'],
-            ['name' => 'inventory.write', 'guard_name' => 'web'],
-            ['name' => 'inventory.create', 'guard_name' => 'web'],
-            ['name' => 'inventory.delete', 'guard_name' => 'web'],
-            ['name' => 'inventory.list', 'guard_name' => 'web'],
+            ['name' => 'cash.read', 'guard_name' => 'web'],
+            ['name' => 'cash.write', 'guard_name' => 'web'],
+            ['name' => 'cash.create', 'guard_name' => 'web'],
+            ['name' => 'cash.delete', 'guard_name' => 'web'],
+            ['name' => 'cash.list', 'guard_name' => 'web'],
             
-            ['name' => 'finish-products.read', 'guard_name' => 'web'],
-            ['name' => 'finish-products.write', 'guard_name' => 'web'],
-            ['name' => 'finish-products.create', 'guard_name' => 'web'],
-            ['name' => 'finish-products.delete', 'guard_name' => 'web'],
-            ['name' => 'finish-products.list', 'guard_name' => 'web'],
-            
-            ['name' => 'designs.read', 'guard_name' => 'web'],
-            ['name' => 'designs.write', 'guard_name' => 'web'],
-            ['name' => 'designs.create', 'guard_name' => 'web'],
-            ['name' => 'designs.delete', 'guard_name' => 'web'],
-            ['name' => 'designs.list', 'guard_name' => 'web'],
-
-            ['name' => 'purchase.read', 'guard_name' => 'web'],
-            ['name' => 'purchase.write', 'guard_name' => 'web'],
-            ['name' => 'purchase.create', 'guard_name' => 'web'],
-            ['name' => 'purchase.delete', 'guard_name' => 'web'],
-            ['name' => 'purchase.list', 'guard_name' => 'web'],
         ];
 
         // Insert permissions

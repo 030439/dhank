@@ -28,14 +28,14 @@ $(function() {
             scrollX: true,
             pageLength: 10,
             ajax: {
-                url: "/purchase/detail",
+                url: "/purchase/detail-listing",
                 headers: {
                     "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
                 },
                 data: function(d) {
                     if (pid) {
                         // Split the date range into start and end dates
-                        var pid = pid;
+                         d.pid = pid;
                     }
                 },
                 type: "POST", // Ensure the correct HTTP method is used
@@ -45,9 +45,9 @@ $(function() {
                 { data: 'id',title:"#" },       // Map to 'id' in the returned JSON
                 { data: 'id',title:"Supplier" },     // Map to 'name' in the returned JSON
                 { data: 'id',title:"T-Charges" },       // Map to 'id' in the returned JSON
+                { data: 'id',title:"Unit-Price" }, 
+                { data: 'id',title:"Quantity" },   
                 { data: 'id',title:"Total" }, 
-                { data: 'id',title:"P-Date" },   
-                { data: 'id',title:"actions" }, 
             ],
             columnDefs: [
                
@@ -62,55 +62,40 @@ $(function() {
                 {
                     targets: 1,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.supplier + "</span>";
+                        return '<span class="text-heading">' + a.name + "</span>";
                     }
                     
                 },
                 {
                     targets: 2,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.tcharges + "</span>";
+                        var units=a.unit;
+                        if(a.unit === null || a.unit === undefined || a.unit === ''){
+                            return '<span class="text-danger  badge bg-label-danger">No Unit </span>';
+                         
+                        }
+                        return '<span class="text-success  badge bg-label-success">' + units + "</span>";
                     }
                 },
                 {
                     targets: 3,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.gtotal + "</span>";
+                        return '<span class="text-heading">' + a.unitprice + "</span>";
                     }
                 },
                 {
                     targets: 4,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.edate + "</span>";
+                        return '<span class="text-heading">' + a.quantity + "</span>";
+                    }
+                },
+                {
+                    targets: 5,
+                    render: function(t, e, a, s) {
+                        return '<span class="text-heading">' + a.total + "</span>";
                     }
                 },
                 
-                {
-                    targets: -1,
-                    title: "Actions",
-                    searchable: false,
-                    orderable: false,
-                    render: function(t, e, a, s) {
-                        return `
-                            <div class="d-flex align-items-center">
-                                <a href="/purchase/${a.id}/detail" 
-                                   class="btn btn-icon btn-text-secondary waves-effect waves-light rounded-pill edit-record" 
-                                   data-id="${a.id}" 
-                                  >
-                                    <i class="ti ti-eye ti-md"></i>
-                                </a>
-                                <a href="${r}" class="btn btn-icon btn-text-secondary waves-effect waves-light rounded-pill">
-                                    <i class="ti ti-edit ti-md"></i>
-                                </a>
-                                <a href="javascript:;" class="btn btn-icon btn-text-secondary waves-effect waves-light rounded-pill"
-                                    onclick="deleteFunction('/api/banks/delete', ${a.id})">
-                                    <i class="ti ti-trash ti-md"></i>
-                                </a>
-
-                            </div>`;
-                    }
-                    
-                }
             ],
             order: [[2, "desc"]],
             dom: '<"row"<"col-md-2"<"ms-n2"l>><"col-md-10"<"dt-action-buttons text-xl-end text-lg-start text-md-end text-start d-flex align-items-center justify-content-end flex-md-row flex-column mb-6 mb-md-0 mt-n6 mt-md-0"fB>>>t<"row"<"col-sm-12 col-md-6"i><"col-sm-12 col-md-6"p>>',

@@ -97,6 +97,81 @@ class Purchaseservice
             'draw' => $draw,
         ];
     }
+    public function detailListing()
+    {
+        $id=$this->request->input('pid');
+        // Use request parameters with fallback defaults
+        $perPage = $this->request->input('length', 10);
+        $page = $this->request->input('page', 1);
+        $joins = $this->request->input('joins', []);
+        $orderColumn = $this->request->input('orderColumn', 'id');
+        $orderDirection = $this->request->input('orderDirection', 'asc');
+        $groupBy = $this->request->input('groupBy', []);
+        $having = $this->request->input('having', []);
+        $paginate = $this->request->input('paginate', true);
+        $draw=$this->request->get('draw');
+        $searchValue = $this->request->get('search')['value']; // This is the value you want to search for
+        
+        $columns = [
+            'purchase_detail.id as id',
+            'purchase_detail.unitprice as unitprice',
+            'purchase_detail.total as total',
+            'purchase_detail.quantity as quantity',
+            'inventories.name as name',
+            'units.name as unit',
+        ];
+        $joins = [
+            [
+                'table' => 'inventories',
+                'first' => 'purchase_detail.item',
+                'operator' => '=',
+                'second' => 'inventories.id',
+                'type'=>'leftJoin'
+            ],
+            [
+                'table' => 'units',
+                'first' => 'inventories.unit_id',
+                'operator' => '=',
+                'second' => 'units.id',
+                'type'=>'leftJoin'
+            ],
+        ];
+        // Initialize an array for the conditions
+        $filters = [];
+
+        if (!empty($searchValue)) {
+            // Using an associative array instead of a nested array
+            $filters['inventories.name'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
+            $filters['purchase_detail.unitprice'] = '%' . $searchValue . '%';
+            $filters['purchase_detail.quantity'] = '%' . $searchValue . '%';
+            $filters['units.name'] = '%' . $searchValue . '%';
+            $filters['purchase_detail.total'] = '%' . $searchValue . '%';
+        }
+       $conditions[] = ['purchase_detail.pid', '=', $id];
+        // Fetch the records using QueryTrait's fetchRecords method
+        $result = $this->fetchRecords(
+            "purchase_detail",
+            $columns,
+            $conditions,
+            $filters,
+            $joins,
+            $orderColumn,
+            $orderDirection,
+            $groupBy ,
+            $having ,
+            $perPage ,
+            $page ,
+            $paginate = true
+        );
+
+        // Return only the data if pagination is enabled, or full response if not paginated
+        return[
+            'data' => $result['data'],
+            'recordsTotal' => $result['recordsTotal'],
+            'recordsFiltered' => $result['recordsFiltered'],
+            'draw' => $draw,
+        ];
+    }
 
     public function store(){
         $validate = Validator::make($this->request->all(), [
