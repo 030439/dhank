@@ -15,7 +15,7 @@
   
  
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="../../assets/deluxe.jpg" />
+    <link rel="icon" type="image/x-icon" href="../../assets/deluxe.png" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com/">
@@ -48,7 +48,7 @@
 
   <body>
 
-]
+
 <div class="container-xxl">
   <div class="authentication-wrapper authentication-basic container-p-y">
     <div class="authentication-inner py-6">
@@ -59,7 +59,7 @@
           <div class="app-brand justify-content-center mb-6">
           <a href="{{route('dashboard.index')}}" class="app-brand-link">
       <span class="app-brand-logo ">
-      <img src="../../assets/deluxe.jpg" height="150" >
+      <img src="../../assets/deluxe.png" height="150" width="300" >
 </span>
     </a>
           </div>

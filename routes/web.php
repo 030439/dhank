@@ -1,16 +1,21 @@
 <?php
 
+
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RolePermissionController;
 use App\Http\Controllers\UsersController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Auth\RegisteredUserController;
-use App\Http\Controllers\PlotController;
-use App\Http\Controllers\BankController;
-use App\Http\Controllers\SchemeController;
-use App\Http\Controllers\AlloteController;
-use App\Http\Controllers\AccountController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\SetupController;
+use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\FinishController;
+use App\Http\Controllers\DesignController;
+use App\Http\Controllers\PurchaseController;
+
+
+use App\Http\Controllers\ChartOfAccount;
 use App\Http\Controllers\LogController;
 /*
 |--------------------------------------------------------------------------
@@ -35,67 +40,87 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    
-});
-
-Route::middleware(['auth'])->group(function () {
     Route::get('/roles', [RolePermissionController::class, 'index'])->name('roles.index');
     Route::get('/permissions', [RolePermissionController::class, 'permissions'])->name('permissions.index');
     Route::get('/permissions-list', [RolePermissionController::class, 'permissionsList'])->name('permissions.list');
     Route::get('/users', [UsersController::class, 'index'])->name('users.index');
-   
-});
-// plost setupt routes in group with prefix
-Route::middleware('auth')->group(function () {
-    Route::controller(PlotController::class)
-        ->prefix('setup')
-        ->group(function(){
-            Route::get('plot-size','plotSize')->name('plot.size');
-            Route::get('plot-location','plotSize')->name('plot.location');
-            Route::get('plot.installments','installments')->name('plot.installments');
-            Route::post('create-plot-location','createPlotLocation');
-            Route::post('create-plot-size','createPlotSize');
-            Route::post('duration','duration');
-            Route::post('installment','installment');
-            Route::get('plot-alltment','plotAllotment')->name('allotment.form');
-    });
-
-    Route::controller(SchemeController::class)
-        ->group(function(){
-            Route::get('scheme-listing','index')->name('scheme.index');
-            Route::get('create-scheme','createScheme')->name('scheme.add');
-            Route::get('scheme-plots','schemePlots')->name('scheme.plots');
-            Route::get('plots','schemePlots');
-            Route::get('add-scheme-plot','createSchemePlot')->name('scheme.plot');
-            Route::get('alloted-plot-listing','allotedPlotListing')->name('alloted.index');
-    });
-    Route::controller(AlloteController::class)
-    ->group(function(){
-        Route::get('allote-listing','index')->name('allote.index');
-        Route::get('create-allote','alloteCreate');
-        Route::get('allote-plotes/{id}','alloteePlotes');
-        Route::get('plot-payment/{id}','plotePayments')->name('payment.read');
-    });
-    Route::controller(AccountController::class)
-    ->group(function(){
-        Route::get('account-heads','accountHead')->name('account-head.read');
-        Route::get('cashbook','cashbook')->name('cashbook.read');
-        Route::get('add-payment','payment')->name('payment.read');
-        Route::post('get-account-heads','getAccountHeads');
-        Route::get('expense','expenses')->name('expense.show');
-        Route::get('payments','payments')->name('payments.show');
-    });
     Route::get('/logs', [LogController::class,'index'])->middleware('auth');
+    //Charts of account
+    Route::controller(ChartOfAccount::class)
+    ->prefix('charts-of-account')
+    ->group(function(){
+        Route::get('list','index')->name('charts.index');
+        Route::get('create','create');
+        Route::post('parent-account/{id}','parentAccount');
+    });
+    //contacts managment
+    Route::controller(ContactController::class)
+    ->prefix('contacts')
+    ->group(function(){
+        Route::get('list','index')->name('contacts.index');
+        Route::get('type','type')->name('contactsType.index');
+        Route::get('add-type','addtype')->name('contactsType.read');
+        Route::get('create','create');
+        Route::post('parent-account/{id}','parentAccount');
+        Route::post('parent-account-for-type/{id}','parentAccountType');
+    });
+    Route::controller(SetupController::class)
+    ->prefix('setup')
+    ->group(function(){
+        
+        Route::get('units','units')->name('unit.index');
+        Route::get('getunits','getunits');
+        Route::post('expense-category','expCatStore')->name('expense-category');
+        Route::post('unit','unitStore')->name('unit.store');
+        Route::get('machines-and-designs','machinesAndDesigns')->name('machine.index');
+        Route::post('machine','machineStore')->name('machine.delete');
+        Route::post('design','designStore')->name('machine.store');
+    });
+
+    //inventory management
+    Route::controller(InventoryController::class)
+    ->prefix('inventory')
+    ->group(function(){
+        Route::get('list','index')->name('inventory.index');
+        Route::post('listing','listing')->name('inventory.read');
+        Route::get('add-inventory','create')->name('inventory.write');
+        Route::post('store','store')->name('inventory.create');
+        Route::post('get-inventory-products-type','getInventoryProductsType');
+        Route::post('get-inventory-item-by-type','getInventoryProductsByType');
+    });
+    //Finish Products controller
+    Route::controller(FinishController::class)
+    ->prefix('finish-products')
+    ->group(function(){
+        Route::get('list','index')->name('finish-products.index');
+        Route::post('listing','listing')->name('finish-products.read');
+        Route::get('add','create')->name('finish-products.write');
+        Route::post('store','store')->name('finish-products.create');
+        Route::post('get-inventory-products','getInventoryProducts');
+    });
+    Route::controller(DesignController::class)
+    ->prefix('designs')
+    ->group(function(){
+        Route::get('list','index')->name('designs.index');
+        Route::post('listing','listing')->name('designs.read');
+        Route::get('add','create')->name('designs.write');
+        Route::post('store','store')->name('designs.create');
+    });
+    Route::controller(PurchaseController::class)
+    ->prefix('purchase')
+    ->group(function(){
+        Route::get('list','index')->name('purchase.index');
+        Route::post('listing','listing')->name('purchase.read');
+        Route::get('create','create')->name('purchase.write');
+        Route::post('store','store')->name('purchase.create');
+        Route::post('detail-listing','detailListing');
+        Route::get('{id}/detail','detail');
+    });
+
 });
 
-Route::middleware('auth')->group(function () {
-    Route::controller(BankController::class)
-        ->prefix('banks')
-        ->group(function(){
-            Route::get('list','index')->name('bank.index');
-            Route::get('create','create');
-    });
-});
+
+
 
 Route::get('language/{locale}', function ($locale) {
     app()->setLocale($locale);
