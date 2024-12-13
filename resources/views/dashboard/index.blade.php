@@ -11,9 +11,7 @@
  
     
 <div class="row g-6">
-<button class="btn btn-secondary add-new btn-primary waves-effect waves-light"  onclick="applySurcharge()">
-Apply Surcharge
-    </button>
+
 <!-- Sales last year -->
 <div class="col-xxl-2 col-md-4 col-sm-6">
 <div class="card h-100">
@@ -22,11 +20,6 @@ Apply Surcharge
     <div class="col-6">
       <h5 class="card-title mb-1">Order</h5>
       <p class="card-subtitle">Last week</p>
-    </div>
-    <div class="col-6">
-    <button class="btn btn-secondary add-new btn-primary waves-effect waves-light"  type="button" onclick="addPlotSize()">
-      Add New Ploat Size
-    </button>
     </div>
   </div>
 </div>
@@ -134,27 +127,7 @@ Apply Surcharge
 
   
   
-  <div class="modal fade " id="addNewCCModal" tabindex="-1" aria-modal="true" role="dialog">
-  <div class="modal-dialog modal-dialog-centered1 modal-simple modal-add-new-cc">
-    <div class="modal-content">
-      <div class="modal-body">
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        <div class="text-center mb-6">
-          <h4 class="mb-2">Add New Card</h4>
-          <p>Add new card to complete payment</p>
-        </div>
-        
-        <form action="{{ route('bulk.store') }}" method="POST" class="dropzone"  id="dropzone-basic">
-          @csrf
-            <div class="dz-message">
-                Drop files here or click to upload.
-            </div>
-        </form>
-
-      </div>
-    </div>
-  </div>
-</div>
+ 
 @endsection
 @section('files')
 <script src="../../assets/vendor/libs/jquery/jquery.js"></script>
@@ -185,87 +158,7 @@ Apply Surcharge
 
     <!-- Page JS -->
     <script src="../../assets/js/dashboards-crm.js"></script>
-    <script>
-      function addPlotSize() {
-        const addCCModal = new bootstrap.Modal(document.getElementById('addNewCCModal'));
-        addCCModal.show();
-    }
-    </script>
+   
  
- <script src="https://cdnjs.cloudflare.com/ajax/libs/dropzone/5.9.3/dropzone.min.js"></script>
- <script src="../../assets/js/forms-file-upload.js"></script>
-
- <script>
-        const formButton = document.getElementById("add-btn");
-            formButton.addEventListener("click", function () {
-            confirmForm();
-        });
-
-        function applySurcharge(event) {
-            // Show loading dialog for 1 second before submitting the form
-            Swal.fire({
-                title: "Processing...",
-                text: "Please wait",
-                icon: "info",
-                showConfirmButton: false,
-                allowOutsideClick: false,
-                allowEscapeKey: false,
-                willOpen: () => {
-                    Swal.showLoading(); // Show the loading spinner
-                },
-            });
-
-            // Wait for 1 second before submitting the form
-            setTimeout(function () {
-                // Create a new FormData object from the form
-
-                fetch("/api/apply/surcharge", {
-                    method: "POST",
-                    headers: {
-                        "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute("content")
-                    },
-                })
-                .then(response => {
-                    if (!response.ok) {
-                        throw new Error("Network response was not ok");
-                    }
-                    return response.json(); // Assuming JSON response
-                })
-                .then(data => {
-                    Swal.close(); // Close the loading dialog
-                    
-                    if (data.success) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success!',
-                            text: data.message,
-                            showConfirmButton: false,
-                            timer: 2000
-                        });
-
-                        // Redirect after success
-                        setTimeout(function() {
-                            //window.location.href = "/cashbook";
-                        }, 2000); 
-                    } else {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: data.message,
-                        });
-                    }
-                })
-                .catch(error => {
-                    Swal.close(); // Close the loading dialog
-                    
-                    console.error("Error:", error);
-                    Swal.fire({
-                        icon: 'error',
-                        text: error,
-                    });
-                });
-            }, 100); // Delay of 1 second (1000 milliseconds)
-        }
-    </script>
 
 @endsection

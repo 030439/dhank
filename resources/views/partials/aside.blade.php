@@ -163,6 +163,12 @@
             </li>
         </ul>
     </li>
+    <li class="menu-item {{ request()->routeIs('dashboard.index') ? 'active' : '' }}">
+        <a href="{{ route('dashboard.index') }}" class="menu-link">
+            <i class="menu-icon tf-icons ti ti-smart-home"></i>
+            <div data-i18n="Dashboards">Dashboards</div>
+        </a>
+    </li>
 </ul>
 
   
