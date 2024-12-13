@@ -166,7 +166,7 @@
     <li class="menu-item {{ request()->routeIs('karahi.index') ? 'active' : '' }}">
         <a href="{{ route('karahi.index') }}" class="menu-link">
             <i class="menu-icon tf-icons ti ti-smart-home"></i>
-            <div data-i18n="Dashboards">Karachi</div>
+            <div data-i18n="Dashboards">Karahi</div>
         </a>
     </li>
 </ul>
