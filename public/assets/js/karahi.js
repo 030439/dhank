@@ -235,7 +235,7 @@ function populateDropdown(selectId, items) {
 function fetchKarahiVendors() {
     $.ajax({
         method: "POST",
-        url: "/get-karachi-vendors",
+        url: "/contacts/get-karachi-vendors",
         headers: {
             "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute("content")
         },

@@ -50,4 +50,8 @@ class ContactController extends Controller
         $result = $this->chartsofaccountservice->TypeStore();
         return ($result);
     }
+    public function getKarachiVendors(){
+        $result = $this->chartsofaccountservice->getKarachiVendors();
+        return ($result);
+    }
 }
