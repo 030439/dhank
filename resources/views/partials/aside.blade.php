@@ -163,10 +163,10 @@
             </li>
         </ul>
     </li>
-    <li class="menu-item {{ request()->routeIs('dashboard.index') ? 'active' : '' }}">
-        <a href="{{ route('dashboard.index') }}" class="menu-link">
+    <li class="menu-item {{ request()->routeIs('karahi.index') ? 'active' : '' }}">
+        <a href="{{ route('karahi.index') }}" class="menu-link">
             <i class="menu-icon tf-icons ti ti-smart-home"></i>
-            <div data-i18n="Dashboards">Dashboards</div>
+            <div data-i18n="Dashboards">Karachi</div>
         </a>
     </li>
 </ul>
