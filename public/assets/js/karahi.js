@@ -221,82 +221,46 @@ $(function() {
     });
 });
 
+function populateDropdown(selectId, items) {
+    const selectElement = document.getElementById(selectId);
+    selectElement.innerHTML = "<option value=''>Select</option>"; // Reset options
 
-  function showToast(message, type) {
-    const toastContainer = document.getElementById("toastContainer");
-
-    const toast = document.createElement("div");
-    toast.classList.add("toast", "fade", "show", `bg-${type}`);
-    toast.setAttribute("role", "alert");
-    toast.setAttribute("aria-live", "assertive");
-    toast.setAttribute("aria-atomic", "true");
-
-    toast.innerHTML = `
-        <div class="toast-body text-white">
-            ${message}
-        </div>
-    `;
-
-    // Append the toast to the container
-    toastContainer.appendChild(toast);
-
-    // Remove toast after 5 seconds
-    setTimeout(() => {
-        toast.classList.remove("show");
-        toast.classList.add("hide");
-        toast.addEventListener("transitionend", () => toast.remove());
-    }, 5000);
+    items.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.value;
+        option.textContent = item.label;
+        selectElement.appendChild(option);
+    });
 }
-  function showEditModal(id) {
-    // Populate modal fields or perform actions based on the `id`
-    console.log("Editing record with ID:", id);
-    getUser(id);
-    const addCCModal = new bootstrap.Modal(document.getElementById('addNewCCModal'));
-    addCCModal.show();
-}
-function issueMaterialModal() {
-    var id=4;
-    // Populate modal fields or perform actions based on the `id`
- 
-    const addCCModal = new bootstrap.Modal(document.getElementById('largeModal'));
-    addCCModal.show();
-}
-function saveScheme(scheme) {
-    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
+function fetchExpenseHeads() {
     $.ajax({
-        method: "post",
-        url: "/api/create-scheme",
-        data: { scheme: scheme },
+        method: "POST",
+        url: "/get-account-heads",
         headers: {
-            "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
+            "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute("content")
         },
         success: function(data) {
             if (data.success) {
-                // Handle success (reset form, show success message, etc.)
-                showToast(data.message, "success");
-                setTimeout(() => {
-                    window.location.href="/scheme-listing"; // Reload the page
-                }, 2000);
+                populateDropdown("expense_heads", data.expenses);
             } else {
-                // Handle custom failure
                 showToast("Error: " + data.message, "danger");
             }
         },
         error: function(jqXHR) {
-            // Capture server error message for unauthorized or other errors
             const errorResponse = jqXHR.responseJSON;
             if (errorResponse && errorResponse.error) {
                 showToast("Error: " + errorResponse.message, "danger");
-                setTimeout(() => {
-                    window.location.reload(); // Reload the page
-                }, 2000);
             } else {
-                // Generic error message
-                showToast("An error occurred while saving the scheme.", "danger");
+                showToast("Failed to load scheme details.", "danger");
             }
         }
     });
 }
+function issueMaterialModal() {
+    const addCCModal = new bootstrap.Modal(document.getElementById('largeModal'));
+    addCCModal.show();
+}
+
 
 document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("schemeForm").addEventListener("submit", function (e) {

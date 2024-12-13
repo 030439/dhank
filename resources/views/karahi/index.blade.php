@@ -35,8 +35,14 @@
               <div class="modal-body">
                 <div class="row">
                   <div class="col mb-4">
-                    <label for="nameLarge" class="form-label">Name</label>
-                    <input type="text" id="nameLarge" class="form-control" placeholder="Enter Name">
+                        <label for="karachi-vendor" class="form-label">Unit Type </label>
+                        <div class="dropdown bootstrap-select w-100 dropup">
+                            <select id="karachi-vendor" name="karachi-vendor" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                            <option selectd >Select</option>
+                                <option value="unit->id" >unit->name</option>
+                              
+                            </select>
+                        </div>
                   </div>
                 </div>
                 <div class="row g-4">
@@ -76,7 +82,13 @@
     <!-- Main JS -->
     <script src="../../assets/js/main.js"></script>
     <!-- Page JS -->
+    <script src="../../assets/js/forms-selects.js"></script>
+        <script src="../../assets/js/forms-tagify.js"></script>
+        <script src="../../assets/js/forms-typeahead.js"></script>
     <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
     <script src="../../assets/js/karahi.js"></script>
+    <script>
+          $("#karachi-vendor").select2();
+    </script>
 @endsection
           
