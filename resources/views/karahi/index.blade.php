@@ -82,9 +82,6 @@
     <!-- Main JS -->
     <script src="../../assets/js/main.js"></script>
     <!-- Page JS -->
-    <script src="../../assets/js/forms-selects.js"></script>
-        <script src="../../assets/js/forms-tagify.js"></script>
-        <script src="../../assets/js/forms-typeahead.js"></script>
     <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
     <script src="../../assets/js/karahi.js"></script>
     <script>

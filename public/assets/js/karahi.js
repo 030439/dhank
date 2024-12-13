@@ -232,16 +232,16 @@ function populateDropdown(selectId, items) {
         selectElement.appendChild(option);
     });
 }
-function fetchExpenseHeads() {
+function fetchKarahiVendors() {
     $.ajax({
         method: "POST",
-        url: "/get-account-heads",
+        url: "/get-karachi-vendors",
         headers: {
             "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute("content")
         },
         success: function(data) {
             if (data.success) {
-                populateDropdown("expense_heads", data.expenses);
+                populateDropdown("karachi-vendor", data.expenses);
             } else {
                 showToast("Error: " + data.message, "danger");
             }
@@ -258,6 +258,7 @@ function fetchExpenseHeads() {
 }
 function issueMaterialModal() {
     const addCCModal = new bootstrap.Modal(document.getElementById('largeModal'));
+    fetchKarahiVendors();
     addCCModal.show();
 }
 
