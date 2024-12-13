@@ -64,6 +64,7 @@ Route::middleware('auth')->group(function () {
         Route::get('create','create');
         Route::post('parent-account/{id}','parentAccount');
         Route::post('parent-account-for-type/{id}','parentAccountType');
+        Route::post('get-karachi-vendors','getKarachiVendors');
     });
     Route::controller(SetupController::class)
     ->prefix('setup')
