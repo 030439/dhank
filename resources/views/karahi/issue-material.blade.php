@@ -132,10 +132,35 @@
 <!-- Page-specific JS -->
 <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
 <script>
-      $(document).on("change", "#inventory", function () {
-            var item = $(this).val();
-            getItemQuantity(item);
+    function getItemQuantity(item) {
+        $.ajax({
+            method: "POST",
+            url: "/inventory/get-inventory-item-qty",
+            data:{item:item},
+            headers: {
+                "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
+            },
+            success: function(data) {
+                if (data.success) {
+                    populateDropdowns(id, data.types);
+                } else {
+                    alert("Error: " + data.message);
+                }
+            },
+            error: function(jqXHR) {
+                const errorResponse = jqXHR.responseJSON;
+                if (errorResponse && errorResponse.error) {
+                    alert("Error: " + errorResponse.message);
+                } else {
+                    alert("Failed to load scheme details.");
+                }
+            }
         });
+    }
+    $(document).on("change", "#inventory", function () {
+        var item = $(this).val();
+        getItemQuantity(item);
+    });
 </script>
 
     @endsection 
