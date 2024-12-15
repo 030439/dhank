@@ -24,8 +24,8 @@
                 <span class="fw-normal">Supplier</span>
                 <select class="form-select" name="supplier" id="supplier-name">
                     <option selected >Select</option>
-                    @if($suppliers)
-                    @foreach($suppliers as $supplier)
+                    @if($vendors)
+                    @foreach($vendors as $supplier)
                     <option value="{{$supplier->id}}">{{$supplier->name}}</option>
                     @endforeach
                     @endif
@@ -35,10 +35,6 @@
                 <span class="fw-normal">Date</span>
                 <input type="text" name="cdate" id="cdate" class="form-control invoice-date" placeholder="YYYY-MM-DD" />
             </dd>
-            <dd class="col-sm-3">
-                <span class="fw-normal">Transport Charges</span>
-                <input type="number" name="tcharges" id="tcharges" class="form-control" placeholder="000000" />
-            </dd>
             <dd class="col-md-3">
             <span class="fw-normal">Inventory Type </span>
               <select name="invType" class="form-select item-details mb-6" title="0"  id="inv-type-0">
@@ -47,6 +43,10 @@
                   <option value="finish" >Finish</option>
                   <option value="design" >Design</option>
               </select>
+            </dd>
+            <dd class="col-sm-3">
+                <span class="fw-normal">Transport Charges</span>
+                <input type="number" name="tcharges" id="tcharges" class="form-control" placeholder="000000" />
             </dd>
         </dl>
     </div>
