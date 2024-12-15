@@ -52,6 +52,7 @@
             <dd class="col-sm-3">
                 <span class="fw-normal">Quantity </span>
                 <input type="number" name="item-qty" id="item-qty" class="form-control" placeholder="000000" />
+                <span id="item-qty-show" class="text-success"></span>
             </dd>
         </dl>
     </div>
@@ -145,7 +146,7 @@
             },
             success: function(data) {
                 if (data.success) {
-                    $("#item-qty").val(data.types.total_qty);
+                    $("#item-qty-show").text(data.types.total_qty);
                 } else {
                     alert("Error: " + data.message);
                 }
