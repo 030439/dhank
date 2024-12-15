@@ -23,6 +23,10 @@
   <div class="mb-4" data-repeater-list="group-a">
   <div class="col-md-12 ">
         <dl class="row">
+        <dd class="col-sm-3">
+                <span class="fw-normal">Date</span>
+                <input type="text" name="cdate" id="cdate" class="form-control invoice-date" placeholder="YYYY-MM-DD" />
+            </dd>
             <dd class="col-sm-3">
                 <span class="fw-normal">Supplier</span>
                 <select class="form-select" name="supplier" id="supplier-name">
@@ -34,13 +38,9 @@
                     @endif
                 </select>
             </dd>
-            <dd class="col-sm-3">
-                <span class="fw-normal">Date</span>
-                <input type="text" name="cdate" id="cdate" class="form-control invoice-date" placeholder="YYYY-MM-DD" />
-            </dd>
             <dd class="col-md-3">
             <span class="fw-normal">Inventory Type </span>
-              <select name="invType" class="form-select item-details mb-6" title="0"  id="inv-type-0">
+              <select name="invType" class="form-select item-details mb-6" title="0"  id="inventory">
                   <option selected>Select Type</option>
                   <option value="inventory" >Raw Products</option>
                   <option value="finish" >Finish</option>
@@ -132,14 +132,10 @@
 <!-- Page-specific JS -->
 <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
 <script>
-     $(document).on("change", ".item-details", function () {
-            var type_ = $(this).val();
-            const getInvId = $(this).attr("id");
-            let getInvIdDigit = getInvId.match(/\d+/);
-            var get_id=("products");
-            itemsByType(get_id,type_);
+      $(document).on("change", "#inventory", function () {
+            var item = $(this).val();
+            getItemQuantity(item);
         });
 </script>
-<script src="../../assets/js/add-purchase.js"></script>
 
     @endsection 
