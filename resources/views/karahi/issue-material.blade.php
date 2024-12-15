@@ -146,7 +146,6 @@
             },
             success: function(data) {
                 if (data.success) {
-                    //sdfsd
                     $("#item-qty-show").text(data.types.total_qty);
                 } else {
                     alert("Error: " + data.message);
