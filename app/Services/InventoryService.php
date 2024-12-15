@@ -216,4 +216,7 @@ class InventoryService
             'products' => $accounts
         ]);
     }
+    public function getAllInventory(){
+        return  Inventory::select('id','name')->get();
+    }
 }
