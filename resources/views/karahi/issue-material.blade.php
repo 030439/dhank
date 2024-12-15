@@ -145,7 +145,7 @@
             },
             success: function(data) {
                 if (data.success) {
-                    $("#item-qty").val(data.qty);
+                    $("#item-qty").val(data.types);
                 } else {
                     alert("Error: " + data.message);
                 }
