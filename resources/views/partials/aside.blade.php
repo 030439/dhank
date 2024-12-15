@@ -158,7 +158,7 @@
         <ul class="menu-sub">
             <li class="menu-item">
                 <a href="{{ route('purchase.index') }}" class="menu-link">
-                    <div>Purchase List</div>
+                    <div data-i18n="Dashboards">Purchase List</div>
                 </a>
             </li>
         </ul>
@@ -166,7 +166,7 @@
     <li class="menu-item {{ request()->routeIs('karahi.index') ? 'active' : '' }}">
         <a href="{{ route('karahi.index') }}" class="menu-link">
             <i class="menu-icon tf-icons ti ti-smart-home"></i>
-            <div data-i18n="Dashboards">Karahi</div>
+            <div >Karahi</div>
         </a>
     </li>
 </ul>

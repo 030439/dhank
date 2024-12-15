@@ -146,7 +146,7 @@
             },
             success: function(data) {
                 if (data.success) {
-                    $("#item-qty-show").text(data.types.total_qty);
+                    $("#item-qty-show").text("available Qty "+data.types.total_qty);
                 } else {
                     alert("Error: " + data.message);
                 }
