@@ -15,10 +15,13 @@
 <!-- Invoice Add-->
 <div class="col-lg-12 col-12 mb-lg-0">
 <div class="card invoice-preview-card p-sm-12 p-6">
-<div class=" rounded">
-    <div class="d-flex flex-wrap flex-column flex-sm-row justify-content-between text-heading">
 
-    <div class="col-md-12 ">
+
+
+<div class="card-body pt-0 px-0">
+<form class="source-item" id="source-item">
+  <div class="mb-4" data-repeater-list="group-a">
+  <div class="col-md-12 ">
         <dl class="row">
             <dd class="col-sm-3">
                 <span class="fw-normal">Supplier</span>
@@ -50,58 +53,10 @@
             </dd>
         </dl>
     </div>
-    </div>
-</div>
-
-
-<div class="card-body pt-0 px-0">
-<form class="source-item" id="source-item">
-  <div class="mb-4" data-repeater-list="group-a">
-    <div class="repeater-wrapper pt-0 " data-repeater-item>
-      <div class="d-flex border rounded position-relative pe-0">
-        <div class="row w-100 p-6">
-        
-          <div class="col-md-7 col-12 ">
-            <p class="h6 repeater-title">Item</p>
-            <div class=" -select w-100 dropup">
-                <select id="product-0" name="products[]" title="0" class=" form-control w-100 products">
-                    <option selected >Select</option>
-                </select>
-            </div>
-          </div>
-
-          <div class="col-md-5 col-12">
-            <p class="h6 repeater-title">unit</p>
-            <input type="text" id="unit-0" class="form-control" placeholder="000000" name="unit[]" />
-          </div>
-           <div class="col-md-4 col-12 ">
-           <label class="form-label" for="qty-0">Unit Price</label>
-            <input type="number" id="unit-cost-0" class="form-control invoice-item-price" placeholder="000000" name="price[]" />
-          </div>
-            <div class="col-md-4">
-                <label class="form-label" for="qty-0">Quantity</label>
-                <input type="number" id="qty-0" class="form-control invoice-item-qty" placeholder="000000" name="qty[]" />
-            </div>
-            <div class="col-md-4">
-                <label class="form-label" for="total-0">Total</label>
-                <input type="text" id="total-0" class="form-control invoice-item-total" placeholder="000000" name="total[]" />
-            </div>
-        </div>
-        <div class="d-flex flex-column align-items-center justify-content-between border-start p-2">
-          <i class="ti ti-x ti-lg cursor-pointer" data-repeater-delete></i>
-         
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-12 ">
-      <button type="button" class="btn btn-sm btn-primary  float-end" data-repeater-create><i class='ti ti-plus ti-14px me-1_5'></i>Add Item</button>
-    </div>
   </div>
   <hr class="my-0 mt-3">
-  <div class="col-12 mt-2">
-      <button type="button" id="add-btn" class="btn btn-sm btn-primary" ><i class='ti ti-check'></i>Submit Purchase</button>
+    <div class="col-12 mt-2">
+      <button type="button" id="add-btn" class="btn btn-sm btn-primary" ><i class='ti ti-check'></i>issue </button>
     </div>
 </form>
 </div>
@@ -176,6 +131,15 @@
 
 <!-- Page-specific JS -->
 <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
+<script>
+     $(document).on("change", ".item-details", function () {
+            var type_ = $(this).val();
+            const getInvId = $(this).attr("id");
+            let getInvIdDigit = getInvId.match(/\d+/);
+            var get_id=("products");
+            itemsByType(get_id,type_);
+        });
+</script>
 <script src="../../assets/js/add-purchase.js"></script>
 
     @endsection 
