@@ -44,7 +44,7 @@
                   <option selected>Select Type</option>
                   @if($products)
                     @foreach($products as $pro)
-                    <option value="{{$pro->id}}">pro->name</option>
+                    <option value="{{$pro->id}}">{{$pro->name}}</option>
                     @endforeach
                     @endif
                   <option value="inventory" >Raw Products</option>
