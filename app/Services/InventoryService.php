@@ -193,4 +193,13 @@ class InventoryService
             'types' => $accounts
         ]);
     }
+    public function getInventoryItemQty(){
+        $id=$this->request->input('item');
+        $qty = Inventory::select('total_qty')->where('id',$id)->get();
+        dd($qty);
+        return response()->json([
+            'success' => true,
+            'types' => $accounts
+        ]);
+    }
 }
