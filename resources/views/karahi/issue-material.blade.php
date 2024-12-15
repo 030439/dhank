@@ -48,8 +48,8 @@
               </select>
             </dd>
             <dd class="col-sm-3">
-                <span class="fw-normal">Transport Charges</span>
-                <input type="number" name="tcharges" id="tcharges" class="form-control" placeholder="000000" />
+                <span class="fw-normal">Quantity </span>
+                <input type="number" name="item-qty" id="item-qty" class="form-control" placeholder="000000" />
             </dd>
         </dl>
     </div>
@@ -142,7 +142,7 @@
             },
             success: function(data) {
                 if (data.success) {
-                    populateDropdowns(id, data.types);
+                    $("#item-qty").val(data.qty);
                 } else {
                     alert("Error: " + data.message);
                 }
