@@ -42,6 +42,11 @@
             <span class="fw-normal">Inventory Type </span>
               <select name="invType" class="form-select item-details mb-6" title="0"  id="inventory">
                   <option selected>Select Type</option>
+                  @if($products)
+                    @foreach($products as $pro){{$pro}}
+                    <option value="pro->id">pro->name</option>
+                    @endforeach
+                    @endif
                   <option value="inventory" >Raw Products</option>
                   <option value="finish" >Finish</option>
                   <option value="design" >Design</option>

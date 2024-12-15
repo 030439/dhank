@@ -196,10 +196,24 @@ class InventoryService
     public function getInventoryItemQty(){
         $id=$this->request->input('item');
         $qty = Inventory::select('total_qty')->where('id',$id)->get();
-        dd($qty);
+        
         return response()->json([
             'success' => true,
             'types' => $accounts
+        ]);
+    }
+    public function fetchAllInventories(){
+        $parentAccounts = Inventory::select('id','name')->get();
+
+        $accounts=$parentAccounts->map(function ($parentAccount) {
+            return [
+                'value' => $parentAccount->id, // assuming 'id' is a unique identifier
+                'label' => $parentAccount->name // assuming 'name' holds the display name
+            ];
+        });
+        return response()->json([
+            'success' => true,
+            'products' => $accounts
         ]);
     }
 }
