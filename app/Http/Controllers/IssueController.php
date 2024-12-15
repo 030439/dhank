@@ -15,7 +15,7 @@ class IssueController extends Controller
    }
 
    public function material(){
-      $products= $this->inventoryservice->fetchAllInventories();
+      $products= $this->inventoryservice->getAllInventory();
       $vendors = Contact::where('type','=',2)->get();
     return view('karahi.issue-material',compact('vendors','products'));
    }
