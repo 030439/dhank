@@ -132,6 +132,7 @@
 <!-- Page-specific JS -->
 <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
 <script>
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
     function getItemQuantity(item) {
         $.ajax({
             method: "POST",
