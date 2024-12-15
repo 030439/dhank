@@ -231,6 +231,7 @@ function populateDropdown(selectId, items) {
         option.textContent = item.label;
         selectElement.appendChild(option);
     });
+    $("#karachi-vendor").select2();
 }
 function fetchKarahiVendors() {
     $.ajax({
@@ -241,7 +242,7 @@ function fetchKarahiVendors() {
         },
         success: function(data) {
             if (data.success) {
-                populateDropdown("karachi-vendor", data.expenses);
+                populateDropdown("karachi-vendor", data.acccounts);
             } else {
                 showToast("Error: " + data.message, "danger");
             }
@@ -257,9 +258,8 @@ function fetchKarahiVendors() {
     });
 }
 function issueMaterialModal() {
-    const addCCModal = new bootstrap.Modal(document.getElementById('largeModal'));
+    window.location.href="/issue/material";
     fetchKarahiVendors();
-    addCCModal.show();
 }
 
 

@@ -109,13 +109,12 @@ class ChartsOfAccountService
     }
 
     public function getKarachiVendors(){
-        $id=$this->request->input('id');
-        $parentAccounts = ChartsOfAccount::where('account_type','=',$id)->get();
-
+        $parentAccounts = Contact::where('type','=',2)->get();
         $accounts=$parentAccounts->map(function ($parentAccount) {
+         
             return [
-                'value' => $parentAccount->account_id, // assuming 'id' is a unique identifier
-                'label' => $parentAccount->account_name // assuming 'name' holds the display name
+                'value' => $parentAccount->id, // assuming 'id' is a unique identifier
+                'label' => $parentAccount->name // assuming 'name' holds the display name
             ];
         });
         return response()->json([

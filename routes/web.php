@@ -14,6 +14,7 @@ use App\Http\Controllers\FinishController;
 use App\Http\Controllers\DesignController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\KarahiController;
+use App\Http\Controllers\IssueController;
 
 
 use App\Http\Controllers\ChartOfAccount;
@@ -99,6 +100,14 @@ Route::middleware('auth')->group(function () {
         Route::get('add','create')->name('finish-products.write');
         Route::post('store','store')->name('finish-products.create');
         Route::post('get-inventory-products','getInventoryProducts');
+    });
+    Route::controller(IssueController::class)
+    ->prefix('issue')
+    ->group(function(){
+        Route::get('material','material');
+        Route::post('listing','listing');
+        Route::get('add','create');
+        Route::post('store','store');
     });
     Route::controller(DesignController::class)
     ->prefix('designs')
