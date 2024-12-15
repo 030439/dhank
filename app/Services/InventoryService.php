@@ -195,7 +195,7 @@ class InventoryService
     }
     public function getInventoryItemQty(){
         $id=$this->request->input('item');
-        $qty = Inventory::select('total_qty')->where('id',$id)->get();
+        $qty = Inventory::select('total_qty')->where('id',$id)->first();
         
         return response()->json([
             'success' => true,
