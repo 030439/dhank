@@ -47,9 +47,6 @@
                     <option value="{{$pro->id}}">{{$pro->name}}</option>
                     @endforeach
                     @endif
-                  <option value="inventory" >Raw Products</option>
-                  <option value="finish" >Finish</option>
-                  <option value="design" >Design</option>
               </select>
             </dd>
             <dd class="col-sm-3">

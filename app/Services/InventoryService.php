@@ -199,7 +199,7 @@ class InventoryService
         
         return response()->json([
             'success' => true,
-            'types' => $accounts
+            'types' => $qty
         ]);
     }
     public function fetchAllInventories(){
