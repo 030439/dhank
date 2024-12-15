@@ -145,7 +145,6 @@
                 "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
             },
             success: function(data) {
-                //sdfsdf
                 if (data.success) {
                     $("#item-qty-show").text(data.types.total_qty);
                 } else {
