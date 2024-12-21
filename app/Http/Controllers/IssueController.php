@@ -33,7 +33,7 @@ class IssueController extends Controller
    public function materialDetail($pid,$vid){
       return view('karahi.issue-material-detail',compact('pid','vid'));
    }
-   public function issuekvDetailListing(){
-      return $this->IssueService->issuekvDetailListing();
+   public function issuekvDetailListing($pro,$vid){
+      return $this->IssueService->issuekvDetailListing($pro,$vid);
    }
 }

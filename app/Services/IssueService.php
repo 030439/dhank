@@ -75,6 +75,51 @@ class IssueService
          ]);
     }
 
+    public function issuekvDetailListing($pro,$vid)
+    {
+
+     // Use request parameters with fallback defaults
+     $perPage = $this->request->input('length', 10);
+     $start = $this->request->input('start', 0);
+     $length = $this->request->input('length', 10);
+     $page = ($start / $length) + 1;
+     $orderColumn = $this->request->input('orderColumn', 'plots.id');
+     $orderDirection = $this->request->input('orderDirection', 'asc');
+     $draw = $this->request->get('draw');
+     $searchValue = $this->request->input('search')['value'] ?? null;
+
+     $results = DB::table('issue_material_kv_track')
+    ->select(
+        'issue_material_kv_track.kv',
+        'issue_material_kv_track.id as id',
+        'contacts.name as vendor',
+        'inventories.name as product',
+        'issue_material_kv_track.quantity',
+        'issue_material_kv_track.inout',
+        'issue_material_kv_track.idate'
+    )
+    ->leftJoin('contacts', 'issue_material_kv_track.kv', '=', 'contacts.id')
+    ->leftJoin('inventories', 'issue_material_kv_track.item', '=', 'inventories.id')
+    ->where('issue_material_kv_track.kv',$vid)
+    ->where('issue_material_kv_track.item',$pro)
+    ->get();
+     
+     // Step 4: Get the total records count
+     $totalRecords = count($results);
+     
+     
+         $data = $results;
+         $totalRecords=count($results);
+         $filteredRecords=count($results);
+         // Return the result (formatted for DataTables)
+         return response()->json([
+             'draw' => $draw,
+             'recordsTotal' => $totalRecords,
+             'recordsFiltered' => $filteredRecords,
+             'data' => $data
+         ]);
+    }
+
     public function issueStore(){
         $validate = Validator::make($this->request->all(), [
             'kv' => 'required|integer|exists:contacts,id',

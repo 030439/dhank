@@ -29,7 +29,7 @@ $(function() {
             scrollX: true,
             pageLength: 10,
             ajax: {
-                url: "/api/issue/issuekvDetailListing/"+pid/vid,
+                url: "/api/issue/issuekvDetailListing/"+pid+'/'+vid,
                 headers: {
                     "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
                 },
@@ -37,9 +37,9 @@ $(function() {
                 dataSrc: "data" // Server response should contain the "data" key for rows
             },
             columns: [   // Map to 'name' in the returned JSON
-                { data: 'id',title:"Vendor" },       // Map to 'id' in the returned JSON
-                { data: 'id',title:"product" },     // Map to 'name' in the returned JSON
-                { data: 'id',title:"Available" }, 
+                { data: 'id',title:"Date" },       // Map to 'id' in the returned JSON
+                { data: 'id',title:"Issued" },     // Map to 'name' in the returned JSON
+                { data: 'id',title:"Received" }, 
                 { data: 'id',title:"actions" }, 
             ],
             columnDefs: [
@@ -48,21 +48,23 @@ $(function() {
                 {
                     targets: 0,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.vendor + "</span>";
+                        return '<span class="text-heading">' + a.idate + "</span>";
                     }
                     
                 },
                 {
                     targets: 1,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.items + "</span>";
+                        var qty=a.inout=0?a.quantity:"-";
+                        return '<span class="text-heading">' + qty + "</span>";
                     }
                     
                 },
                 {
                     targets: 2,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.available + "</span>";
+                        var qty=a.inout!=0?a.quantity:"-";
+                        return '<span class="text-heading">' + qty + "</span>";
                     }
                 },
                 {
@@ -73,11 +75,18 @@ $(function() {
                     render: function(t, e, a, s) {
                         return `
                             <div class="d-flex align-items-center">
-                                <a href="javascript:;" 
-                                   class="btn btn-text-info waves-effect waves-light" 
+                                    <a href="javascript:;" 
+                                   class="text-info edit-record" 
                                    data-id="${a.id}" 
-                                   onclick="showEditModal(${a.vid},${a.pid})">
-                                    <i class="ti ti-arrow-right ti-md"></i>
+                                   onclick="showEditModal(${a.id})">
+                                    <i class="ti ti-eye ti-md"></i>
+                                </a>
+                                <a href="${r}" class="text-warning">
+                                    <i class="ti ti-edit ti-md"></i>
+                                </a>
+                                <a href="javascript:;" class="text-danger"
+                                    onclick="deleteFunction('/api/banks/delete', ${a.id})">
+                                    <i class="ti ti-trash ti-md"></i>
                                 </a>
                             </div>`;
                     }
