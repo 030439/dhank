@@ -307,3 +307,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Example function to handle valid scheme data
 });
+
+function showEditModal(vid,pid){
+    window.location.href="/issue/material-detail/"+pid+"/"+vid;
+}

@@ -109,6 +109,7 @@ Route::middleware('auth')->group(function () {
         Route::post('listing','listing');
         Route::get('add','create');
         Route::post('store','store');
+        Route::get("material-detail/{id}/{sid}",'materialDetail');
     });
     Route::controller(DesignController::class)
     ->prefix('designs')
