@@ -43,6 +43,7 @@ Route::middleware(['auth:sanctum','access'])->group(function () {
     ->group(function(){
         Route::post('material-store','issueStore')->name('issue.material');
         Route::post("issued-m-kv-listing",'issuekvListing')->name('issue.material');
+        Route::post("issuekvDetailListing",'issuekvDetailListing')->name('issue.material');
     });
 
 

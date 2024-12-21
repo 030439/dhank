@@ -47,6 +47,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/permissions-list', [RolePermissionController::class, 'permissionsList'])->name('permissions.list');
     Route::get('/users', [UsersController::class, 'index'])->name('users.index');
     Route::get('/logs', [LogController::class,'index'])->middleware('auth');
+    Route::get("issue-material-detail/{id}/{sid}",[IssueController::class,'materialDetail']);
     //Charts of account
     Route::controller(ChartOfAccount::class)
     ->prefix('charts-of-account')
@@ -109,7 +110,6 @@ Route::middleware('auth')->group(function () {
         Route::post('listing','listing');
         Route::get('add','create');
         Route::post('store','store');
-        Route::get("material-detail/{id}/{sid}",'materialDetail');
     });
     Route::controller(DesignController::class)
     ->prefix('designs')
