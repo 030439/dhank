@@ -19,4 +19,10 @@ class IssueController extends Controller
       $vendors = Contact::where('type','=',2)->get();
     return view('karahi.issue-material',compact('vendors','products'));
    }
+
+   public function issueStore(){
+      $products= $this->inventoryservice->getAllInventory();
+      $vendors = Contact::where('type','=',2)->get();
+    return view('karahi.issue-material',compact('vendors','products'));
+   }
 }

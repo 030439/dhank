@@ -25,7 +25,7 @@
         <dl class="row">
         <dd class="col-sm-3">
                 <span class="fw-normal">Date</span>
-                <input type="text" name="cdate" id="cdate" class="form-control invoice-date" placeholder="YYYY-MM-DD" />
+                <input type="date" name="cdate" id="cdate" class="form-control invoice-date" placeholder="YYYY-MM-DD" />
             </dd>
             <dd class="col-sm-3">
                 <span class="fw-normal">Supplier</span>
@@ -53,6 +53,7 @@
                 <span class="fw-normal">Quantity </span>
                 <input type="number" name="item-qty" id="item-qty" class="form-control" placeholder="000000" />
                 <span id="item-qty-show" class="text-success"></span>
+                <span id="qty-message" class="text-danger" style="display:none;">Quantity exceeds available stock!</span>
             </dd>
         </dl>
     </div>
@@ -165,6 +166,93 @@
         var item = $(this).val();
         getItemQuantity(item);
     });
+    $('#item-qty').on('input', function () {
+        const inputQty = parseInt($(this).val(), 10) || 0; // Get input value, default to 0 if invalid
+        const availableQty = parseInt($('#item-qty-show').text().replace('available Qty ', ''), 10);
+
+        if (inputQty > availableQty) {
+            $("#item-qty-show").hide();
+            $('#qty-message').show().text('Quantity exceeds available stock!');
+        } else {
+            $("#item-qty-show").show();
+            $('#qty-message').hide();
+        }
+    });
 </script>
+
+<script>
+        const formButton = document.getElementById("add-btn");
+            formButton.addEventListener("click", function () {
+            confirmForm();
+        });
+
+        function confirmForm(event) {
+            // Show loading dialog for 1 second before submitting the form
+            Swal.fire({
+                title: "Processing...",
+                text: "Please wait",
+                icon: "info",
+                showConfirmButton: false,
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                willOpen: () => {
+                    Swal.showLoading(); // Show the loading spinner
+                },
+            });
+
+            // Wait for 1 second before submitting the form
+            setTimeout(function () {
+                // Create a new FormData object from the form
+                const formData = new FormData(document.getElementById("source-item"));
+
+                fetch("/api/issue/material-store", {
+                    method: "POST",
+                    body: formData,
+                    headers: {
+                        "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').getAttribute("content")
+                    },
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("Network response was not ok");
+                    }
+                    return response.json(); // Assuming JSON response
+                })
+                .then(data => {
+                    Swal.close(); // Close the loading dialog
+                    
+                    if (data.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Success!',
+                            text: data.message,
+                            showConfirmButton: false,
+                            timer: 2000
+                        });
+
+                        // Redirect after success
+                        setTimeout(function() {
+                            window.location.href = "/issue/material";
+                        }, 2000); 
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: data.message,
+                        });
+                    }
+                })
+                .catch(error => {
+                    Swal.close(); // Close the loading dialog
+                    
+                    console.error("Error:", error);
+                    Swal.fire({
+                        icon: 'error',
+                        text: error,
+                    });
+                });
+            }, 100); // Delay of 1 second (1000 milliseconds)
+        }
+    </script>
 
     @endsection 

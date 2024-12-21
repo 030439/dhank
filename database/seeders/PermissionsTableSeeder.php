@@ -110,6 +110,13 @@ class PermissionsTableSeeder extends Seeder
             ['name' => 'karahi.create', 'guard_name' => 'web'],
             ['name' => 'karahi.delete', 'guard_name' => 'web'],
             ['name' => 'karahi.list', 'guard_name' => 'web'],
+
+            ['name' => 'issue.read', 'guard_name' => 'web'],
+            ['name' => 'issue.material', 'guard_name' => 'web'],
+            ['name' => 'issue.write', 'guard_name' => 'web'],
+            ['name' => 'issue.create', 'guard_name' => 'web'],
+            ['name' => 'issue.delete', 'guard_name' => 'web'],
+            ['name' => 'issue.list', 'guard_name' => 'web'],
             
         ];
 
