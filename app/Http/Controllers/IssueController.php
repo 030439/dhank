@@ -26,4 +26,8 @@ class IssueController extends Controller
    public function issueStore(){
       return $this->IssueService->issueStore();
    }
+   //issued material listing
+   public function issuekvListing(){
+      return $this->IssueService->issuekvListing();
+   }
 }

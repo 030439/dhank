@@ -32,70 +32,45 @@ class IssueService
         $this->request = $request; // Inject Request
     }
 
-    public function listing()
+    public function issuekvListing()
     {
-        // Use request parameters with fallback defaults
-        $perPage = $this->request->input('length', 10);
-        $page = $this->request->input('page', 1);
-        $joins = $this->request->input('joins', []);
-        $orderColumn = $this->request->input('orderColumn', 'id');
-        $orderDirection = $this->request->input('orderDirection', 'asc');
-        $groupBy = $this->request->input('groupBy', []);
-        $having = $this->request->input('having', []);
-        $paginate = $this->request->input('paginate', true);
-        $draw=$this->request->get('draw');
-        $searchValue = $this->request->get('search')['value']; // This is the value you want to search for
-        
-        $columns = [
-            'purchases.id as id',
-            'purchases.edate',
-            'purchases.tcharges',
-            'purchases.gtotal',
-            'contacts.name as supplier',
-        ];
-        $joins = [
-            [
-                'table' => 'contacts',
-                'first' => 'purchases.supplier_id',
-                'operator' => '=',
-                'second' => 'contacts.id',
-                'type'=>'leftJoin'
-            ],
-        ];
-        // Initialize an array for the conditions
-        $filters = [];
-
-        if (!empty($searchValue)) {
-            // Using an associative array instead of a nested array
-            $filters['supplier'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
-            $filters['gtotal'] = '%' . $searchValue . '%';
-            $filters['tcharges'] = '%' . $searchValue . '%';
-            $filters['edate'] = '%' . $searchValue . '%';
-        }
-        $conditions=[];
-        // Fetch the records using QueryTrait's fetchRecords method
-        $result = $this->fetchRecords(
-            "purchases",
-            $columns,
-            $conditions,
-            $filters,
-            $joins,
-            $orderColumn,
-            $orderDirection,
-            $groupBy ,
-            $having ,
-            $perPage ,
-            $page ,
-            $paginate = true
-        );
-
-        // Return only the data if pagination is enabled, or full response if not paginated
-        return[
-            'data' => $result['data'],
-            'recordsTotal' => $result['recordsTotal'],
-            'recordsFiltered' => $result['recordsFiltered'],
-            'draw' => $draw,
-        ];
+     // Use request parameters with fallback defaults
+     $perPage = $this->request->input('length', 10);
+     $start = $this->request->input('start', 0);
+     $length = $this->request->input('length', 10);
+     $page = ($start / $length) + 1;
+     $orderColumn = $this->request->input('orderColumn', 'plots.id');
+     $orderDirection = $this->request->input('orderDirection', 'asc');
+     $draw = $this->request->get('draw');
+     $searchValue = $this->request->input('search')['value'] ?? null;
+     $results = DB::table('issue_material_kv_track')
+     ->select(
+         'issue_material_kv_track.kv',
+         'contacts.name as vendor',
+          'inventories.name as items', // Combine item names into a single string
+         DB::raw('SUM(CASE WHEN issue_material_kv_track.inout = 0 THEN issue_material_kv_track.quantity ELSE 0 END) - SUM(CASE WHEN issue_material_kv_track.inout = 1 THEN issue_material_kv_track.quantity ELSE 0 END) as available') // Calculate available quantity
+     )
+     ->leftJoin('contacts', 'issue_material_kv_track.kv', '=', 'contacts.id')
+     ->leftJoin('inventories', 'issue_material_kv_track.item', '=', 'inventories.id')
+     ->groupBy('issue_material_kv_track.kv', 'contacts.name','inventories.name') // Group by kv and vendor
+     ->get();
+ 
+ 
+     
+     // Step 4: Get the total records count
+     $totalRecords = count($results);
+     
+     
+         $data = $results;
+         $totalRecords=count($results);
+         $filteredRecords=count($results);
+         // Return the result (formatted for DataTables)
+         return response()->json([
+             'draw' => $draw,
+             'recordsTotal' => $totalRecords,
+             'recordsFiltered' => $filteredRecords,
+             'data' => $data
+         ]);
     }
 
     public function issueStore(){

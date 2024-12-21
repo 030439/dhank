@@ -27,7 +27,7 @@ $(function() {
             scrollX: true,
             pageLength: 10,
             ajax: {
-                url: "/issue/issued-m-kv-listing",
+                url: "/api/issue/issued-m-kv-listing",
                 headers: {
                     "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
                 },
@@ -53,7 +53,7 @@ $(function() {
                 {
                     targets: 1,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.product + "</span>";
+                        return '<span class="text-heading">' + a.items + "</span>";
                     }
                     
                 },
@@ -72,19 +72,11 @@ $(function() {
                         return `
                             <div class="d-flex align-items-center">
                                 <a href="javascript:;" 
-                                   class="text-info edit-record" 
+                                   class="btn btn-text-info waves-effect waves-light" 
                                    data-id="${a.id}" 
                                    onclick="showEditModal(${a.id})">
                                     <i class="ti ti-eye ti-md"></i>
                                 </a>
-                                <a href="${r}" class="text-warning">
-                                    <i class="ti ti-edit ti-md"></i>
-                                </a>
-                                <a href="javascript:;" class="text-danger"
-                                    onclick="deleteFunction('/api/banks/delete', ${a.id})">
-                                    <i class="ti ti-trash ti-md"></i>
-                                </a>
-
                             </div>`;
                     }
                     
