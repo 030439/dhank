@@ -74,8 +74,8 @@ $(function() {
                                 <a href="javascript:;" 
                                    class="btn btn-text-info waves-effect waves-light" 
                                    data-id="${a.id}" 
-                                   onclick="showEditModal(${a.id})">
-                                    <i class="ti ti-eye ti-md"></i>
+                                   onclick="showEditModal(${a.vid},${a.pid})">
+                                    <i class="ti ti-arrow-right ti-md"></i>
                                 </a>
                             </div>`;
                     }

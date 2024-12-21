@@ -47,12 +47,14 @@ class IssueService
      ->select(
          'issue_material_kv_track.kv',
          'contacts.name as vendor',
+         'contacts.id as vid',
+         'inventories.id as pid',
           'inventories.name as items', // Combine item names into a single string
          DB::raw('SUM(CASE WHEN issue_material_kv_track.inout = 0 THEN issue_material_kv_track.quantity ELSE 0 END) - SUM(CASE WHEN issue_material_kv_track.inout = 1 THEN issue_material_kv_track.quantity ELSE 0 END) as available') // Calculate available quantity
      )
      ->leftJoin('contacts', 'issue_material_kv_track.kv', '=', 'contacts.id')
      ->leftJoin('inventories', 'issue_material_kv_track.item', '=', 'inventories.id')
-     ->groupBy('issue_material_kv_track.kv', 'contacts.name','inventories.name') // Group by kv and vendor
+     ->groupBy('issue_material_kv_track.kv', 'contacts.name','inventories.name','contacts.id','inventories.id') // Group by kv and vendor
      ->get();
  
  
