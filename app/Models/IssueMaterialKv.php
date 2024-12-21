@@ -8,4 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 class IssueMaterialKv extends Model
 {
     use HasFactory;
+    protected $table = 'issue_material_kv_track'; 
+    protected $fillable = [
+        'kv',
+        'idate',
+        'item',
+        'inout',
+        'quantity'
+    ];
 }

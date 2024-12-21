@@ -26,8 +26,8 @@
               </div>
                 <div class="col-md-4">
                     <label for="accountType" class="form-label">Account Type </label>
-                        <div class="dropdown bootstrap-select w-100 dropup">
-                            <select id="accountType" name="account_type" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                        <div >
+                            <select id="accountType" name="account_type" class="w- form-control" data-style="btn-default" data-live-search="true" tabindex="null">
                             <option selectd >Select</option>
                                 @if($types)
                                 @foreach($types as $type)
@@ -45,7 +45,7 @@
                 <div class="col-md-4">
                     <label for="balance-type" class="form-label">Balance Type </label>
                     <div class="dropdown bootstrap-select w-100 dropup">
-                        <select id="balance-type" name="opening_balance_type" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                        <select id="balance-type" name="opening_balance_type" class="form-control w-100" data-style="btn-default" data-live-search="true" tabindex="null">
                             <option data-tokens="credit">Credit</option>
                             <option data-tokens="debit">Debit</option>
                         </select>

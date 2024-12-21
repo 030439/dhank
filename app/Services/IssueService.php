@@ -4,7 +4,7 @@ namespace App\Services;
 
 use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
-use App\Models\Purchase;
+use App\Models\IssueMaterialKv;
 use App\Models\Inventory;
 use App\Models\InventoryTrack;
 use App\Models\PurchaseDetail;
@@ -113,208 +113,98 @@ class IssueService
             return response()->json([
                 'success' => false,
                 'message' => "\n" . $errorMessages
-            ], 422); // Unprocessable Entity
+            ], 422); 
         }
     
         DB::beginTransaction();
-        $products = $this->request->input('products');
-        $price = $this->request->input('price');
-        $qty = $this->request->input('qty');
-        $totals = $this->request->input('total');
-        $supplier = $this->request->input('supplier');
-        $cdate = $this->request->input('cdate');
-        $tcharges = $this->request->input('tcharges');
-        $invType = $this->request->input('invType');
-        $grandTotal = 0;
+        $kv = $this->request->input('kv');
+        $item = $this->request->input('item');
+        $idate = $this->request->input('idate');
+        $quantity = $this->request->input('quantity');
     
         try {
             $data = [
-                'supplier_id' => $supplier,
-                'tcharges' => $tcharges,
-                'edate' => $cdate,
-                'gtotal' => $grandTotal,
+                'kv' => $kv,
+                'item' => $item,
+                'idate' => $idate,
+                'quantity' => $quantity,
                 'created_at' => now(),
                 'updated_at' => now(),
             ];
-    
+            $coa=8;
             // First general detail for purchase goes in the purchases table
-            $inventory = Purchase::create($data);
-            $lastInsertedId = $inventory->id;
-    
-            foreach($products as $index => $item){
-                $pd = [
-                    'pid' => $lastInsertedId,
-                    'invType' => $invType,
-                    'item' => $item,
-                    'unitprice' => $price[$index],
-                    'quantity' => $qty[$index],
-                    'total' => $totals[$index],
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ];
-                // Purchase detail for deep detail of purchase
-            
-                PurchaseDetail::create($pd);
-    
-               
-                if($invType=="inventory"){
-                    $coa=4;
-                }elseif($invType=="finish"){
-                    $coa=5;
-                }
-                elseif($invType=="design"){
-                    $coa=6;
-                }
-                else{
-                    $coa="";
-                }
-    
-                if($coa>0) {
+            $issuemkv = IssueMaterialKv::create($data); 
+            $last_issue_id=$issuemkv->id;           
                     $inventory = Inventory::find($item);
-                  
+
                     if ($inventory) {
-                        $inventory->total_qty += $qty[$index];
-                        $inventory->avg_cost += $totals[$index];
-                        $inventory->save();
+                        $cost=$inventory->total_qty/$inventory->avg_cost;
+                        $amount=$quantity*$cost;
                         // Now track inventory
                         InventoryTrack::create([
                             'inv_id' => $item,
-                            'in' => $qty[$index],
-                            'out' => 0,
-                            'total_cost' => $totals[$index],
-                            'narrtion' => 'purchase',
-                            'entry_id' => $lastInsertedId,
+                            'in' => 0,
+                            'out' => $quantity,
+                            'total_cost' => $amount,
+                            'narrtion' => 'issue material',
+                            'entry_id' => $last_issue_id,
                         ]);
                     } else {
                         throw new Exception("Inventory record not found.");
                     }
-                }else{
-                    throw new Exception("Inventory record not found.");
-                }
-            }
+           
+           
+            
     
             // Create transactions and ledger entries
+            //work in progress account debit and kv account credit
             $transaction = Transaction::create([
                 'account_id' => $coa,
-                'contact_id' => $supplier,
-                'debit' => $grandTotal,
+                'contact_id' => $kv,
+                'debit' => $amount,
                 'credit' => 0,
-                'narration' => "purchase",
-                'transaction_type' => "purchase",
-                'entry_id' => $lastInsertedId,
-                'tdate' => $cdate,
+                'narration' => "issue",
+                'transaction_type' => "issue",
+                'entry_id' => $last_issue_id,
+                'tdate' => $idate,
             ]);
-    
             $tid = $transaction->id;
             GeneralLedger::create([
-                'account_id' => 2,
-                'contact_id' => $supplier,
+                'account_id' => $coa,
+                'contact_id' => $kv,
                 'transaction_id' => $tid,
-                'debit' => $grandTotal,
+                'debit' => $amount,
                 'credit' => 0,
-                'tdate' => $cdate,
+                'tdate' => $idate,
             ]);
     
+             //work in progress account credit and kv account debit
             $stransaction = Transaction::create([
-                'account_id' => 2,
-                'contact_id' => $supplier,
-                'debit' => $grandTotal,
-                'credit' => 0,
-                'narration' => "purchase",
-                'transaction_type' => "purchase",
-                'entry_id' => $lastInsertedId,
-                'tdate' => $cdate,
+                'account_id' => 4,
+                'contact_id' => $kv,
+                'debit' => 0,
+                'credit' => $amount,
+                'narration' => "issue material",
+                'transaction_type' => "issue",
+                'entry_id' => $last_issue_id,
+                'tdate' => $idate,
             ]);
-    
+        
             $stid = $stransaction->id;
             GeneralLedger::create([
-                'account_id' => 5,
+                'account_id' => 4,
                 'transaction_id' => $stid,
-                'debit' => $grandTotal,
-                'credit' => 0,
-                'tdate' => $cdate,
-            ]);
-    
-            ContactLedger::create([
-                'contact_id' => $supplier,
-                'payment_vid' => $stid,
-                'received_vid' => 0,
-                'credit' => $grandTotal,
                 'debit' => 0,
-                'narration' => "Material Purchase",
-                'status' => 1,
-            ]);
-            //expnse effect for contacts
-            $etransaction = Transaction::create([
-                'account_id' => 2,
-                'contact_id' => $supplier,
-                'credit' => $tcharges,
-                'debit' => 0,
-                'narration' => "Transport expense",
-                'transaction_type' => "expense",
-                'entry_id' => $lastInsertedId,
-                'tdate' => $cdate,
-            ]);
-    
-            $etid = $etransaction->id;
-            GeneralLedger::create([
-                'account_id' => 5,
-                'transaction_id' => $etid,
-                'credit' => $tcharges,
-                'debit' => 0,
-                'tdate' => $cdate,
-            ]);
-    
-            ContactLedger::create([
-                'contact_id' => $supplier,
-                'payment_vid' => $etid,
-                'received_vid' => 0,
-                'credit' => $tcharges,
-                'narration' => "Transport Charges",
-                'debit' => 0,
-                'narration' => "",
-                'status' => 1,
+                'credit' => $amount,
+                'tdate' => $idate,
             ]);
 
-
-            //expnse effect for Expense Account
-            $etransaction = Transaction::create([
-                'account_id' => $coa,
-                'contact_id' => $supplier,
-                'debit' => $tcharges,
-                'credit' => 0,
-                'narration' => "Transport expense",
-                'transaction_type' => "expense",
-                'entry_id' => $lastInsertedId,
-                'tdate' => $cdate,
-            ]);
-    
-            $e_tid = $etransaction->id;
-            GeneralLedger::create([
-                'account_id' => 5,
-                'transaction_id' => $e_tid,
-                'debit' => $tcharges,
-                'credit' => 0,
-                'tdate' => $cdate,
-            ]);
-    
-            ExpenseLedger::create([
-                'coa' => 7,
-                'payment_vid' => $lastInsertedId,
-                'received_vid' => 0,
-                'debit' => $tcharges,
-                'credit' => 0,
-                'narration' => "Transport Charges",
-                'status' => 1,
-            ]);
-
-
-            logAction('Purchase Created ', $lastInsertedId);
+            logAction('Issue material Created ', $last_issue_id);
             DB::commit();
     
             // Success response
             return response()->json([
-                'message' => 'Purchase created successfully!',
+                'message' => 'issue material  created successfully!',
                 'success' => true
             ]);
         } catch (\Exception $e) {

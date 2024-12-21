@@ -150,7 +150,7 @@ class ChartsOfAccountService
     
         try {
             $prefix = $startingCodes[$validator['account_type']];
-            $parentCode = optional_(ChartsOfAccount::find($validator['parent_account_id']))->account_code;
+            $parentCode = optional(ChartsOfAccount::find($validator['parent_account_id']))->account_code;
     
             $latestCode = ChartsOfAccount::where('parent_account_id', $validator['parent_account_id'] ?? null)
                 ->where('account_code', 'like', $parentCode ? "$parentCode-%" : "$prefix-%")
