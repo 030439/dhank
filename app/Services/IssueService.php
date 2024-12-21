@@ -83,12 +83,12 @@ class IssueService
      $start = $this->request->input('start', 0);
      $length = $this->request->input('length', 10);
      $page = ($start / $length) + 1;
-     $orderColumn = $this->request->input('orderColumn', 'plots.id');
+     $orderColumn = $this->request->input('orderColumn', 'issue_material_kv_track.id');
      $orderDirection = $this->request->input('orderDirection', 'asc');
      $draw = $this->request->get('draw');
      $searchValue = $this->request->input('search')['value'] ?? null;
 
-     $results = DB::table('issue_material_kv_track')
+    $results = DB::table('issue_material_kv_track')
     ->select(
         'issue_material_kv_track.kv',
         'issue_material_kv_track.id as id',
@@ -101,16 +101,29 @@ class IssueService
     ->leftJoin('contacts', 'issue_material_kv_track.kv', '=', 'contacts.id')
     ->leftJoin('inventories', 'issue_material_kv_track.item', '=', 'inventories.id')
     ->where('issue_material_kv_track.kv',$vid)
-    ->where('issue_material_kv_track.item',$pro)
-    ->get();
+    ->where('issue_material_kv_track.item',$pro);
+
+    if (!empty($searchValue)) {
+        $results->where(function ($query) use ($searchValue) {
+            $query->where('issue_material_kv_track.idate', 'LIKE', "%{$searchValue}%")
+                  ->orWhere('issue_material_kv_track.quantity', 'LIKE', "%{$searchValue}%");
+        });
+    }
+    
+    // Apply sorting
+    $results->orderBy($orderColumn, $orderDirection);
+    
+    // Apply pagination
+    $result = $results
+        ->offset($start)
+        ->limit($length)
+        ->get();
+    
      
-     // Step 4: Get the total records count
-     $totalRecords = count($results);
      
-     
-         $data = $results;
-         $totalRecords=count($results);
-         $filteredRecords=count($results);
+         $data = $result;
+         $totalRecords=count($result);
+         $filteredRecords=count($result);
          // Return the result (formatted for DataTables)
          return response()->json([
              'draw' => $draw,
