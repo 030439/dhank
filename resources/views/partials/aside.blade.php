@@ -163,12 +163,12 @@
             </li>
         </ul>
     </li>
-    <!-- <li class="menu-item {{ request()->routeIs('karahi.index') ? 'active' : '' }}">
+    <li class="menu-item {{ request()->routeIs('karahi.index') ? 'active' : '' }}">
         <a href="{{ route('karahi.index') }}" class="menu-link">
             <i class="menu-icon tf-icons ti ti-smart-home"></i>
             <div >Karahi</div>
         </a>
-    </li> -->
+    </li>
 </ul>
 
   

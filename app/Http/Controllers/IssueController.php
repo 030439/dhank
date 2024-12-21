@@ -24,6 +24,6 @@ class IssueController extends Controller
    }
 
    public function issueStore(){
-      $products= $this->IssueService->issueStore();
+      return $this->IssueService->issueStore();
    }
 }

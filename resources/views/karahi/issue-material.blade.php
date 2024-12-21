@@ -135,52 +135,52 @@
 
 <!-- Page-specific JS -->
 <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
-<script>
-    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
-    function getItemQuantity(item) {
-        $.ajax({
-            method: "POST",
-            url: "/inventory/get-inventory-item-qty",
-            data:{item:item},
-            headers: {
-                "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
-            },
-            success: function(data) {
-                if (data.success) {
-                    $("#item-qty-show").text("available Qty "+data.types.total_qty);
-                } else {
-                    alert("Error: " + data.message);
+    <script>
+        const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
+        function getItemQuantity(item) {
+            $.ajax({
+                method: "POST",
+                url: "/inventory/get-inventory-item-qty",
+                data:{item:item},
+                headers: {
+                    "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
+                },
+                success: function(data) {
+                    if (data.success) {
+                        $("#item-qty-show").text("available Qty "+data.types.total_qty);
+                    } else {
+                        alert("Error: " + data.message);
+                    }
+                },
+                error: function(jqXHR) {
+                    const errorResponse = jqXHR.responseJSON;
+                    if (errorResponse && errorResponse.error) {
+                        alert("Error: " + errorResponse.message);
+                    } else {
+                        alert("Failed to load scheme details.");
+                    }
                 }
-            },
-            error: function(jqXHR) {
-                const errorResponse = jqXHR.responseJSON;
-                if (errorResponse && errorResponse.error) {
-                    alert("Error: " + errorResponse.message);
-                } else {
-                    alert("Failed to load scheme details.");
-                }
+            });
+        }
+        $(document).on("change", "#inventory", function () {
+            var item = $(this).val();
+            getItemQuantity(item);
+        });
+        $('#item-qty').on('input', function () {
+            const inputQty = parseInt($(this).val(), 10) || 0; // Get input value, default to 0 if invalid
+            const availableQty = parseInt($('#item-qty-show').text().replace('available Qty ', ''), 10);
+
+            if (inputQty > availableQty) {
+                $("#item-qty-show").hide();
+                $('#qty-message').show().text('Quantity exceeds available stock!');
+            } else {
+                $("#item-qty-show").show();
+                $('#qty-message').hide();
             }
         });
-    }
-    $(document).on("change", "#inventory", function () {
-        var item = $(this).val();
-        getItemQuantity(item);
-    });
-    $('#item-qty').on('input', function () {
-        const inputQty = parseInt($(this).val(), 10) || 0; // Get input value, default to 0 if invalid
-        const availableQty = parseInt($('#item-qty-show').text().replace('available Qty ', ''), 10);
+    </script>
 
-        if (inputQty > availableQty) {
-            $("#item-qty-show").hide();
-            $('#qty-message').show().text('Quantity exceeds available stock!');
-        } else {
-            $("#item-qty-show").show();
-            $('#qty-message').hide();
-        }
-    });
-</script>
-
-<script>
+    <script>
         const formButton = document.getElementById("add-btn");
             formButton.addEventListener("click", function () {
             confirmForm();

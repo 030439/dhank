@@ -27,7 +27,7 @@ $(function() {
             scrollX: true,
             pageLength: 10,
             ajax: {
-                url: "/inventory/listing",
+                url: "/issue/issued-m-kv-listing",
                 headers: {
                     "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
                 },
@@ -35,11 +35,9 @@ $(function() {
                 dataSrc: "data" // Server response should contain the "data" key for rows
             },
             columns: [   // Map to 'name' in the returned JSON
-                { data: 'name',title:"Name" },       // Map to 'id' in the returned JSON
-                { data: 'opening_qty',title:"Opening-Qty" },     // Map to 'name' in the returned JSON
-                { data: 'total_qty',title:"Total-Qty" },       // Map to 'id' in the returned JSON
-                { data: 'unit',title:"Unit" }, 
-                { data: 'avg_cost',title:"Average-Cost" },   
+                { data: 'id',title:"Vendor" },       // Map to 'id' in the returned JSON
+                { data: 'id',title:"product" },     // Map to 'name' in the returned JSON
+                { data: 'id',title:"Available" }, 
                 { data: 'id',title:"actions" }, 
             ],
             columnDefs: [
@@ -48,36 +46,23 @@ $(function() {
                 {
                     targets: 0,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.name + "</span>";
+                        return '<span class="text-heading">' + a.vendor + "</span>";
                     }
                     
                 },
                 {
                     targets: 1,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.opening_qty + "</span>";
+                        return '<span class="text-heading">' + a.product + "</span>";
                     }
                     
                 },
                 {
                     targets: 2,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.total_qty + "</span>";
+                        return '<span class="text-heading">' + a.available + "</span>";
                     }
                 },
-                {
-                    targets: 3,
-                    render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.unit + "</span>";
-                    }
-                },
-                {
-                    targets: 4,
-                    render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.avg_cost + "</span>";
-                    }
-                },
-                
                 {
                     targets: -1,
                     title: "Actions",
