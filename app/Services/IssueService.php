@@ -112,8 +112,6 @@ class IssueService
     
     // Apply sorting
     $results->orderBy($orderColumn, $orderDirection);
-    
-    // Apply pagination
     $result = $results
         ->offset($start)
         ->limit($length)
@@ -131,6 +129,7 @@ class IssueService
              'recordsFiltered' => $filteredRecords,
              'data' => $data
          ]);
+         //
     }
 
     public function issueStore(){
