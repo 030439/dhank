@@ -25,11 +25,11 @@
         <dl class="row">
         <dd class="col-sm-3">
                 <span class="fw-normal">Date</span>
-                <input type="date" name="cdate" id="cdate" class="form-control invoice-date" placeholder="YYYY-MM-DD" />
+                <input type="date" name="idate" id="cdate" class="form-control invoice-date" placeholder="YYYY-MM-DD" />
             </dd>
             <dd class="col-sm-3">
                 <span class="fw-normal">Supplier</span>
-                <select class="form-select" name="supplier" id="supplier-name">
+                <select class="form-select" name="kv" id="supplier-name">
                     <option selected >Select</option>
                     @if($vendors)
                     @foreach($vendors as $supplier)
@@ -39,8 +39,8 @@
                 </select>
             </dd>
             <dd class="col-md-3">
-            <span class="fw-normal">Inventory Type </span>
-              <select name="invType" class="form-select item-details mb-6" title="0"  id="inventory">
+            <span class="fw-normal">Inventory  </span>
+              <select name="item" class="form-select item-details mb-6" title="0"  id="inventory">
                   <option selected>Select Type</option>
                   @if($products)
                     @foreach($products as $pro)
@@ -51,7 +51,7 @@
             </dd>
             <dd class="col-sm-3">
                 <span class="fw-normal">Quantity </span>
-                <input type="number" name="item-qty" id="item-qty" class="form-control" placeholder="000000" />
+                <input type="number" name="quantity" id="item-qty" class="form-control" placeholder="000000" />
                 <span id="item-qty-show" class="text-success"></span>
                 <span id="qty-message" class="text-danger" style="display:none;">Quantity exceeds available stock!</span>
             </dd>
