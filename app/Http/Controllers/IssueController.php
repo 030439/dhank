@@ -40,8 +40,8 @@ class IssueController extends Controller
    }
    public function receive(){
       $suppliers = Contact::where('type','=',2)->get();
-      $products = Design::all();
+      $designes = Design::all();
       $machines = Machine::all();
-      return view('karahi.issue-material-receive',compact('suppliers','products','machines'));
+      return view('karahi.issue-material-receive',compact('suppliers','designes','machines'));
    }
 }

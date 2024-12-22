@@ -43,5 +43,8 @@ class InventoryController extends Controller
     public function getInventoryItemQty(){
         return $this->inventoryservice->getInventoryItemQty();
     }
+    public function getMachines(){
+        return $this->inventoryservice->getMachines();
+    }
     
 }

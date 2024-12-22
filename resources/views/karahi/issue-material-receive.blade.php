@@ -61,18 +61,46 @@
       <div class="d-flex border rounded position-relative pe-0">
         <div class="row w-100 p-6">
         
-          <div class="col-md-7 col-12 ">
-            <p class="h6 repeater-title">Item</p>
+          
+          <div class="col-md-8 col-12 ">
+            <label class="form-label" for="qty-0">Design</label>
+            <div class=" -select w-100 dropup">
+                <select id="designs-0" name="designs[]" title="0" class=" form-control w-100 products">
+                    <option selected >Select</option>
+                    @if($designes)
+                    @foreach($designes as $designe)
+                    <option value="{{$designe->id}}">{{$designe->name}}</option>
+                    @endforeach
+                    @endif
+                </select>
+            </div>
+          </div>
+          <div class="col-md-4 col-12">
+            <label class="form-label" for="qty-0">Sheet</label>
+            <input type="text" id="sheet-0" class="form-control" placeholder="000000" name="unit[]" />
+          </div>
+           
+          <div class="col-md-8 col-12 ">
+            <label class="form-label" for="qty-0">Machines</label>
             <div class=" -select w-100 dropup">
                 <select id="product-0" name="products[]" title="0" class=" form-control w-100 products">
-                    <option selected >Select</option>
+                    <!-- @if($machines)
+                    @foreach($machines as $machine)
+                    <option value="{{$machine->id}}">{{$machine->area_code}}</option>
+                    @endforeach
+                    @endif -->
                 </select>
             </div>
           </div>
 
-          <div class="col-md-5 col-12">
-            <p class="h6 repeater-title">Sheet</p>
-            <input type="text" id="sheet-0" class="form-control" placeholder="000000" name="unit[]" />
+          <div class="col-md-4 col-12 ">
+          <label class="form-label" for="qty-0">Is Malai included</label>
+            <div class=" -select w-100 dropup">
+                <select id="prois_m_iduct-0" name="is_m_i[]" title="0" class=" form-control w-100 ">
+                    <option value="1" selected >Yes</option>
+                    <option value="0" >No</option>
+                </select>
+            </div>
           </div>
            <div class="col-md-4 col-12 ">
            <label class="form-label" for="qty-0">Unit Price</label>
@@ -176,6 +204,6 @@
 
 <!-- Page-specific JS -->
 <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
-<script src="../../assets/js/add-purchase.js"></script>
+<script src="../../assets/js/receive-material.js"></script>
 
     @endsection 
