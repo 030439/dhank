@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use App\Models\Contact;
 use App\Models\Design;
+use App\Models\Machine;
 use App\Services\IssueService;
 use App\Services\InventoryService;
 use Illuminate\Http\Request;
@@ -40,6 +41,7 @@ class IssueController extends Controller
    public function receive(){
       $suppliers = Contact::where('type','=',2)->get();
       $products = Design::all();
-      return view('karahi.issue-material-receive',compact('suppliers','products'));
+      $machines = Machine::all();
+      return view('karahi.issue-material-receive',compact('suppliers','products','machines'));
    }
 }

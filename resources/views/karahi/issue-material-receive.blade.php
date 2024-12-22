@@ -36,8 +36,8 @@
                 <input type="text" name="cdate" id="cdate" class="form-control invoice-date" placeholder="YYYY-MM-DD" />
             </dd>
             <dd class="col-sm-3">
-                <span class="fw-normal">Transport Charges</span>
-                <input type="number" name="tcharges" id="tcharges" class="form-control" placeholder="000000" />
+                <span class="fw-normal">Invoice No </span>
+                <input type="text" name="tcharges" id="tcharges" class="form-control" placeholder="000000" />
             </dd>
             <dd class="col-md-3">
             <span class="fw-normal">Inventory Type </span>
@@ -71,8 +71,8 @@
           </div>
 
           <div class="col-md-5 col-12">
-            <p class="h6 repeater-title">unit</p>
-            <input type="text" id="unit-0" class="form-control" placeholder="000000" name="unit[]" />
+            <p class="h6 repeater-title">Sheet</p>
+            <input type="text" id="sheet-0" class="form-control" placeholder="000000" name="unit[]" />
           </div>
            <div class="col-md-4 col-12 ">
            <label class="form-label" for="qty-0">Unit Price</label>
