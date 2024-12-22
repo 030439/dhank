@@ -110,6 +110,7 @@ Route::middleware('auth')->group(function () {
         Route::post('listing','listing');
         Route::get('add','create');
         Route::post('store','store');
+        Route::post('receive','receive')->name('create.read');
     });
     Route::controller(DesignController::class)
     ->prefix('designs')

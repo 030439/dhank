@@ -379,7 +379,8 @@ class SetupService
     //machines and design data fetch
     public function machinesAndDesigns(){
         $units = DB::table('designs')
-        ->select('id', 'name', 'code')
+        ->join('inventories', 'designs.pid', '=', 'inventories.id')
+        ->select('designs.id', 'designs.name', 'designs.code','inventories.name as product')
         ->get();
 
         $all_units = $units->map(function ($unit) {
@@ -392,6 +393,7 @@ class SetupService
             return [
                 'id' => $unit->id,
                 'name' => $unit->name,
+                'product' => $unit->product,
                 'code' => $unit->code,
                 'img' => $image ? asset('storage/images/' . $image) : null,
             ];

@@ -174,10 +174,10 @@ $(function() {
                     $(a).removeClass("btn-secondary");
                 }
             }, {
-                text: '<i class="ti ti-plus ti-xs me-0 me-sm-2"></i><span class="d-none d-sm-inline-block">Add New Inventory</span>',
+                text: '<i class="ti ti-plus ti-xs me-0 me-sm-2"></i><span class="d-none d-sm-inline-block">Receive Material</span>',
                 className: "add-new btn btn-primary mb-6 mb-md-0 waves-effect waves-light",
                 attr: {
-                    onclick: "window.location.href='/inventory/add-inventory'"
+                    onclick: "window.location.href='/issue/receive';"
                 },
                 init: function (e, a, t) {
                     $(a).removeClass("btn-secondary");

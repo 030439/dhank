@@ -28,6 +28,7 @@
                                         <th>Name</th>
                                         <th>Code</th>
                                         <th>image</th>
+                                        <th>Raw-Product</th>
                                         <th>Actions</th>
                                         </tr>
                                     </thead>
@@ -38,6 +39,7 @@
                                             <td><span class="fw-medium">{{ $design['name'] }}</span></td>
                                             <td><span class="fw-medium">{{ $design['code'] }}</span></td>
                                             <td> <img src="{{ $design['img'] }}" height="50" width="60"></td>
+                                            <td><span class="fw-medium">{{ $design['product'] }}</span></td>
                                             <td>
                                                 <div class="dropdown">
                                                     <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ti ti-dots-vertical"></i></button>
