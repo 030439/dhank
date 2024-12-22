@@ -39,7 +39,7 @@ $(function() {
             columns: [   // Map to 'name' in the returned JSON
                 { data: 'id',title:"Date" },       // Map to 'id' in the returned JSON
                 { data: 'id',title:"Issued" },     // Map to 'name' in the returned JSON
-                { data: 'id',title:"Received" }, 
+                { data: 'id',title:"Production-Received" }, 
                 { data: 'id',title:"actions" }, 
             ],
             columnDefs: [
@@ -55,7 +55,7 @@ $(function() {
                 {
                     targets: 1,
                     render: function(t, e, a, s) {
-                        var qty=a.inout=0?a.quantity:"-";
+                        var qty=a.inout==0?a.quantity:"-";
                         return '<span class="text-heading">' + qty + "</span>";
                     }
                     
@@ -63,7 +63,7 @@ $(function() {
                 {
                     targets: 2,
                     render: function(t, e, a, s) {
-                        var qty=a.inout!=0?a.quantity:"-";
+                        var qty=a.inout!==0?a.quantity:"-";
                         return '<span class="text-heading">' + qty + "</span>";
                     }
                 },

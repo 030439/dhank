@@ -226,6 +226,7 @@ class SetupService
         $validate = Validator::make($this->request->all(), [
             'name' => 'required',
             'opening_qty' => 'required',
+            'designpro' => 'required|integer|exists:inventories,id',
             'opening_cost' => 'required',
             'edate' => 'required',
             'code' => 'required',
@@ -249,6 +250,7 @@ class SetupService
             $lastInsertedId = DB::table('designs')->insertGetId([
                 'name' => $this->request->input('name'),
                 'code' => $this->request->input('code'),
+                'pid' => $this->request->input('designpro'),
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
@@ -282,7 +284,13 @@ class SetupService
 
             $inventory=Inventory::create($data);
             $lastInsertedId = $inventory->id;
-            $track=['inv_id'=>$lastInsertedId,'in'=>$this->request->input('opening_qty'),'out'=>0,'total_cost'=>$opening_cost,'narrtion'=>'opening','entry_id'=>$lastInsertedId];
+            $track=[
+                'inv_id'=>$lastInsertedId,
+                'in'=>$this->request->input('opening_qty'),
+                'out'=>0,
+                'total_cost'=>$opening_cost,
+                'narrtion'=>'opening',
+                'entry_id'=>$lastInsertedId];
             InventoryTrack::create($track);
             $transaction = Transaction::create([
                 'account_id'  => 6,

@@ -158,7 +158,7 @@
         <ul class="menu-sub">
             <li class="menu-item">
                 <a href="{{ route('purchase.index') }}" class="menu-link">
-                    <div data-i18n="Dashboards">Purchase List</div>
+                    <div data-i18n="List">Purchase List</div>
                 </a>
             </li>
         </ul>

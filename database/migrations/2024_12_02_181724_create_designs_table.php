@@ -14,9 +14,14 @@ return new class extends Migration
         Schema::create('designs', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->unsignedBigInteger('pid');
             $table->string('code');
             $table->string('image');
             $table->timestamps();
+            $table->foreign('pid')
+            ->references('id')
+            ->on('inventories')
+            ->onDelete('cascade');
         });
     }
 

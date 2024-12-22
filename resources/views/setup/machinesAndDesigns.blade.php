@@ -136,6 +136,12 @@
                             <div class="fv-plugins-message-container invalid-feedbacks"></div>
                         </div>
                         <div class="col-6 mb-4">
+                            <label class="form-label" for="dcode"> Product</label>
+                                <select id="designpro" name="designpro" title="0" class=" form-control w-100 products">
+                                    <option selected >Select</option>
+                                </select>
+                        </div>
+                        <div class="col-6 mb-4">
                             <label class="form-label" for="dcode"> Code</label>
                             <input type="text" id="dcode" name="code" class="form-control" placeholder="Design Code">
                             <div class="fv-plugins-message-container invalid-feedbacks"></div>
@@ -246,8 +252,50 @@
         const addCCModal = new bootstrap.Modal(document.getElementById('addPlotSize'));
         addCCModal.show();
     }
+    function populateDropdown(selectId, items) {
+        // Get all elements with the class selectId
 
+        // Loop through all the select elements with the given class
+      
+            // Reset existing options
+            const selectElement = document.getElementById(selectId);
+    selectElement.innerHTML = ""; // Reset options
+    items.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.value;
+        option.textContent = item.label;
+        selectElement.appendChild(option);
+    });
+    $(selectId).select2();
+       
+    }
+    function getInventories(type) {
+        $.ajax({
+            method: "POST",
+            url: "/inventory/get-inventory-item-by-type",
+            data:{type:type},
+            headers: {
+                "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
+            },
+            success: function(data) {
+                if (data.success) {
+                    populateDropdown('designpro', data.types);
+                } else {
+                    alert("Error: " + data.message);
+                }
+            },
+            error: function(jqXHR) {
+                const errorResponse = jqXHR.responseJSON;
+                if (errorResponse && errorResponse.error) {
+                    alert("Error: " + errorResponse.message);
+                } else {
+                    alert("Failed to load scheme details.");
+                }
+            }
+        });
+    }
     function addPlotLocation() {
+        getInventories('inventory');
         const addCCModal = new bootstrap.Modal(document.getElementById('addPlotLocation'));
         addCCModal.show();
     }
@@ -443,6 +491,12 @@ function createDesign(formData) {
             setError(dcode, " Design Code is required.");
             isValid = false;
         }
+
+        const designpro = document.getElementById("designpro");
+        if (designpro.value.trim() === "") {
+            setError(designpro, " designproduct is required.");
+            isValid = false;
+        }
         const cost = document.getElementById("cost");
         if (cost.value.trim() === "") {
             setError(cost, " Cost  is required.");
@@ -472,6 +526,7 @@ function createDesign(formData) {
             formData.append("opening_cost", cost.value);
             formData.append("edate", edate.value);
             formData.append("code", dcode.value);
+            formData.append("designpro", designpro.value);
             formData.append("image", designImage.files[0]); // Add the image file
 
             $(".modal-backdrop").remove();
@@ -480,6 +535,7 @@ function createDesign(formData) {
         }
     
     });
+  
 </script>
     
 
