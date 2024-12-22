@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
 use App\Models\Inventory;
+use App\Models\Machine;
 use App\Models\InventoryTrack;
 use App\Models\Transaction;
 use App\Models\GeneralLedger;
@@ -172,6 +173,19 @@ class InventoryService
             return [
                 'value' => $parentAccount->type, // assuming 'id' is a unique identifier
                 'label' => $parentAccount->type // assuming 'name' holds the display name
+            ];
+        });
+        return response()->json([
+            'success' => true,
+            'types' => $accounts
+        ]);
+    }
+    public function getMachines(){
+        $parentAccounts = Machine::all();
+        $accounts=$parentAccounts->map(function ($parentAccount) {
+            return [
+                'value' => $parentAccount->id, // assuming 'id' is a unique identifier
+                'label' => $parentAccount->head_code.'('.$parentAccount->size.')' // assuming 'name' holds the display name
             ];
         });
         return response()->json([

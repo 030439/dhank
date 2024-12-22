@@ -117,14 +117,14 @@ function confirmForm(event) {
         const supplier = document.getElementById("supplier-name").value;
         const tcharges = document.getElementById("tcharges").value;
         const cdate = document.getElementById("cdate").value;
-        const invType = document.getElementById("inv-type-0").value;
+        // const invType = document.getElementById("inv-type-0").value;
 
         // Append them to the FormData object
         formData.append("supplier", supplier);
         formData.append("cdate", cdate);
         formData.append("tcharges", tcharges);
-        formData.append("invType",invType);
-        fetch("/purchase/store", {
+        // formData.append("invType",invType);
+        fetch("/issue/receiveStore", {
             method: "POST",
             body: formData,
             headers: {

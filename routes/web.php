@@ -111,7 +111,8 @@ Route::middleware('auth')->group(function () {
         Route::post('listing','listing');
         Route::get('add','create');
         Route::post('store','store');
-        Route::get('receive','receive')->name('create.read');
+        Route::post('receiveStore','receiveStore');
+        Route::get('receive','receive')->name('issue.read');
     });
     Route::controller(DesignController::class)
     ->prefix('designs')

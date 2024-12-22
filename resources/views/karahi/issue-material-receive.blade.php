@@ -75,9 +75,14 @@
                 </select>
             </div>
           </div>
-          <div class="col-md-4 col-12">
-            <label class="form-label" for="qty-0">Sheet</label>
-            <input type="text" id="sheet-0" class="form-control" placeholder="000000" name="unit[]" />
+          <div class="col-md-4 col-12 ">
+          <label class="form-label" for="qty-0">Is Malai included</label>
+            <div class=" -select w-100 dropup">
+                <select id="prois_m_iduct-0" name="is_m_i[]" title="0" class=" form-control w-100 ">
+                    <option value="1" selected >Yes</option>
+                    <option value="0" >No</option>
+                </select>
+            </div>
           </div>
            
           <div class="col-md-8 col-12 ">
@@ -92,22 +97,18 @@
                 </select>
             </div>
           </div>
-
-          <div class="col-md-4 col-12 ">
-          <label class="form-label" for="qty-0">Is Malai included</label>
-            <div class=" -select w-100 dropup">
-                <select id="prois_m_iduct-0" name="is_m_i[]" title="0" class=" form-control w-100 ">
-                    <option value="1" selected >Yes</option>
-                    <option value="0" >No</option>
-                </select>
-            </div>
+          <div class="col-md-4 col-12">
+            <label class="form-label" for="qty-0">Sheet</label>
+            <input type="text" id="sheet-0" class="form-control" placeholder="000000" name="unit[]" />
           </div>
+
+          
            <div class="col-md-4 col-12 ">
            <label class="form-label" for="qty-0">Unit Price</label>
             <input type="number" id="unit-cost-0" class="form-control invoice-item-price" placeholder="000000" name="price[]" />
           </div>
             <div class="col-md-4">
-                <label class="form-label" for="qty-0">Quantity</label>
+                <label class="form-label" for="qty-0">Design Quantity</label>
                 <input type="number" id="qty-0" class="form-control invoice-item-qty" placeholder="000000" name="qty[]" />
             </div>
             <div class="col-md-4">

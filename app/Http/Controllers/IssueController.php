@@ -44,4 +44,7 @@ class IssueController extends Controller
       $machines = Machine::all();
       return view('karahi.issue-material-receive',compact('suppliers','designes','machines'));
    }
+   public function receiveStore(){
+      return $this->IssueService->receiveStore();
+   }
 }
