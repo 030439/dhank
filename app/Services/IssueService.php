@@ -132,8 +132,8 @@ class IssueService
          ]);
          //
     }
-    function productValue($data){
-        $is_issued=Inventory::where('item',$data['item'])->first();
+    function productValue($item){
+        $is_issued=Inventory::where('id',$item)->first();
         //get average cost as per item cost
         return $is_issued->avg_cost/$is_issued->total_qty;
     }
@@ -155,12 +155,14 @@ class IssueService
                 'message' => "\n" . $errorMessages
             ], 422); 
         }
-        $prov_val=$this->productValue($data['item']);
         DB::beginTransaction();
         $kv = $this->request->input('kv');
         $item = $this->request->input('item');
         $idate = $this->request->input('idate');
         $quantity = $this->request->input('quantity');
+        $itemData=Inventory::where('id',$item)->first();
+        $prov_val= $itemData->avg_cost/$itemData->total_qty;
+        // $prov_val=$this->productValue($item);
     
         try {
             $data = [
@@ -168,7 +170,7 @@ class IssueService
                 'item' => $item,
                 'idate' => $idate,
                 'quantity' => $quantity,
-                'amount' => $quantity*$prov_val,
+                'amount' => round($prov_val * $quantity, 2),
                 'created_at' => now(),
                 'updated_at' => now(),
             ];
@@ -176,20 +178,29 @@ class IssueService
             //get product value
             
             //check if item is already issued to kv
-                $is_issued=IssueMaterrialToKv::where('kv',$data['kv'])->where('item',$data['item'])->first();
-                if($is_is_issued){
-                    $is_is_issued->amount+=$prov_val*$quantity;//plus amount into total amount
-                    $is_is_issued->quantity+=$quantity; //plus quantity into total quantity
+                $is_issued=IssueMaterrialToKv::where('kv',$kv)->where('item',$item)->first();
+            
+                if(!empty($is_issued)){
+                    $is_issued->amount+=round($prov_val * $quantity, 2);//plus amount into total amount
+                    $is_issued->quantity+=$quantity; //plus quantity into total quantity
+                    $is_issued->save();
                 }else{
-
-                    IssueMaterrialToKv::create(['kv' => $kv,
-                        'item' => $item,
-                        'amount' => $prov_val*$quantity,
-                        'quantity' => $quantity,
-                        'created_at' => now(),
-                        'updated_at' => now()]);
+                    $issue= ['kv' => $kv,
+                    'item' => $item,
+                    'amount' => round($prov_val * $quantity, 2),
+                    'quantity' => $quantity,
+                    'idate' => $idate,
+                    'created_at' => now(),
+                    'updated_at' => now()];
+                 
+                    IssueMaterrialToKv::create(
+                        $issue
+                    );
                 }
             // First general detail for purchase goes in the purchases table
+            $itemData->avg_cost-=round($prov_val * $quantity, 2);//plus amount into total amount
+            $itemData->total_qty-=$quantity; //plus quantity into total quantity
+            $itemData->save();
             $issuemkv = IssueMaterialKv::create($data); 
             $last_issue_id=$issuemkv->id;           
                     $inventory = Inventory::find($item);
@@ -202,7 +213,7 @@ class IssueService
                             'inv_id' => $item,
                             'in' => 0,
                             'out' => $quantity,
-                            'total_cost' => $amount,
+                            'total_cost' => round($prov_val * $quantity, 2),
                             'narrtion' => 'issue material',
                             'entry_id' => $last_issue_id,
                         ]);

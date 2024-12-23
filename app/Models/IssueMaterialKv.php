@@ -13,6 +13,7 @@ class IssueMaterialKv extends Model
         'kv',
         'idate',
         'item',
+        'amount',
         'inout',
         'quantity'
     ];
