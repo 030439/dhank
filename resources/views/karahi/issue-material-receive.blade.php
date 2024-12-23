@@ -22,7 +22,7 @@
         <dl class="row">
             <dd class="col-sm-3">
                 <span class="fw-normal">Supplier</span>
-                <select class="form-select" name="supplier" id="supplier-name">
+                <select class="form-select" name="vendor" id="supplier-name">
                     <option selected >Select</option>
                     @if($suppliers)
                     @foreach($suppliers as $supplier)
@@ -37,7 +37,7 @@
             </dd>
             <dd class="col-sm-3">
                 <span class="fw-normal">Invoice No </span>
-                <input type="text" name="tcharges" id="tcharges" class="form-control" placeholder="000000" />
+                <input type="text" name="invoice" id="tcharges" class="form-control" placeholder="000000" />
             </dd>
             <dd class="col-md-3">
             <span class="fw-normal">Inventory Type </span>
@@ -88,7 +88,7 @@
           <div class="col-md-8 col-12 ">
             <label class="form-label" for="qty-0">Machines</label>
             <div class=" -select w-100 dropup">
-                <select id="product-0" name="products[]" title="0" class=" form-control w-100 products">
+                <select id="product-0" name="machines[]" title="0" class=" form-control w-100 products">
                     <!-- @if($machines)
                     @foreach($machines as $machine)
                     <option value="{{$machine->id}}">{{$machine->area_code}}</option>
@@ -99,7 +99,7 @@
           </div>
           <div class="col-md-4 col-12">
             <label class="form-label" for="qty-0">Sheet</label>
-            <input type="text" id="sheet-0" class="form-control" placeholder="000000" name="unit[]" />
+            <input type="text" id="sheet-0" class="form-control" placeholder="000000" name="sheets[]" />
           </div>
 
           

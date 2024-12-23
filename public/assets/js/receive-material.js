@@ -122,7 +122,7 @@ function confirmForm(event) {
         // Append them to the FormData object
         formData.append("supplier", supplier);
         formData.append("cdate", cdate);
-        formData.append("tcharges", tcharges);
+        formData.append("invoice", tcharges);
         // formData.append("invType",invType);
         fetch("/issue/receiveStore", {
             method: "POST",
