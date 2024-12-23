@@ -8,5 +8,5 @@ use Illuminate\Database\Eloquent\Model;
 class IssueMaterrialToKv extends Model
 {
     use HasFactory;
-    protected $table = 'issue_material_kv_track'; 
+    protected $table = 'issue_material_kv'; 
 }

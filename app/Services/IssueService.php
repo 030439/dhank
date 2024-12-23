@@ -155,7 +155,7 @@ class IssueService
                 'message' => "\n" . $errorMessages
             ], 422); 
         }
-    
+        $prov_val=$this->productValue($data['item']);
         DB::beginTransaction();
         $kv = $this->request->input('kv');
         $item = $this->request->input('item');
@@ -168,12 +168,13 @@ class IssueService
                 'item' => $item,
                 'idate' => $idate,
                 'quantity' => $quantity,
+                'amount' => $quantity*$prov_val,
                 'created_at' => now(),
                 'updated_at' => now(),
             ];
             $coa=8;
             //get product value
-            $prov_val=$this->productValue($data['item']);
+            
             //check if item is already issued to kv
                 $is_issued=IssueMaterrialToKv::where('kv',$data['kv'])->where('item',$data['item'])->first();
                 if($is_is_issued){
