@@ -13,6 +13,29 @@ return new class extends Migration
     {
         Schema::create('desigen_revceive_detail', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('ds_id'); //design_receive_id
+            $table->unsignedBigInteger('machine');
+            $table->unsignedBigInteger('design');
+            $table->decimal('sheet');
+            $table->date('idate');
+            $table->string('invoice');
+            $table->decimal('design_amount');
+            $table->decimal('design_qty');
+            $table->decimal('total_design_cost');
+            $table->decimal('material_cost');
+            $table->decimal('final_cost');
+            $table->timestamps();
+
+            $table->foreign('ds_id')
+            ->references('id')
+            ->on('design_receive')
+            ->onDelete('cascade');
+
+            $table->foreign('design')
+            ->references('id')
+            ->on('designs')
+            
+            ->onDelete('cascade');
             $table->timestamps();
         });
     }

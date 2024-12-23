@@ -13,6 +13,16 @@ return new class extends Migration
     {
         Schema::create('design_receive', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('kv');
+            $table->date('idate');
+            $table->string('invoice');
+            $table->decimal('amount');
+            $table->timestamps();
+
+            $table->foreign('kv')
+            ->references('id')
+            ->on('contacts')
+            ->onDelete('cascade');
             $table->timestamps();
         });
     }
