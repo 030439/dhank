@@ -6,7 +6,7 @@ use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
 use App\Models\IssueMaterialKv;
 use App\Models\Inventory;
-use App\Models\IssueMaterailKv;
+use App\Models\IssueMaterrialToKv;
 use App\Models\InventoryTrack;
 use App\Models\PurchaseDetail;
 use App\Models\ExpenseLedger;
@@ -175,14 +175,15 @@ class IssueService
             //get product value
             $prov_val=$this->productValue($data['item']);
             //check if item is already issued to kv
-                $is_issued=IssueMaterailKv::where('kv',$data['kv'])->where('item',$data['item'])->first();
+                $is_issued=IssueMaterrialToKv::where('kv',$data['kv'])->where('item',$data['item'])->first();
                 if($is_is_issued){
-
+                    $is_is_issued->amount+=$prov_val*$quantity;//plus amount into total amount
+                    $is_is_issued->quantity+=$quantity; //plus quantity into total quantity
                 }else{
 
-                    IssueMaterailKv::create(['kv' => $kv,
+                    IssueMaterrialToKv::create(['kv' => $kv,
                         'item' => $item,
-                        'amount' => $prov_val,
+                        'amount' => $prov_val*$quantity,
                         'quantity' => $quantity,
                         'created_at' => now(),
                         'updated_at' => now()]);

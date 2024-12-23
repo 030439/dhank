@@ -5,7 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class IssueMaterailKv extends Model
+class IssueMaterrialToKv extends Model
 {
     use HasFactory;
+    protected $table = 'issue_material_kv_track'; 
 }
