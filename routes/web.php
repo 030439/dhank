@@ -130,6 +130,18 @@ Route::middleware('auth')->group(function () {
         Route::post('receiveStore','receiveStore');
         Route::get('receive','receive')->name('issue.read');
     });
+
+    Route::controller(ProductionController::class)
+    ->prefix('production')
+    ->group(function(){
+        Route::get('index','index')->name('production.index');
+        Route::post('listing','listing');
+        Route::get('add','create');
+        Route::post('store','store');
+        Route::post('receiveStore','receiveStore');
+        Route::get('receive','receive')->name('issue.read');
+    });
+
     Route::controller(DesignController::class)
     ->prefix('designs')
     ->group(function(){

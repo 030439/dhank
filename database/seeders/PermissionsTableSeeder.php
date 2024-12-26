@@ -126,7 +126,7 @@ class PermissionsTableSeeder extends Seeder
             ['name' => 'finish-product.delete', 'guard_name' => 'web'],
             ['name' => 'finish-product.list', 'guard_name' => 'web'],
 
-             ['name' => 'production.read', 'guard_name' => 'web'],
+            ['name' => 'production.read', 'guard_name' => 'web'],
             ['name' => 'production.index', 'guard_name' => 'web'],
             ['name' => 'production.write', 'guard_name' => 'web'],
             ['name' => 'production.create', 'guard_name' => 'web'],
