@@ -148,6 +148,12 @@
             </li>
         </ul>
     </li>
+    <li class="menu-item {{ request()->routeIs('production.index') ? 'active' : '' }}">
+        <a href="{{ route('production.index') }}" class="menu-link">
+            <i class="menu-icon tf-icons ti ti-smart-home"></i>
+            <div >Production</div>
+        </a>
+    </li>
 
     <!-- Purchase -->
     <li class="menu-item">
