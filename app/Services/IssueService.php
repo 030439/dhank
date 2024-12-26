@@ -529,7 +529,7 @@ class IssueService
             ]);
 
 
-            logAction('PurreceiveStorechase Created ', $lastInsertedId);
+            logAction('receiveStore Created ', $lastInsertedId);
             DB::commit();
     
             // Success response
