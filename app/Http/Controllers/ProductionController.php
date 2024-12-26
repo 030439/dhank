@@ -1,16 +1,16 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Services\Productservice;
+use App\Services\ProductionService;
 use Illuminate\Http\Request;
 
 class ProductionController extends Controller
 {
-    protected $productservice;
+    protected $productionService;
 
-    public function __construct(Productservice $productservice)
+    public function __construct(ProductionService $productionService)
     {
-        $this->productservice = $productservice;
+        $this->productionService = $productionService;
        
     }
     public function index()
@@ -19,10 +19,11 @@ class ProductionController extends Controller
     }
     public function create()
     {
-        $inventory = $this->productservice->fetchAllInventory();
+        $inventory = $this->productionService->getFinishProdcuts();
+        $inventory = $this->productionService->getKArigar();
         return view('production.add', compact('inventory'));
     }
     public function listing(){
-        return $this->productservice->listing();
+        return $this->productionService->listing();
     }
 }
