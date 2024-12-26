@@ -19,7 +19,8 @@ class ProductionController extends Controller
     }
     public function create()
     {
-        return view('production.add');
+        $inventory = $this->productservice->fetchAllInventory();
+        return view('production.add', compact('inventory'));
     }
     public function listing(){
         return $this->productservice->listing();
