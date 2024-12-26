@@ -13,6 +13,16 @@ return new class extends Migration
     {
         Schema::create('production', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('inv_id');
+
+            $table->foreign('inv_id');
+            $table->string('invoice');
+            $table->date('edate');
+            $table->softDeletes();
+
+            ->references('id');
+            ->on('inventories')
+            ->onDelete('cascade'); // Cascade delete
             $table->timestamps();
         });
     }
