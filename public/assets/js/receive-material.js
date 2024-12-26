@@ -120,7 +120,7 @@ function confirmForm(event) {
         // const invType = document.getElementById("inv-type-0").value;
 
         // Append them to the FormData object
-        formData.append("supplier", supplier);
+        formData.append("vendor", supplier);
         formData.append("cdate", cdate);
         formData.append("invoice", tcharges);
         // formData.append("invType",invType);

@@ -23,7 +23,7 @@
             <dd class="col-sm-4">
                 <span class="fw-normal">Supplier</span>
                 <select class="form-select" name="vendor" id="supplier-name">
-                    <option selected >Select</option>
+                   
                     @if($suppliers)
                     @foreach($suppliers as $supplier)
                     <option value="{{$supplier->id}}">{{$supplier->name}}</option>
@@ -66,7 +66,7 @@
             <label class="form-label" for="qty-0">Design</label>
             <div class=" -select w-100 dropup">
                 <select id="designs-0" name="designs[]" title="0" class=" form-control w-100 products">
-                    <option selected >Select</option>
+                   
                     @if($designes)
                     @foreach($designes as $designe)
                     <option value="{{$designe->id}}">{{$designe->name}}</option>
@@ -78,7 +78,7 @@
           <div class="col-md-4 col-12 ">
           <label class="form-label" for="qty-0">Is Malai included</label>
             <div class=" -select w-100 dropup">
-                <select id="prois_m_iduct-0" name="is_m_i[]" title="0" class=" form-control w-100 ">
+                <select id="prois_m_iduct-0" name="is_materail_included[]" title="0" class=" form-control w-100 ">
                     <option value="1" selected >Yes</option>
                     <option value="0" >No</option>
                 </select>

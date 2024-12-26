@@ -287,16 +287,18 @@ class IssueService
     }
     
     public function receiveStore(){
-        dd($this->request);
+        
         $validate = Validator::make($this->request->all(), [
-            'supplier' => 'required|unique:inventories,name',
-            'tcharges' => 'required',
+            'vendor' => 'required|unique:contacts,id',
+            'invoice' => 'required',
             'cdate' => 'required',
-            'products.*' => 'required|integer|exists:inventories,id',
-            'price.*' => 'required|integer|min:1',
-            'qty.*' => 'required|integer',
+            'designs.*' => 'required|unique:designs,id',
+            'machines.*' => 'required|integer|exists:machines,id',
+            'sheets.*' => 'required|integer|min:1',
+            'price.*' => 'required|integer',
+            'qty.*' => 'required',
             'total.*' => 'required',
-            'invType.*' => 'required',
+            'is_materail_included.*' => 'required',
         ]);
     
         if ($validate->fails()) {
@@ -308,16 +310,20 @@ class IssueService
                 'message' => "\n" . $errorMessages
             ], 422); // Unprocessable Entity
         }
-    
+        dd($this->request);
         DB::beginTransaction();
-        $products = $this->request->input('products');
+        $vendor = $this->request->input('vendor');
+        $invoice = $this->request->input('invoice');
+        $cdate = $this->request->input('cdate');
+
+        $designs = $this->request->input('designs');
+        $machines = $this->request->input('machines');
+        $sheets = $this->request->input('sheets');
         $price = $this->request->input('price');
         $qty = $this->request->input('qty');
-        $totals = $this->request->input('total');
-        $supplier = $this->request->input('supplier');
-        $cdate = $this->request->input('cdate');
-        $tcharges = $this->request->input('tcharges');
-        $invType = $this->request->input('invType');
+        $total = $this->request->input('total');
+        $is_materail_included = $this->request->input('is_materail_included');
+
         $grandTotal = 0;
     
         // Total price calculation
@@ -336,7 +342,7 @@ class IssueService
             ];
     
             // First general detail for purchase goes in the purchases table
-            $inventory = Purchase::create($data);
+            $inventory = DesignReceive::create($data);
             $lastInsertedId = $inventory->id;
     
             foreach($products as $index => $item){
