@@ -185,7 +185,7 @@ class Productservice
     }
     
     public function formulaStore(){
-        
+
         $validate = Validator::make($this->request->all(), [
             'name' => 'required|unique:finish_product_formulas,name',
             'products*' => 'required|integer|exists:inventories,id',
@@ -205,6 +205,9 @@ class Productservice
         DB::beginTransaction();
     
         try {
+            $formula['name']=$this->request->input('name');
+            $fid=finishProductFormula::create($foruma);
+            
             $products = $this->request->input('products');
             $quantities = $this->request->input('qty');
 
