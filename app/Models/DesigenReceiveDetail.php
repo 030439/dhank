@@ -8,4 +8,20 @@ use Illuminate\Database\Eloquent\Model;
 class DesigenReceiveDetail extends Model
 {
     use HasFactory;
+    protected $table = 'desigen_revceive_detail';  // Agar table ka naam plural nahi hai
+    protected $primaryKey = 'id'; 
+    protected $fillable = [
+        'ds_id',
+        'machine',
+        'design',
+        'sheet',
+        'idate',
+        'invoice',
+        'design_amount',
+        'design_qty',
+        'total_design_cost',
+        'material_cost',
+        'final_cost',
+    ];
+    
 }

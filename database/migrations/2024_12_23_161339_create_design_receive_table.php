@@ -23,7 +23,6 @@ return new class extends Migration
             ->references('id')
             ->on('contacts')
             ->onDelete('cascade');
-            $table->timestamps();
         });
     }
 

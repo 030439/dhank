@@ -217,6 +217,7 @@ class IssueService
                             'narrtion' => 'issue material',
                             'entry_id' => $last_issue_id,
                         ]);
+                        
                     } else {
                         throw new Exception("Inventory record not found.");
                     }

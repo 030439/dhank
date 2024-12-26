@@ -20,7 +20,7 @@
 
     <div class="col-md-12 ">
         <dl class="row">
-            <dd class="col-sm-3">
+            <dd class="col-sm-4">
                 <span class="fw-normal">Supplier</span>
                 <select class="form-select" name="vendor" id="supplier-name">
                     <option selected >Select</option>
@@ -31,15 +31,15 @@
                     @endif
                 </select>
             </dd>
-            <dd class="col-sm-3">
+            <dd class="col-sm-4">
                 <span class="fw-normal">Date</span>
                 <input type="text" name="cdate" id="cdate" class="form-control invoice-date" placeholder="YYYY-MM-DD" />
             </dd>
-            <dd class="col-sm-3">
+            <dd class="col-sm-4">
                 <span class="fw-normal">Invoice No </span>
                 <input type="text" name="invoice" id="tcharges" class="form-control" placeholder="000000" />
             </dd>
-            <dd class="col-md-3">
+            <!-- <dd class="col-md-3">
             <span class="fw-normal">Inventory Type </span>
               <select name="invType" class="form-select item-details mb-6" title="0"  id="inv-type-0">
                   <option selected>Select Type</option>
@@ -47,7 +47,7 @@
                   <option value="finish" >Finish</option>
                   <option value="design" >Design</option>
               </select>
-            </dd>
+            </dd> -->
         </dl>
     </div>
     </div>
