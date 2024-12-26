@@ -99,7 +99,7 @@ class Productservice
         ];
     }
 
-    public function store(){
+    public function formulaStore(){
 
         $validate = Validator::make($this->request->all(), [
             'name' => 'required|unique:inventories,name',
@@ -184,12 +184,15 @@ class Productservice
 
     }
     
-    public function formulaStore(){
+    public function store(){
 
         $validate = Validator::make($this->request->all(), [
             'name' => 'required|unique:finish_product_formulas,name',
             'products*' => 'required|integer|exists:inventories,id',
             'qty.*' => 'required|integer',
+            'opening_qty' => 'required',
+            'opening_cost' => 'required',
+            'edate' => 'required'
         ]);
 
         if ($validate->fails()) {
@@ -205,20 +208,20 @@ class Productservice
         DB::beginTransaction();
     
         try {
-            $formula['name']=$this->request->input('name');
-            $fid=finishProductFormula::create($foruma);
-            
-            $products = $this->request->input('products');
-            $quantities = $this->request->input('qty');
+            // $formula['name']=$this->request->input('name');
+            // $fid=finishProductFormula::create($foruma);
 
-            foreach ($products as $index => $productId) {
-                $records=[];
-                $records['name']=$this->request->input('name');
-                $records['inv_id']=$products[$index];
-                $records['inv_qty']=$quantities[$index];
-                $records['edate']=$this->request->input('edate');
-                FinishProduct::create($records);
-            }
+             $products = $this->request->input('products');
+             $quantities = $this->request->input('qty');
+            // $edate=date("Y-m-d");
+            // foreach ($products as $index => $productId) {
+            //     $records=[];
+            //     $records['fpid']=$fid;
+            //     $records['inv_id']=$productId[$index];
+            //     $records['inv_qty']=$quantities[$index];
+            //     $records['edate']=$edate;
+            //     FinishProductMaterials::create($records);
+            // }
             $opening_cost=$this->request->input('opening_qty')*$this->request->input('opening_cost');
             $data['name']=$this->request->input('name');
             $data['opening_qty']=$this->request->input('opening_qty');
@@ -230,6 +233,14 @@ class Productservice
 
             $inventory=Inventory::create($data);
             $lastInsertedId = $inventory->id;
+            foreach ($products as $index => $productId) {
+                $records=[];
+                $records['fpid']=$lastInsertedId;
+                $records['inv_id']=$productId[$index];
+                $records['inv_qty']=$quantities[$index];
+                $records['edate']=$this->request->input('edate');
+                FinishProductMaterials::create($records);
+            }
             $track=['inv_id'=>$lastInsertedId,'in'=>$this->request->input('opening_qty'),'out'=>0,'total_cost'=>$opening_cost,'narrtion'=>'opening','entry_id'=>$lastInsertedId];
             InventoryTrack::create($track);
             $transaction = Transaction::create([
