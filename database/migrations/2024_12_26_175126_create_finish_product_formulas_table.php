@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('finish_product_formulas', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
             $table->timestamps();
         });
     }
