@@ -25,8 +25,16 @@ class FinishController extends Controller
         $inventory = $this->productservice->fetchAllInventory();
         return view('products.create', compact('inventory')); // Corrected syntax
     }
+    public function formula()
+    {
+        $inventory = $this->productservice->fetchAllInventory();
+        return view('products.formula', compact('inventory')); // Corrected syntax
+    }
     public function getInventoryProducts(){
         return $this->productservice->fetchAllInventories();
+    }
+    public function formulaStore(){
+        return $this->productservice->formulaStore();
     }
     
     

@@ -6,6 +6,8 @@ use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
 use App\Models\Inventory;
 use App\Models\FinishProduct;
+use App\Models\finishProductFormula;
+use App\Models\FinishProductMaterials;
 use App\Models\InventoryTrack;
 use App\Models\Transaction;
 use App\Models\GeneralLedger;
@@ -123,6 +125,89 @@ class Productservice
         try {
             $products = $this->request->input('products');
             $quantities = $this->request->input('qty');
+            foreach ($products as $index => $productId) {
+                $records=[];
+                $records['name']=$this->request->input('name');
+                $records['inv_id']=$products[$index];
+                $records['inv_qty']=$quantities[$index];
+                $records['edate']=$this->request->input('edate');
+                FinishProduct::create($records);
+            }
+            $opening_cost=$this->request->input('opening_qty')*$this->request->input('opening_cost');
+            $data['name']=$this->request->input('name');
+            $data['opening_qty']=$this->request->input('opening_qty');
+            $data['edate']=$this->request->input('edate');
+            $data['total_qty']=$this->request->input('opening_qty');
+            $data['avg_cost']=$this->request->input('opening_cost');
+            $data['type']='finish';
+            $data['opening_cost']=$opening_cost;
+
+            $inventory=Inventory::create($data);
+            $lastInsertedId = $inventory->id;
+            $track=['inv_id'=>$lastInsertedId,'in'=>$this->request->input('opening_qty'),'out'=>0,'total_cost'=>$opening_cost,'narrtion'=>'opening','entry_id'=>$lastInsertedId];
+            InventoryTrack::create($track);
+            $transaction = Transaction::create([
+                'account_id'  => 5,
+                'debit'        => $opening_cost,
+                'credit'       =>0,
+                'narration'    =>"inventory opening account",
+                'transaction_type'=>"opening",
+                'entry_id'=>$lastInsertedId,
+                'tdate'=>$this->request->input('edate')
+            ]);
+            $tid=$transaction->id;
+            $leger=[
+                'account_id'=>5,
+                'transaction_id'=>$tid,
+                'debit'        => $opening_cost,
+                'credit'       =>0,
+                'tdate'=>$this->request->input('edate')
+            ];
+             GeneralLedger::create($leger);
+            
+            logAction('Inverntory Created ', $lastInsertedId);
+            DB::commit();
+            // Success response
+            return response()->json([
+                'message' => 'Inventory  created successfully!',
+                'success' => true
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            \Log::error('Error creating inventory: ' . $e->getMessage());
+            return response()->json([
+                'message' =>  $e->getMessage(),
+                'success' => false
+            ]);
+        }
+        
+
+    }
+    
+    public function formulaStore(){
+        
+        $validate = Validator::make($this->request->all(), [
+            'name' => 'required|unique:finish_product_formulas,name',
+            'products*' => 'required|integer|exists:inventories,id',
+            'qty.*' => 'required|integer',
+        ]);
+
+        if ($validate->fails()) {
+            // Format the error messages as a single string with line breaks
+            $errorMessages = implode("\n", $validate->errors()->all());
+        
+            return response()->json([
+                'success' => false,
+                'message' => "\n" . $errorMessages
+            ], 422); // Unprocessable Entity
+        }
+    
+        DB::beginTransaction();
+    
+        try {
+            $products = $this->request->input('products');
+            $quantities = $this->request->input('qty');
+
             foreach ($products as $index => $productId) {
                 $records=[];
                 $records['name']=$this->request->input('name');

@@ -113,9 +113,11 @@ Route::middleware('auth')->group(function () {
     ->prefix('finish-products')
     ->group(function(){
         Route::get('list','index')->name('finish-products.index');
+        Route::get('formula','formula')->name('finish-product.formula');
         Route::post('listing','listing')->name('finish-products.read');
         Route::get('add','create')->name('finish-products.write');
         Route::post('store','store')->name('finish-products.create');
+        Route::post('formula/store','formulaStore')->name('finish-products.create');
         Route::post('get-inventory-products','getInventoryProducts');
     });
     Route::controller(IssueController::class)
