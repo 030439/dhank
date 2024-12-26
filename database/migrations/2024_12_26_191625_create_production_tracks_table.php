@@ -13,7 +13,23 @@ return new class extends Migration
     {
         Schema::create('production_tracks', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('production_id');
+            $table->unsignedBigInteger('finish_product');
+            $table->decimal('issued_qty');
+            $table->decimal('received_qty');
+            $table->date('edate');
+            $table->softDeletes();
             $table->timestamps();
+
+            $table->foreign('production_id')
+            ->references('id')
+            ->on('production')
+            ->onDelete('cascade'); // Cascade delete
+
+            $table->foreign('finish_product')
+            ->references('id')
+            ->on('inventories')
+            ->onDelete('cascade'); // Cascade delete
         });
     }
 

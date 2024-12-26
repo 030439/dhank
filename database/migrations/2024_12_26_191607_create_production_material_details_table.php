@@ -13,7 +13,23 @@ return new class extends Migration
     {
         Schema::create('production_material_details', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('production_id');
+            $table->unsignedBigInteger('inv_id');
+            $table->decimal('req_qty');
+            $table->decimal('iss_qty');
+            $table->decimal('rem_qty');
+            $table->softDeletes();
             $table->timestamps();
+            
+            $table->foreign('production_id')
+            ->references('id')
+            ->on('production')
+            ->onDelete('cascade'); // Cascade delete
+
+            $table->foreign('inv_id')
+            ->references('id')
+            ->on('inventories')
+            ->onDelete('cascade'); // Cascade delete
         });
     }
 
