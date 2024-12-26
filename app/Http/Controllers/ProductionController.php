@@ -17,6 +17,10 @@ class ProductionController extends Controller
     {
         return view('production.index');
     }
+    public function create()
+    {
+        return view('production.add');
+    }
     public function listing(){
         return $this->productservice->listing();
     }

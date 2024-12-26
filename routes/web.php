@@ -15,6 +15,7 @@ use App\Http\Controllers\DesignController;
 use App\Http\Controllers\PurchaseController;
 use App\Http\Controllers\KarahiController;
 use App\Http\Controllers\IssueController;
+use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\FinishProductController;
 
 
@@ -136,7 +137,7 @@ Route::middleware('auth')->group(function () {
     ->group(function(){
         Route::get('index','index')->name('production.index');
         Route::post('listing','listing');
-        Route::get('add','create');
+        Route::get('create','create');
         Route::post('store','store');
         Route::post('receiveStore','receiveStore');
         Route::get('receive','receive')->name('issue.read');

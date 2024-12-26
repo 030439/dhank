@@ -46,6 +46,6 @@
     <script src="../../assets/js/main.js"></script>
     <!-- Page JS -->
     <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
-<script src="../../assets/js/finish.js"></script>
+<script src="../../assets/js/production.js"></script>
 @endsection
           
