@@ -21,6 +21,7 @@ class DesigenReceiveDetail extends Model
         'design_qty',
         'total_design_cost',
         'material_cost',
+        'used_material',
         'final_cost',
     ];
     

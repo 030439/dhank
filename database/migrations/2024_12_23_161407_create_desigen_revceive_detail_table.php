@@ -22,6 +22,7 @@ return new class extends Migration
             $table->decimal('design_amount');
             $table->decimal('design_qty');
             $table->decimal('total_design_cost');
+            $table->decimal('used_material');
             $table->decimal('material_cost');
             $table->decimal('final_cost');
             $table->timestamps();

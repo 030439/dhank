@@ -6,9 +6,12 @@ use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
 use App\Models\IssueMaterialKv;
 use App\Models\Inventory;
+use App\Models\Design;
 use App\Models\IssueMaterrialToKv;
 use App\Models\InventoryTrack;
 use App\Models\PurchaseDetail;
+use App\Models\DesigenReceiveDetail;
+use App\Models\DesignReceive;
 use App\Models\ExpenseLedger;
 use App\Models\ContactLedger;
 use App\Models\Transaction;
@@ -285,14 +288,17 @@ class IssueService
             ]);
         }
     }
-    
+    public function getMachineSize($machine){
+        $machine = DB::table('machines')->select('size')->where('id',$machine)->first();
+        return $machine->size;
+    }
     public function receiveStore(){
         
         $validate = Validator::make($this->request->all(), [
-            'vendor' => 'required|unique:contacts,id',
+            'vendor' => 'required|integer|exists:contacts,id',
             'invoice' => 'required',
             'cdate' => 'required',
-            'designs.*' => 'required|unique:designs,id',
+            'designs.*' => 'required|integer|exists:designs,id',
             'machines.*' => 'required|integer|exists:machines,id',
             'sheets.*' => 'required|integer|min:1',
             'price.*' => 'required|integer',
@@ -310,7 +316,7 @@ class IssueService
                 'message' => "\n" . $errorMessages
             ], 422); // Unprocessable Entity
         }
-        dd($this->request);
+       
         DB::beginTransaction();
         $vendor = $this->request->input('vendor');
         $invoice = $this->request->input('invoice');
@@ -321,7 +327,7 @@ class IssueService
         $sheets = $this->request->input('sheets');
         $price = $this->request->input('price');
         $qty = $this->request->input('qty');
-        $total = $this->request->input('total');
+        $totals = $this->request->input('total');
         $is_materail_included = $this->request->input('is_materail_included');
 
         $grandTotal = 0;
@@ -333,32 +339,55 @@ class IssueService
     
         try {
             $data = [
-                'supplier_id' => $supplier,
-                'tcharges' => $tcharges,
-                'edate' => $cdate,
-                'gtotal' => $grandTotal,
+                'kv' => $vendor,
+                'amount' => $grandTotal,
+                'idate' => $cdate,
+                'invoice' => $invoice,
                 'created_at' => now(),
                 'updated_at' => now(),
             ];
-    
+         
             // First general detail for purchase goes in the purchases table
-            $inventory = DesignReceive::create($data);
-            $lastInsertedId = $inventory->id;
+            $design_receive = DesignReceive::create($data);
+            $lastInsertedId = $design_receive->id;
     
-            foreach($products as $index => $item){
-                $pd = [
-                    'pid' => $lastInsertedId,
-                    'invType' => $invType,
-                    'item' => $item,
-                    'unitprice' => $price[$index],
-                    'quantity' => $qty[$index],
-                    'total' => $totals[$index],
+            foreach($totals as $index => $item){
+                $machine_size=$this->getMachineSize($machines[$index]);
+                $design_=Design::where('id',$designs[$index])->first();
+                $get_item=$design_->pid;   
+                $issued_material = IssueMaterrialToKv::where('kv',$vendor)->where('item',$get_item)->first();
+               
+                $total_issued_qty=$issued_material->quantity;
+                $total_issued_amount=$issued_material->amount;
+                $getPerPieceCost=$total_issued_amount/$total_issued_qty;
+                $use_material=$sheets[$index]*$machine_size;
+                $material_cost=($sheets[$index]*$machine_size)*($getPerPieceCost);
+                $design_cost=$totals[$index]*$qty[$index];
+                 $pd = [
+                    'ds_id'=>$lastInsertedId,
+                    'machine'=>$machines[$index],
+                    'design'=>$designs[$index],
+                    'sheet'=>$sheets[$index],
+                    'idate'=>$cdate,
+                    'invoice'=>$invoice,
+                    'design_amount'=>$totals[$index],
+                    'design_qty'=>$qty[$index],
+                    'total_design_cost'=>$design_cost,
+                    'material_cost'=>$material_cost,
+                    'used_material'=>$use_material,
+                    'final_cost'=>$material_cost+$design_cost,
                     'created_at' => now(),
                     'updated_at' => now(),
                 ];
+                //deduct issued material cost and qty from isseed vendor 
+                $issued_material->quantity-=$use_material;
+                $issued_material->amount-=$material_cost;
+                $issued_material->save();
+
+                
                 // Purchase detail for deep detail of purchase
             
-                PurchaseDetail::create($pd);
+                DesigenReceiveDetail::create($pd);
     
                
                 if($invType=="inventory"){
