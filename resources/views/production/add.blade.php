@@ -20,22 +20,43 @@
                 <h6> Finish Product Details</h6>
                 <hr class="mt-0" />
               </div>
-              <div class="col-md-3">
-                <label class="form-label" for="name"> Name</label>
-                <input type="text" id="name" class="form-control" placeholder=" name" name="name" />
-              </div>
                 <div class="col-md-3">
-                        <label class="form-label" for="alignment-birthdate"> Date</label>
-                        <input type="date" id="alignment-birthdate" class="form-control" name="edate" placeholder="YYYY-MM-DD">
+                    <label class="form-label" for="name"> Vendor/Karigar</label>
+                    <select id="raw_material_id-0" name="products[]" title="0" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                        <option selected >Select</option>
+                        @if($vendors)
+                        @foreach($vendors as $vendor)
+                        <option value="{{$vendor->id}}" >{{$vendor->name}}</option>
+                        @endforeach
+                        @endif
+                    </select>
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label" for="opening-qty">Opening Quantity</label>
+                    <label class="form-label" for="name"> Product</label>
+                    <select id="raw_material_id-0" name="products[]" title="0" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                        <option selected >Select</option>
+                        @if($inventory)
+                        @foreach($inventory as $product)
+                        <option value="{{$product->id}}" >{{$product->name}}</option>
+                        @endforeach
+                        @endif
+                    </select>
+                </div>
+                
+                
+                <div class="col-md-3">
+                    <label class="form-label" for="opening-qty"> Quantity</label>
                     <input type="number" id="opening-qty" class="form-control" placeholder="0000" name="opening_qty" />
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label" for="opening-cost">Opening Cost</label>
+                    <label class="form-label" for="opening-cost">Unit Cost</label>
                     <input type="number" id="opening-cost" class="form-control" placeholder="000000" name="opening_cost" />
                 </div>
+                <div class="col-md-2">
+                        <label class="form-label" for="alignment-birthdate"> Date</label>
+                        <input type="date" id="alignment-birthdate" class="form-control" name="edate" placeholder="YYYY-MM-DD">
+                </div>
+                
                 <div class="col-12 row" id="directory">
                     <div class="col-md-4">
                         <label for="raw_material_id-0" class="form-label">Raw Product/Inventory </label>

@@ -20,8 +20,8 @@ class ProductionController extends Controller
     public function create()
     {
         $inventory = $this->productionService->getFinishProdcuts();
-        $inventory = $this->productionService->getKArigar();
-        return view('production.add', compact('inventory'));
+        $vendors = $this->productionService->getKarigar();
+        return view('production.add', compact('inventory','vendors'));
     }
     public function listing(){
         return $this->productionService->listing();
