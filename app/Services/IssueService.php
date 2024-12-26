@@ -229,7 +229,8 @@ class IssueService
             
     
             // Create transactions and ledger entries
-            //work in progress account debit and kv account credit
+
+            //work in progress account debit and kv account debit
             $transaction = Transaction::create([
                 'account_id' => $coa,
                 'contact_id' => $kv,
@@ -251,6 +252,7 @@ class IssueService
             ]);
     
              //work in progress account credit and kv account debit
+             //Raw inventory accounts 
             $stransaction = Transaction::create([
                 'account_id' => 4,
                 'contact_id' => $kv,
@@ -270,6 +272,7 @@ class IssueService
                 'credit' => $amount,
                 'tdate' => $idate,
             ]);
+
 
             logAction('Issue material Created ', $last_issue_id);
             DB::commit();
@@ -364,6 +367,7 @@ class IssueService
                 $material_cost=($sheets[$index]*$machine_size)*($getPerPieceCost);
                 $design_cost=$totals[$index]*$qty[$index];
                 $final_cost=$material_cost+$design_cost;
+                
                  $pd = [
                     'ds_id'=>$lastInsertedId,
                     'machine'=>$machines[$index],
@@ -384,100 +388,77 @@ class IssueService
                 $issued_material->quantity-=$use_material;
                 $issued_material->amount-=$material_cost;
                 $issued_material->save();
-                //decrease inventory qty
+                //add inventory qty
                 $inventory_design = Inventory::where('design_id',$designs[$index]);
                 $inventory_design->avg_cost+=$final_cost;
                 $inventory_design->total_qty+=$qty[$index];
-                $inventory_design->save();
+                $if_added=$inventory_design->save();
 
+                $design_receive_id=DesigenReceiveDetail::create($pd);
                 
-                // Purchase detail for deep detail of purchase
-            
-                DesigenReceiveDetail::create($pd);
-    
-               
-                if($invType=="inventory"){
-                    $coa=4;
-                }elseif($invType=="finish"){
-                    $coa=5;
-                }
-                elseif($invType=="design"){
-                    $coa=6;
-                }
-                else{
-                    $coa="";
-                }
-    
-                if($coa>0) {
-                    $inventory = Inventory::find($item);
-                  
-                    if ($inventory) {
-                        $inventory->total_qty += $qty[$index];
-                        $inventory->avg_cost += $totals[$index];
-                        $inventory->save();
-                        // Now track inventory
-                        InventoryTrack::create([
-                            'inv_id' => $item,
-                            'in' => $qty[$index],
-                            'out' => 0,
-                            'total_cost' => $totals[$index],
-                            'narrtion' => 'purchase',
-                            'entry_id' => $lastInsertedId,
-                        ]);
-                    } else {
-                        throw new Exception("Inventory record not found.");
-                    }
-                }else{
-                    throw new Exception("Inventory record not found.");
-                }
+                $inv_track_id=InventoryTrack::create([
+                    'inv_id' => $inventory_design->id,
+                    'in' => $qty[$index],
+                    'out' => 0,
+                    'total_cost' => $totals[$index],
+                    'narrtion' => 'design received',
+                    'entry_id' => $design_receive_id,
+                ]);
+
+
             }
     
             // Create transactions and ledger entries
-            $transaction = Transaction::create([
-                'account_id' => $coa,
-                'contact_id' => $supplier,
-                'debit' => $grandTotal,
-                'credit' => 0,
-                'narration' => "purchase",
-                'transaction_type' => "purchase",
-                'entry_id' => $lastInsertedId,
+
+
+             //work in progress account credit and kv account credit
+            $cransaction = Transaction::create([
+                'account_id' => 8,
+                'contact_id' => $vendor,
+                'debit' => 0,
+                'credit' => $material_cost,
+                'narration' => "design  receive",
+                'transaction_type' => "design-received",
+                'entry_id' => $inv_track_id,
                 'tdate' => $cdate,
             ]);
     
-            $tid = $transaction->id;
+            $cid = $cransaction->id;
             GeneralLedger::create([
-                'account_id' => 2,
-                'contact_id' => $supplier,
-                'transaction_id' => $tid,
-                'debit' => $grandTotal,
-                'credit' => 0,
+                'account_id' => 8,
+                'contact_id' => $vendor,
+                'transaction_id' => $cid,
+                'debit' => 0,
+                'credit' => $material_cost,
                 'tdate' => $cdate,
             ]);
     
-            $stransaction = Transaction::create([
-                'account_id' => 2,
-                'contact_id' => $supplier,
-                'debit' => $grandTotal,
+            //work in progress account credit and kv account debit
+            $dtransaction = Transaction::create([
+                'account_id' => 3,
+                'contact_id' => $vendor,
+                'debit' => $design_cost,
                 'credit' => 0,
-                'narration' => "purchase",
-                'transaction_type' => "purchase",
-                'entry_id' => $lastInsertedId,
+                'narration' => "design receive",
+                'transaction_type' => "design-receive",
+                'entry_id' => $inv_track_id,
                 'tdate' => $cdate,
             ]);
     
-            $stid = $stransaction->id;
+            $dtid = $dtransaction->id;
             GeneralLedger::create([
-                'account_id' => 5,
-                'transaction_id' => $stid,
-                'debit' => $grandTotal,
+                'account_id' => 3,
+                'transaction_id' => $dtid,
+                'debit' => $design_cost,
                 'credit' => 0,
                 'tdate' => $cdate,
             ]);
+
     
             ContactLedger::create([
                 'contact_id' => $supplier,
-                'payment_vid' => $stid,
-                'received_vid' => 0,
+                'payment_vid' => "",
+                'received_vid' => "",
                 'credit' => $grandTotal,
                 'debit' => 0,
                 'narration' => "Material Purchase",
@@ -506,8 +487,8 @@ class IssueService
     
             ContactLedger::create([
                 'contact_id' => $supplier,
-                'payment_vid' => $etid,
-                'received_vid' => 0,
+                'payment_vid' => "",
+                'received_vid' => "",
                 'credit' => $tcharges,
                 'narration' => "Transport Charges",
                 'debit' => 0,

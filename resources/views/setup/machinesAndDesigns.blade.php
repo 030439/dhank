@@ -515,10 +515,10 @@ function createDesign(formData) {
             isValid = false;
         }
         const designImage = document.getElementById("designImage");
-        if (designImage.files.length === 0) {
-            setError(designImage, "Image is required.");
-            isValid = false;
-        }
+        // if (designImage.files.length === 0) {
+        //     setError(designImage, "Image is required.");
+        //     isValid = false;
+        // }
 
         // Submit the form if valid
         if (isValid) {

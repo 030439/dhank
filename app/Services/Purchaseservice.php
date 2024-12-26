@@ -321,8 +321,8 @@ class Purchaseservice
     
             ContactLedger::create([
                 'contact_id' => $supplier,
-                'payment_vid' => $stid,
-                'received_vid' => 0,
+                'payment_vid' => "",
+                'received_vid' => "",
                 'credit' => $grandTotal,
                 'debit' => 0,
                 'narration' => "Material Purchase",
@@ -351,8 +351,8 @@ class Purchaseservice
     
             ContactLedger::create([
                 'contact_id' => $supplier,
-                'payment_vid' => $etid,
-                'received_vid' => 0,
+                'payment_vid' => "",
+                'received_vid' => "",
                 'credit' => $tcharges,
                 'narration' => "Transport Charges",
                 'debit' => 0,

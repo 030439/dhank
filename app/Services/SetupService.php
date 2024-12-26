@@ -279,13 +279,13 @@ class SetupService
             $data['edate']=$this->request->input('edate');
             $data['total_qty']=$this->request->input('opening_qty');
             $data['avg_cost']=$this->request->input('opening_cost');
-            $data['type']='finish';
+            $data['type']='design';
+            $data['design_id']=$designsertedId;
             $data['opening_cost']=$opening_cost;
 
             $inventory=Inventory::create($data);
             $lastInsertedId = $inventory->id;
             $track=[
-                'design_id'=>$designsertedId,
                 'inv_id'=>$lastInsertedId,
                 'in'=>$this->request->input('opening_qty'),
                 'out'=>0,
