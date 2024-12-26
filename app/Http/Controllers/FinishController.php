@@ -28,7 +28,7 @@ class FinishController extends Controller
     public function getInventoryProducts(){
         return $this->productservice->fetchAllInventories();
     }
-    public function store(){
-        return $this->productservice->store();
-    }
+    
+    
+    
 }

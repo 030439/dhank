@@ -82,18 +82,18 @@ Route::middleware('auth')->group(function () {
         Route::post('design','designStore')->name('machine.store');
     });
 
-    Route::controller(FinishProductController::class)
-    ->prefix('finish-products')
-    ->group(function(){
+    // Route::controller(FinishProductController::class)
+    // ->prefix('finish-products')
+    // ->group(function(){
         
-        Route::get('list','index')->name('finish-product.index');
-        Route::get('getunits','getunits');
-        Route::post('expense-category','expCatStore')->name('expense-category');
-        Route::post('unit','unitStore')->name('unit.store');
-        Route::get('machines-and-designs','machinesAndDesigns')->name('machine.index');
-        Route::post('machine','machineStore')->name('machine.delete');
-        Route::post('design','designStore')->name('machine.store');
-    });
+    //     Route::get('list','index')->name('finish-product.index');
+    //     Route::get('getunits','getunits');
+    //     Route::post('expense-category','expCatStore')->name('expense-category');
+    //     Route::post('unit','unitStore')->name('unit.store');
+    //     Route::get('machines-and-designs','machinesAndDesigns')->name('machine.index');
+    //     Route::post('machine','machineStore')->name('machine.delete');
+    //     Route::post('design','designStore')->name('machine.store');
+    // });
 
     //inventory management
     Route::controller(InventoryController::class)

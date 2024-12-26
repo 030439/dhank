@@ -164,7 +164,7 @@
         </ul>
     </li>
     <li class="menu-item {{ request()->routeIs('finish-product.index') ? 'active' : '' }}">
-        <a href="{{ route('finish-product.index') }}" class="menu-link">
+        <a href="/finish-products/list" class="menu-link">
             <i class="menu-icon tf-icons ti ti-smart-home"></i>
             <div >Finish Product</div>
         </a>
