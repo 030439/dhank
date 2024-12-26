@@ -247,7 +247,7 @@ class SetupService
 
         try {
             // Insert the unit record and get its ID
-            $lastInsertedId = DB::table('designs')->insertGetId([
+            $designsertedId = DB::table('designs')->insertGetId([
                 'name' => $this->request->input('name'),
                 'code' => $this->request->input('code'),
                 'pid' => $this->request->input('designpro'),
@@ -268,7 +268,7 @@ class SetupService
                 'mime_type' => $image->getMimeType(),
                 'size' => $image->getSize(),
                 'collection_name' => 'images',
-                'model_id' => $lastInsertedId, // ID of the unit
+                'model_id' => $designsertedId, // ID of the unit
                 'model_type' => 'designs',       // Reference to the units table
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -285,6 +285,7 @@ class SetupService
             $inventory=Inventory::create($data);
             $lastInsertedId = $inventory->id;
             $track=[
+                'design_id'=>$designsertedId,
                 'inv_id'=>$lastInsertedId,
                 'in'=>$this->request->input('opening_qty'),
                 'out'=>0,

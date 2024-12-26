@@ -363,6 +363,7 @@ class IssueService
                 $use_material=$sheets[$index]*$machine_size;
                 $material_cost=($sheets[$index]*$machine_size)*($getPerPieceCost);
                 $design_cost=$totals[$index]*$qty[$index];
+                $final_cost=$material_cost+$design_cost;
                  $pd = [
                     'ds_id'=>$lastInsertedId,
                     'machine'=>$machines[$index],
@@ -375,7 +376,7 @@ class IssueService
                     'total_design_cost'=>$design_cost,
                     'material_cost'=>$material_cost,
                     'used_material'=>$use_material,
-                    'final_cost'=>$material_cost+$design_cost,
+                    'final_cost'=>$final_cost,
                     'created_at' => now(),
                     'updated_at' => now(),
                 ];
