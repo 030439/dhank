@@ -236,7 +236,7 @@ class Productservice
             foreach ($products as $index => $productId) {
                 $records=[];
                 $records['fpid']=$lastInsertedId;
-                $records['inv_id']=$productId[$index];
+                $records['inv_id']=$productId;
                 $records['inv_qty']=$quantities[$index];
                 $records['edate']=$this->request->input('edate');
                 FinishProductMaterials::create($records);

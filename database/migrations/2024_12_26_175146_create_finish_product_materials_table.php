@@ -26,7 +26,7 @@ return new class extends Migration
 
                 $table->foreign('fpid')
                 ->references('id')
-                ->on('finish_product_formulas')
+                ->on('inventories')
                 ->onDelete('cascade'); // Cascade delete
            
             $table->timestamps();
