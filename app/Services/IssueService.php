@@ -384,6 +384,11 @@ class IssueService
                 $issued_material->quantity-=$use_material;
                 $issued_material->amount-=$material_cost;
                 $issued_material->save();
+                //decrease inventory qty
+                $inventory_design = Inventory::where('design_id',$designs[$index]);
+                $inventory_design->avg_cost+=$final_cost;
+                $inventory_design->total_qty+=$qty[$index];
+                $inventory_design->save();
 
                 
                 // Purchase detail for deep detail of purchase

@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('inventories', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->integer('design_id')->default(0);
             $table->float('opening_qty')->default(0); // Limit precision if needed
             $table->float('total_qty')->default(0);
             $table->decimal('opening_cost', 10, 2)->default(0);
