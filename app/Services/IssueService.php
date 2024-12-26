@@ -529,12 +529,12 @@ class IssueService
             ]);
 
 
-            logAction('Purchase Created ', $lastInsertedId);
+            logAction('PurreceiveStorechase Created ', $lastInsertedId);
             DB::commit();
     
             // Success response
             return response()->json([
-                'message' => 'Purchase created successfully!',
+                'message' => 'receiveStore created successfully!',
                 'success' => true
             ]);
         } catch (\Exception $e) {

@@ -19,11 +19,11 @@ return new class extends Migration
             $table->string('invoice');
             $table->date('edate');
             $table->softDeletes();
-
-            ->references('id');
+            $table->timestamps();
+            $table->foreign('inv_id')
+            ->references('id')
             ->on('inventories')
             ->onDelete('cascade'); // Cascade delete
-            $table->timestamps();
         });
     }
 
