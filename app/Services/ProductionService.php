@@ -11,6 +11,7 @@ use App\Models\FinishProductMaterials;
 use App\Models\InventoryTrack;
 use App\Models\Transaction;
 use App\Models\Production;
+use App\Models\ProductionTrack;
 use App\Models\ProductionMaterialDetail;
 use App\Models\Contact;
 use App\Models\GeneralLedger;
@@ -164,8 +165,15 @@ class ProductionService
                 ProductionMaterialDetail::create($records);
             }
             
-            $track=['inv_id'=>$lastInsertedId,'in'=>$this->request->input('opening_qty'),'out'=>0,'total_cost'=>$opening_cost,'narrtion'=>'opening','entry_id'=>$lastInsertedId];
-            InventoryTrack::create($track);
+            $track=[
+                'production_id '=>$lastInsertedId,
+                'finish_product '=>$product,
+                'issued_qty'=>$qty,
+                'received_qty'=>0,
+                'edate'=>$edate
+            ];
+            ProductionTrack::create($track);
+            
             $transaction = Transaction::create([
                 'account_id'  => 5,
                 'debit'        => $opening_cost,
