@@ -102,8 +102,6 @@ class ProductionService
 
     
     public function storeProduction(){
-        dd($this->request);
-
         $validate = Validator::make($this->request->all(), [
             'vendor' => 'required|exists:contacts,id',
             'product' => 'required|integer|exists:inventories,id',
@@ -136,30 +134,14 @@ class ProductionService
             $products = $this->request->input('products');
             $issue = $this->request->input('issue');
             $issue_cost = $this->request->input('issue_cost');
-            // $formula['name']=$this->request->input('name');
-            // $fid=finishProductFormula::create($foruma);
+            $total=0;
+            foreach($products as $index=> $pro){
+                $cleanedCost = floatval(str_replace(',', '', $issue_cost[$index]));
+                $total += $cleanedCost;
+            }
 
-             $products = $this->request->input('products');
-             $quantities = $this->request->input('qty');
-            // $edate=date("Y-m-d");
-            // foreach ($products as $index => $productId) {
-            //     $records=[];
-            //     $records['fpid']=$fid;
-            //     $records['inv_id']=$productId[$index];
-            //     $records['inv_qty']=$quantities[$index];
-            //     $records['edate']=$edate;
-            //     FinishProductMaterials::create($records);
-            // }
-            $opening_cost=$this->request->input('opening_qty')*$this->request->input('opening_cost');
-            $data['name']=$this->request->input('name');
-            $data['opening_qty']=$this->request->input('opening_qty');
-            $data['edate']=$this->request->input('edate');
-            $data['total_qty']=$this->request->input('opening_qty');
-            $data['avg_cost']=$this->request->input('opening_cost');
-            $data['type']='finish';
-            $data['opening_cost']=$opening_cost;
 
-            $inventory=Inventory::create($data);
+            $inventory=Production::create($data);
             $lastInsertedId = $inventory->id;
             foreach ($products as $index => $productId) {
                 $records=[];
