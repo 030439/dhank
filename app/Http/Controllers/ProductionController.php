@@ -33,6 +33,6 @@ class ProductionController extends Controller
     }
 
     public function store(){
-        return $this->productionService->calculateQty();
+        return $this->productionService->storeProduction();
     }
 }
