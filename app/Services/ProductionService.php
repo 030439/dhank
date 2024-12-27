@@ -10,6 +10,8 @@ use App\Models\finishProductFormula;
 use App\Models\FinishProductMaterials;
 use App\Models\InventoryTrack;
 use App\Models\Transaction;
+use App\Models\Production;
+use App\Models\ProductionMaterialDetail;
 use App\Models\Contact;
 use App\Models\GeneralLedger;
 use Illuminate\Support\Facades\Validator;
@@ -105,7 +107,7 @@ class ProductionService
         $validate = Validator::make($this->request->all(), [
             'vendor' => 'required|exists:contacts,id',
             'product' => 'required|integer|exists:inventories,id',
-            'customer' => 'required|exists:contacts,id',
+            'customer' => 'required',
             'opening_qty' => 'required',
             'opening_cost' => 'required',
             'edate' => 'required',
@@ -132,24 +134,34 @@ class ProductionService
             $cost = $this->request->input('opening_cost');
             $edate = $this->request->input('edate');
             $products = $this->request->input('products');
-            $issue = $this->request->input('issue');
+            $issue_qty = $this->request->input('issue');
+            $req_qty = $this->request->input('req');
             $issue_cost = $this->request->input('issue_cost');
             $total=0;
             foreach($products as $index=> $pro){
                 $cleanedCost = floatval(str_replace(',', '', $issue_cost[$index]));
                 $total += $cleanedCost;
             }
-
-
-            $inventory=Production::create($data);
-            $lastInsertedId = $inventory->id;
+            $data = [
+                'karigar'=>$vendor,
+                'finish_product'=>$product,
+                'qty'=>$qty,
+                'ref'=>$customer,
+                'receive'=>0,
+                'edate'=>$edate,
+            ];
+            $production=Production::create($data);
+            
+            $lastInsertedId = $production->id;
             foreach ($products as $index => $productId) {
                 $records=[];
-                $records['fpid']=$lastInsertedId;
+                $records['production_id ']=$lastInsertedId;
                 $records['inv_id']=$productId;
-                $records['inv_qty']=$quantities[$index];
-                $records['edate']=$this->request->input('edate');
-                FinishProductMaterials::create($records);
+                $records['req_qty']=$req_qty[$index];
+                $records['iss_qty']=$issue_qty[$index];
+                $records['rem_qty']=$req_qty[$index]-$issue_qty[$index];
+
+                ProductionMaterialDetail::create($records);
             }
             $track=['inv_id'=>$lastInsertedId,'in'=>$this->request->input('opening_qty'),'out'=>0,'total_cost'=>$opening_cost,'narrtion'=>'opening','entry_id'=>$lastInsertedId];
             InventoryTrack::create($track);
@@ -243,6 +255,7 @@ class ProductionService
             $html.="</td>";
 
             $html.="<td>";
+            $html.="<input type='hidden' name='req[]' value='".$req."'>";
             $html.=$req;
             $html.="</td>";
 
