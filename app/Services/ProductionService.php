@@ -163,6 +163,7 @@ class ProductionService
 
                 ProductionMaterialDetail::create($records);
             }
+            
             $track=['inv_id'=>$lastInsertedId,'in'=>$this->request->input('opening_qty'),'out'=>0,'total_cost'=>$opening_cost,'narrtion'=>'opening','entry_id'=>$lastInsertedId];
             InventoryTrack::create($track);
             $transaction = Transaction::create([
