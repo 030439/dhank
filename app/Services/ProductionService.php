@@ -154,19 +154,34 @@ class ProductionService
             $production=Production::create($data);
             
             $lastInsertedId = $production->id;
+
             foreach ($products as $index => $productId) {
                 $records=[];
-                $records['production_id ']=$lastInsertedId;
+                $records['production_id']=$lastInsertedId;
                 $records['inv_id']=$productId;
                 $records['req_qty']=$req_qty[$index];
                 $records['iss_qty']=$issue_qty[$index];
                 $records['rem_qty']=$req_qty[$index]-$issue_qty[$index];
 
                 ProductionMaterialDetail::create($records);
+
+                
+
+                $item = Inventory::where('id',$productId)->first();
+                $name = [
+                    'name' => $item->name,
+                    'total_qty' => $item->total_qty,
+                    'avg_cost' => $item->avg_cost,
+                    'unit'=>$item->unit_id
+                ];
+                $unit_conversion = DB::table('units')->select('id', 'conversion')->where('id',$name['unit'])->first();
+                $deduct_qty=$issue_qty[$index]/$unit_conversion;
+                $item->total_qty -= $deduct_qty;
+                $item->save();
             }
-            
+
             $track=[
-                'production_id '=>$lastInsertedId,
+                'production_id'=>$lastInsertedId,
                 'finish_product '=>$product,
                 'issued_qty'=>$qty,
                 'received_qty'=>0,
@@ -174,6 +189,10 @@ class ProductionService
             ];
             ProductionTrack::create($track);
             
+
+            
+
+
             $transaction = Transaction::create([
                 'account_id'  => 5,
                 'debit'        => $opening_cost,
@@ -193,7 +212,7 @@ class ProductionService
             ];
              GeneralLedger::create($leger);
             
-            logAction('Inverntory Created ', $lastInsertedId);
+            logAction('Production Created ', $lastInsertedId);
             DB::commit();
             // Success response
             return response()->json([
