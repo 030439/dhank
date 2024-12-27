@@ -45,7 +45,7 @@ Route::middleware(['auth:sanctum','access'])->group(function () {
     ->group(function(){
         Route::post('getFormData','getFormData')->name('production.create');
         Route::post('store','store')->name('production.create');
-        Route::post('delete','destroy')->name('production.delete');
+        Route::post('calculateQty','calculateQty')->name('production.create');
     });
     Route::controller(IssueController::class)
     ->prefix('issue')

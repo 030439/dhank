@@ -23,14 +23,14 @@
                 </div>
                 <div class="col-md-3">
                     <label class="form-label" for="name"> Vendor/Karigar</label>
-                    <select id="vendors" name="products[]" title="0" class="select2 form-select form-select-lg select2-hidden-accessible" data-style="btn-default" data-live-search="true" tabindex="null">
+                    <select id="vendors" name="vendor" title="0" class="select2 form-select form-select-lg select2-hidden-accessible" data-style="btn-default" data-live-search="true" tabindex="null">
                         <option selected >Select</option>
                     
                     </select>
                 </div>
                 <div class="col-md-3">
                     <label class="form-label" for="products"> Product</label>
-                    <select id="products" name="products[]" title="0" class="select2 form-select form-select-lg select2-hidden-accessible" data-style="btn-default" data-live-search="true" tabindex="null">
+                    <select id="products" name="product" title="0" class="select2 form-select form-select-lg select2-hidden-accessible" data-style="btn-default" data-live-search="true" tabindex="null">
                         <option selected >Select</option>
                     
                     </select>
@@ -45,7 +45,7 @@
                 </div>
                 <div class="col-md-3">
                     <label class="form-label" for="name"> Customer Reference</label>
-                    <select id="customers" name="products[]" title="0" class="select2 form-select form-select-lg select2-hidden-accessible" data-style="btn-default" data-live-search="true" tabindex="null">
+                    <select id="customers" name="customer" title="0" class="select2 form-select form-select-lg select2-hidden-accessible" data-style="btn-default" data-live-search="true" tabindex="null">
                         <option selected >Select</option>
                       
                     </select>
@@ -58,6 +58,26 @@
                 <button type="submit" id="add-btn" name="submitButton" class="btn btn-primary">Calculate</button>
               </div>
                </div>
+               <div class="card">
+                    <h5 class="card-header">Table Basic</h5>
+                    <div class="table-responsive text-nowrap">
+                        <table class="table">
+                        <thead>
+                            <tr>
+                            <th>Material</th>
+                            <th>Required Qty</th>
+                            <th>Available Qty</th>
+                            <th>Issue Qty</th>
+                            <th>Cost Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody class="table-border-bottom-0" id="result">
+
+                        </tbody>
+                        </table>
+                    </div>
+                </div>
+              
             </form>
           </div>
         </div>
@@ -169,81 +189,78 @@
           
 
             const formButton = document.getElementById("add-btn");
-
             formButton.addEventListener("click", function () {
-                confirmForm();
+                calculateQty();
             });
-            function confirmForm(event) {
-                // Show loading dialog for 1 second before submitting the form
-                Swal.fire({
-                    title: "Processing...",
-                    text: "Please wait",
-                    icon: "info",
-                    showConfirmButton: false,
-                    allowOutsideClick: false,
-                    allowEscapeKey: false,
-                    willOpen: () => {
-                        Swal.showLoading(); // Show the loading spinner
-                    },
-                });
+            function calculateQty(event) {
+    // Show loading dialog for 1 second before submitting the form
+    Swal.fire({
+        title: "Processing...",
+        text: "Please wait",
+        icon: "info",
+        showConfirmButton: false,
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        willOpen: () => {
+            Swal.showLoading(); // Show the loading spinner
+        },
+    });
 
-                // Wait for 1 second before submitting the form
-                setTimeout(function () {
-                    // Create a new FormData object from the form
-                    const formData = new FormData(document.getElementById("bankform"));
+    // Wait for 1 second before submitting the form
+    setTimeout(function () {
+        // Create a new FormData object from the form
+        const formData = new FormData(document.getElementById("bankform"));
 
-                    fetch("/finish-products/store", {
-                        method: "POST",
-                        body: formData,
-                        headers: {
-                            "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
-                        },
-                    })
-                    .then(response => {
-                        if (!response.ok) {
-                            Swal.close(); // Close the loading dialog
-                        
-                            Swal.fire({
-                                icon: 'error',
-                                text: response,
-                            });
-                        }
-                        return response.json(); // Assuming JSON response
-                    })
-                    .then(data => {
-                        Swal.close(); // Close the loading dialog
-                        
-                        if (data.success) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Success!',
-                                text: data.message,
-                                showConfirmButton: false,
-                                timer: 2000
-                            });
+        fetch("/api/production/calculateQty", {
+            method: "POST",
+            body: formData,
+            headers: {
+                "X-CSRF-TOKEN": csrfToken, // Add CSRF token to request headers
+            },
+        })
+        .then(response => {
+            if (!response.ok) {
+                // If the response is not OK, close the loading and show error
+                Swal.close(); // Close the loading dialog
 
-                            // Redirect after success
-                            setTimeout(function() {
-                                window.location.href = "/finish-products/list";
-                            }, 2000); 
-                        } else {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Error',
-                                text: data.message,
-                            });
-                        }
-                    })
-                    .catch(error => {
-                        Swal.close(); // Close the loading dialog
-                        
-                        Swal.fire({
-                            icon: 'error',
-                            text: error,
-                        });
+                return response.json().then(data => {
+                    Swal.fire({
+                        icon: 'error',
+                        text: data.message || 'An error occurred', // Provide an error message
                     });
-                }, 1000); // Delay of 1 second (1000 milliseconds)
+                });
             }
+
+            // Parse JSON response if OK
+            return response.json();
+        })
+        .then(data => {
+            Swal.close(); // Close the loading dialog
+
+            if (data.success) {
+                // Update the result if the calculation is successful
+                $("#result").html(data.html_);
+              
+            } else {
+                // Show error message if success is false
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: data.message || 'An error occurred',
+                });
+            }
+        })
+        .catch(error => {
+            Swal.close(); // Close the loading dialog
+
+            Swal.fire({
+                icon: 'error',
+                text: error.message || 'An unexpected error occurred',
+            });
+        });
+    }, 1000); // Delay of 1 second (1000 milliseconds)
+}
+
         </script>
         <script>
             document.addEventListener('DOMContentLoaded', () => {

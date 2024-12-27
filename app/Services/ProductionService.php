@@ -198,18 +198,69 @@ class ProductionService
 
     }
 
-    public function getFinishProdcuts()
-    {
-        return \DB::select('SELECT `id`, `name` FROM `inventories` where `type`="finish"');
-    }
+    public function calculateQty(){
+        $product = $this->request->input('product');
+        $qty = $this->request->input('opening_qty');
 
-    public function getKarigar()
-    {
-        return Contact::where('type',3)->get();
-    }
-    public function getCustomers()
-    {
-        return Contact::where('type',4)->get();
+        $products=FinishProductMaterials::where('fpid',$product)->get();
+        $total_qty=0;
+        $total_cost=0;
+        $html="";
+        foreach ($products as $index => $productId) {
+            $product = Inventory::where('id', $productId->inv_id)->first();
+            $name = [
+                'name' => $product->name,
+                'total_qty' => $product->total_qty,
+                'avg_cost' => $product->avg_cost,
+                'unit'=>$product->unit_id
+            ];
+            $unit_conversion = DB::table('units')->select('id', 'conversion')->where('id',$name['unit'])->first();
+            $req=$productId->inv_qty*$qty;
+
+            $available=$name['total_qty']*$unit_conversion->conversion;
+            if($req<=$available){
+                $issue=$req;
+            }else{
+                $issue=$available;
+            }
+
+            $per_cost= $name['avg_cost']/$unit_conversion->conversion*$issue;
+          
+            $perunitCost=$per_cost/$req;
+
+            $html.="<tr>";
+            $html.="<td>";
+            $html.=$name['name'];
+            $html.="</td>";
+
+            $html.="<td>";
+            $html.=$req;
+            $html.="</td>";
+
+            $html.="<td>";
+            $html.=$available;
+            $html.="</td>";
+
+            $html.="<td><input class='runtimeCheckValue' id='".$index."' title='".$perunitCost."' type='text' name='issue[]' value='".$issue."'></td>";
+            $html.="</td>";
+
+            $html.="<td>";
+            $html.=number_format($per_cost,2);
+            $html.="</td>";
+
+            $html.="</tr>";
+            
+        //    print_r($name);
+
+            // $product = Inventory::find($productId);
+            // $total_qty+=$quantities[$index];
+            // $total_cost+=$quantities[$index]*$product->avg_cost;
+        }
+        return response()->json([
+            'success' => true,
+            'html_' => $html,
+           
+        ]);
     }
 
      public function getFormData(){
