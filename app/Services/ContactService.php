@@ -154,7 +154,7 @@ class ContactService
         DB::beginTransaction();
     
         try {
-            $newAccount=Contact::create([
+            $lastInsertedId=Contact::create([
                 'type' => $this->request->input('type'),
                 'name' =>  $this->request->input('name'),
                 'phone' =>  $this->request->input('phone'),
@@ -165,7 +165,7 @@ class ContactService
                 'created_at' => now(),  // Add the current timestamp
                 'updated_at' => now(),
             ]);
-            $lastInsertedId = $newAccount->id;
+            // $lastInsertedId = $newAccount->id;
             logAction('Contact Created ', $lastInsertedId);
             DB::commit();
             
@@ -206,11 +206,11 @@ class ContactService
         try {
     
     
-            $newAccount=ContactType::create([
+            $lastInsertedId=ContactType::create([
                 'name' => $this->request->input('name'),
                 'chart_of_account_id' => $this->request->input('chart_of_account_id'),
             ]);
-            $lastInsertedId = $newAccount->id;
+            // $lastInsertedId = $newAccount->id;
             logAction('Contact Type  Created ', $lastInsertedId);
             DB::commit();
             // Success response

@@ -116,7 +116,7 @@ class InventoryService
                 'message' => "\n" . $errorMessages
             ], 422); // Unprocessable Entity
         }
-        $opening_cost=$this->request->input('opening_qty')*$this->request->input('opening_cost');
+        $opening_cost=$this->request->input('opening_cost');
         $data=$this->request->all();
         $data['total_qty']=$this->request->input('opening_qty');
         $data['avg_cost']=$this->request->input('opening_cost');
@@ -125,9 +125,14 @@ class InventoryService
         DB::beginTransaction();
     
         try {
-           $inventory=Inventory::create($data);
-            $lastInsertedId = $inventory->id;
-            $track=['inv_id'=>$lastInsertedId,'in'=>$this->request->input('opening_qty'),'out'=>0,'total_cost'=>$opening_cost,'narrtion'=>'opening','entry_id'=>$lastInsertedId];
+           $lastInsertedId=Inventory::create($data);
+
+            $track=['inv_id'=>$lastInsertedId,'in'=>
+                    $this->request->input('opening_qty'),
+                    'out'=>0,'total_cost'=>$opening_cost,
+                    'narrtion'=>'opening',
+                    'entry_id'=>$lastInsertedId
+                ];
             InventoryTrack::create($track);
             $transaction = Transaction::create([
                 'account_id'  => 4,
@@ -138,10 +143,9 @@ class InventoryService
                 'entry_id'=>$lastInsertedId,
                 'tdate'=>$this->request->input('edate')
             ]);
-            $tid=$transaction->id;
             $leger=[
                 'account_id'=>4,
-                'transaction_id'=>$tid,
+                'transaction_id'=>$transaction,
                 'debit'        => $opening_cost,
                 'credit'       =>0,
                 'tdate'=>$this->request->input('edate')

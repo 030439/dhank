@@ -204,8 +204,8 @@ class IssueService
             $itemData->avg_cost-=round($prov_val * $quantity, 2);//plus amount into total amount
             $itemData->total_qty-=$quantity; //plus quantity into total quantity
             $itemData->save();
-            $issuemkv = IssueMaterialKv::create($data); 
-            $last_issue_id=$issuemkv->id;           
+            $last_issue_id = IssueMaterialKv::create($data); 
+            // $last_issue_id=$issuemkv->id;           
                     $inventory = Inventory::find($item);
 
                     if ($inventory) {
@@ -241,11 +241,11 @@ class IssueService
                 'entry_id' => $last_issue_id,
                 'tdate' => $idate,
             ]);
-            $tid = $transaction->id;
+            // $tid = $transaction->id;
             GeneralLedger::create([
                 'account_id' => $coa,
                 'contact_id' => $kv,
-                'transaction_id' => $tid,
+                'transaction_id' => $transaction,
                 'debit' => $amount,
                 'credit' => 0,
                 'tdate' => $idate,
@@ -264,10 +264,10 @@ class IssueService
                 'tdate' => $idate,
             ]);
         
-            $stid = $stransaction->id;
+            // $stid = $stransaction->id;
             GeneralLedger::create([
                 'account_id' => 4,
-                'transaction_id' => $stid,
+                'transaction_id' => $stransaction,
                 'debit' => 0,
                 'credit' => $amount,
                 'tdate' => $idate,
@@ -351,8 +351,8 @@ class IssueService
             ];
          
             // First general detail for purchase goes in the purchases table
-            $design_receive = DesignReceive::create($data);
-            $lastInsertedId = $design_receive->id;
+            $lastInsertedId = DesignReceive::create($data);
+            // $lastInsertedId = $design_receive->id;
     
             foreach($totals as $index => $item){
                 $machine_size=$this->getMachineSize($machines[$index]);
@@ -423,11 +423,11 @@ class IssueService
                 'tdate' => $cdate,
             ]);
     
-            $cid = $cransaction->id;
+            // $cid = $cransaction->id;
             GeneralLedger::create([
                 'account_id' => 8,
                 'contact_id' => $vendor,
-                'transaction_id' => $cid,
+                'transaction_id' => $cransaction,
                 'debit' => 0,
                 'credit' => $material_cost,
                 'tdate' => $cdate,
@@ -445,10 +445,10 @@ class IssueService
                 'tdate' => $cdate,
             ]);
     
-            $dtid = $dtransaction->id;
+            // $dtid = $dtransaction->id;
             GeneralLedger::create([
                 'account_id' => 3,
-                'transaction_id' => $dtid,
+                'transaction_id' => $dtransaction,
                 'debit' => $design_cost,
                 'credit' => 0,
                 'tdate' => $cdate,
@@ -476,10 +476,10 @@ class IssueService
                 'tdate' => $cdate,
             ]);
     
-            $etid = $etransaction->id;
+            // $etid = $etransaction->id;
             GeneralLedger::create([
                 'account_id' => 5,
-                'transaction_id' => $etid,
+                'transaction_id' => $etransaction,
                 'credit' => $tcharges,
                 'debit' => 0,
                 'tdate' => $cdate,
@@ -512,7 +512,7 @@ class IssueService
             $e_tid = $etransaction->id;
             GeneralLedger::create([
                 'account_id' => 5,
-                'transaction_id' => $e_tid,
+                'transaction_id' => $etransaction,
                 'debit' => $tcharges,
                 'credit' => 0,
                 'tdate' => $cdate,

@@ -164,7 +164,7 @@ class ChartsOfAccountService
             $newCode = $parentCode  ? "$parentCode-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT)
                                     : "$prefix-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT);
     
-            $newAccount=ChartsOfAccount::create([
+            $lastInsertedId=ChartsOfAccount::create([
                 'account_name' => $validator['account_name'],
                 'account_code' => $newCode,
                 'account_type' => $validator['account_type'],
@@ -172,7 +172,7 @@ class ChartsOfAccountService
                 'opening_balance_type' => $validator['opening_balance_type'],
                 'opening_balance' => $validator['opening_balance'],
             ]);
-            $lastInsertedId = $newAccount->id;
+            // $lastInsertedId = $newAccount->id;
             logAction('Chart of acccount Created ', $lastInsertedId);
             DB::commit();
             
@@ -213,11 +213,11 @@ class ChartsOfAccountService
         try {
     
     
-            $newAccount=ContactType::create([
+            $lastInsertedId=ContactType::create([
                 'name' => $this->request->input('name'),
                 'chart_of_account_id' => $this->request->input('chart_of_account_id'),
             ]);
-            $lastInsertedId = $newAccount->id;
+            // $lastInsertedId = $newAccount->id;
             logAction('Contact Type  Created ', $lastInsertedId);
             DB::commit();
             // Success response

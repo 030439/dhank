@@ -272,7 +272,7 @@ class ProductionService
                 $issue=$available;
             }
 
-            $per_cost= $name['avg_cost']/$unit_conversion->conversion*$issue;
+            $per_cost= (($name['avg_cost']/$name['total_qty'])/$unit_conversion->conversion)*$issue;
           
             $perunitCost=$per_cost/$req;
 

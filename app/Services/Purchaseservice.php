@@ -222,8 +222,8 @@ class Purchaseservice
             ];
     
             // First general detail for purchase goes in the purchases table
-            $inventory = Purchase::create($data);
-            $lastInsertedId = $inventory->id;
+            $lastInsertedId = Purchase::create($data);
+            // $lastInsertedId = $inventory->id;
     
             foreach($products as $index => $item){
                 $pd = [
@@ -293,7 +293,7 @@ class Purchaseservice
             GeneralLedger::create([
                 'account_id' => 2,
                 'contact_id' => $supplier,
-                'transaction_id' => $tid,
+                'transaction_id' => $transaction,
                 'debit' => $grandTotal,
                 'credit' => 0,
                 'tdate' => $cdate,
@@ -313,7 +313,7 @@ class Purchaseservice
             $stid = $stransaction->id;
             GeneralLedger::create([
                 'account_id' => 5,
-                'transaction_id' => $stid,
+                'transaction_id' => $stransaction,
                 'debit' => $grandTotal,
                 'credit' => 0,
                 'tdate' => $cdate,
@@ -343,7 +343,7 @@ class Purchaseservice
             $etid = $etransaction->id;
             GeneralLedger::create([
                 'account_id' => 5,
-                'transaction_id' => $etid,
+                'transaction_id' => $etransaction,
                 'credit' => $tcharges,
                 'debit' => 0,
                 'tdate' => $cdate,
@@ -376,7 +376,7 @@ class Purchaseservice
             $e_tid = $etransaction->id;
             GeneralLedger::create([
                 'account_id' => 5,
-                'transaction_id' => $e_tid,
+                'transaction_id' => $etransaction,
                 'debit' => $tcharges,
                 'credit' => 0,
                 'tdate' => $cdate,

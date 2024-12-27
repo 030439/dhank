@@ -140,8 +140,8 @@ class Designservice
             $data['type']='design';
             $data['opening_cost']=$opening_cost;
 
-            $inventory=Inventory::create($data);
-            $lastInsertedId = $inventory->id;
+            $lastInsertedId=Inventory::create($data);
+            // $lastInsertedId = $inventory->id;
             $track=['inv_id'=>$lastInsertedId,'in'=>$this->request->input('opening_qty'),'out'=>0,'total_cost'=>$opening_cost,'narrtion'=>'opening','entry_id'=>$lastInsertedId];
             InventoryTrack::create($track);
             $transaction = Transaction::create([
@@ -153,10 +153,10 @@ class Designservice
                 'entry_id'=>$lastInsertedId,
                 'tdate'=>$this->request->input('edate')
             ]);
-            $tid=$transaction->id;
+            // $tid=$transaction->id;
             $leger=[
                 'account_id'=>5,
-                'transaction_id'=>$tid,
+                'transaction_id'=>$transaction,
                 'debit'        => $opening_cost,
                 'credit'       =>0,
                 'tdate'=>$this->request->input('edate')
