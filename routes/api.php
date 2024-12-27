@@ -6,6 +6,7 @@ use App\Http\Controllers\UsersController;
 use App\Http\Controllers\RolePermissionController;
 use App\Http\Controllers\ChartOfAccount;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\IssueController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 
@@ -38,6 +39,14 @@ Route::middleware(['auth:sanctum','access'])->group(function () {
         Route::post('type/store','TypeStore')->name('contactsType.create');
     });
 
+    
+    Route::controller(ProductionController::class)
+    ->prefix('production')
+    ->group(function(){
+        Route::post('getFormData','getFormData')->name('production.create');
+        Route::post('store','store')->name('production.create');
+        Route::post('delete','destroy')->name('production.delete');
+    });
     Route::controller(IssueController::class)
     ->prefix('issue')
     ->group(function(){

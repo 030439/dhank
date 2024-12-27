@@ -207,6 +207,47 @@ class ProductionService
     {
         return Contact::where('type',3)->get();
     }
+    public function getCustomers()
+    {
+        return Contact::where('type',4)->get();
+    }
+
+     public function getFormData(){
+
+        $products = Inventory::where('type','finish')->get();
+
+        $products_=$products->map(function ($product) {
+            return [
+                'value' => $product->id, // assuming 'id' is a unique identifier
+                'label' => $product->name// assuming 'name' holds the display name
+            ];
+        });
+
+
+        $vendors =  Contact::where('type',3)->get();
+        
+        $vendors_=$vendors->map(function ($vendor) {
+            return [
+                'value' => $vendor->id, // assuming 'id' is a unique identifier
+                'label' => $vendor->name // assuming 'name' holds the display name
+            ];
+        });
+        $customers =  Contact::where('type',3)->get();
+        
+        $customers_=$customers->map(function ($customer) {
+            return [
+                'value' => $customer->id, // assuming 'id' is a unique identifier
+                'label' => $customer->name // assuming 'name' holds the display name
+            ];
+        });
+
+        return response()->json([
+            'success' => true,
+            'products' => $products_,
+            'vendors' => $vendors_,
+            'customers' => $customers_,
+        ]);
+    }
 
 
 

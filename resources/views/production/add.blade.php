@@ -23,24 +23,16 @@
                 </div>
                 <div class="col-md-3">
                     <label class="form-label" for="name"> Vendor/Karigar</label>
-                    <select id="raw_material_id-0" name="products[]" title="0" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                    <select id="vendors" name="products[]" title="0" class="select2 form-select form-select-lg select2-hidden-accessible" data-style="btn-default" data-live-search="true" tabindex="null">
                         <option selected >Select</option>
-                        @if($vendors)
-                        @foreach($vendors as $vendor)
-                        <option value="{{$vendor->id}}" >{{$vendor->name}}</option>
-                        @endforeach
-                        @endif
+                    
                     </select>
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label" for="name"> Product</label>
-                    <select id="raw_material_id-0" name="products[]" title="0" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                    <label class="form-label" for="products"> Product</label>
+                    <select id="products" name="products[]" title="0" class="select2 form-select form-select-lg select2-hidden-accessible" data-style="btn-default" data-live-search="true" tabindex="null">
                         <option selected >Select</option>
-                        @if($inventory)
-                        @foreach($inventory as $product)
-                        <option value="{{$product->id}}" >{{$product->name}}</option>
-                        @endforeach
-                        @endif
+                    
                     </select>
                 </div>
                 <div class="col-md-3">
@@ -53,47 +45,19 @@
                 </div>
                 <div class="col-md-3">
                     <label class="form-label" for="name"> Customer Reference</label>
-                    <select id="raw_material_id-0" name="products[]" title="0" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                    <select id="customers" name="products[]" title="0" class="select2 form-select form-select-lg select2-hidden-accessible" data-style="btn-default" data-live-search="true" tabindex="null">
                         <option selected >Select</option>
-                        @if($customers)
-                        @foreach($customers as $customer)
-                        <option value="{{$customer->id}}" >{{$customer->name}}</option>
-                        @endforeach
-                        @endif
+                      
                     </select>
                 </div>
                 <div class="col-md-3">
                         <label class="form-label" for="alignment-birthdate"> Date</label>
                         <input type="date" id="alignment-birthdate" class="form-control" name="edate" placeholder="YYYY-MM-DD">
                 </div>
-               </div>
-                
-                <div class="col-12 row" id="directory">
-                    <div class="col-md-4">
-                        <label for="raw_material_id-0" class="form-label">Raw Product/Inventory </label>
-                        <div class="dropdown bootstrap-select w-100 dropup">
-                            <select id="raw_material_id-0" name="products[]" title="0" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
-                                <option selected >Select</option>
-                                @if($inventory)
-                                @foreach($inventory as $product)
-                                <option value="{{$product->id}}" >{{$product->name}}</option>
-                                @endforeach
-                                @endif
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label" for="opening-cost">Quantity</label>
-                        <input type="text" id="opening-cost" class="form-control" placeholder="000000" name="qty[]" />
-                    </div>
-                    <div class="col-md-2">
-                        <p class="plus-custom btn btn-info mt-6 mcustom"><i class="fa fa-plus"></i></p>
-                    </div>
-                </div>
-                
-                <div class="col-12">
-                <button type="submit" id="add-btn" name="submitButton" class="btn btn-primary">Submit</button>
+                <div class="col-3 mt-5">
+                <button type="submit" id="add-btn" name="submitButton" class="btn btn-primary">Calculate</button>
               </div>
+               </div>
             </form>
           </div>
         </div>
@@ -127,6 +91,11 @@
         <script src="../../assets/js/forms-typeahead.js"></script>
         <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
         <script>
+             
+             $(document).ready(function(){ 
+            // Initialize select2
+
+            });
              const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
             $(document).ready(function(){ 
            
@@ -142,6 +111,37 @@
                 });
                 $("#"+selectId).select2();
             }
+
+            function getFormData() {
+                $.ajax({
+                    method: "POST",
+                    url: "/api/production/getFormData",
+                    headers: {
+                        "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
+                    },
+                    success: function(data) {
+                        if (data.success) {
+                            console.log(data);
+                            populateDropdown('vendors', data.vendors);
+                            populateDropdown('products', data.products);
+                            populateDropdown('customers', data.customers);
+
+                        } else {
+                            showToast("Error: " + data.message, "danger");
+                        }
+                    },
+                    error: function(jqXHR) {
+                        const errorResponse = jqXHR.responseJSON;
+                        if (errorResponse && errorResponse.error) {
+                            showToast("Error: " + errorResponse.message, "danger");
+                        } else {
+                            showToast("Failed to load scheme details.", "danger");
+                        }
+                    }
+                });
+            }
+            
+            getFormData();
             function parentAccount(id) {
                 $.ajax({
                     method: "POST",

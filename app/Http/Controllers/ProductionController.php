@@ -19,12 +19,15 @@ class ProductionController extends Controller
     }
     public function create()
     {
-        $inventory = $this->productionService->getFinishProdcuts();
-        $vendors = $this->productionService->getKarigar();
-        $customers = $this->productionService->getCustomers();
-        return view('production.add', compact('inventory','vendors','customers'));
+        // $inventory = $this->productionService->getFinishProdcuts();
+        // $vendors =[];// $this->productionService->getKarigar();
+        // $customers = $this->productionService->getCustomers();
+        return view('production.add');
     }
     public function listing(){
         return $this->productionService->listing();
+    }
+    public function getFormData(){
+        return $this->productionService->getFormData();
     }
 }
