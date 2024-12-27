@@ -256,11 +256,6 @@
         </script>
         
         <script>
-            const finalSubmit = document.getElementById("final-submit");
-
-            finalSubmit.addEventListener("click", function () {
-                confirmForm();
-            });
             function confirmForm(event) {
                 // Show loading dialog for 1 second before submitting the form
                 Swal.fire({
@@ -332,6 +327,12 @@
                     });
                 }, 1000); // Delay of 1 second (1000 milliseconds)
             }
+
+            $(document).on("click", "#final-submit", function () {
+                    confirmForm();
+                });
+         
+
         </script>
 
     @endsection 

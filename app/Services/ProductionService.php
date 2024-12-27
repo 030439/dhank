@@ -101,15 +101,17 @@ class ProductionService
     }
 
     
-    public function store(){
+    public function storeProduction(){
+        dd($this->request);
 
         $validate = Validator::make($this->request->all(), [
-            'name' => 'required|unique:finish_product_formulas,name',
-            'products*' => 'required|integer|exists:inventories,id',
-            'qty.*' => 'required|integer',
+            'vendor' => 'required|exists:contacts,id',
+            'product' => 'required|integer|exists:inventories,id',
+            'customer' => 'required|exists:contacts,id',
             'opening_qty' => 'required',
             'opening_cost' => 'required',
-            'edate' => 'required'
+            'edate' => 'required',
+            'products*' => 'required|integer|exists:inventories,id',
         ]);
 
         if ($validate->fails()) {
@@ -125,6 +127,15 @@ class ProductionService
         DB::beginTransaction();
     
         try {
+            $vendor = $this->request->input('vendor');
+            $customer = $this->request->input('customer');
+            $product = $this->request->input('product');
+            $qty = $this->request->input('opening_qty');
+            $cost = $this->request->input('opening_cost');
+            $edate = $this->request->input('edate');
+            $products = $this->request->input('products');
+            $issue = $this->request->input('issue');
+            $issue_cost = $this->request->input('issue_cost');
             // $formula['name']=$this->request->input('name');
             // $fid=finishProductFormula::create($foruma);
 
@@ -199,6 +210,20 @@ class ProductionService
     }
 
     public function calculateQty(){
+        $validate = Validator::make($this->request->all(), [
+            'product' => 'required|integer|exists:inventories,id',
+            'opening_qty' => 'required',
+        ]);
+
+        if ($validate->fails()) {
+            // Format the error messages as a single string with line breaks
+            $errorMessages = implode("\n", $validate->errors()->all());
+        
+            return response()->json([
+                'success' => false,
+                'message' => "\n" . $errorMessages
+            ], 422); // Unprocessable Entity
+        }
         $product = $this->request->input('product');
         $qty = $this->request->input('opening_qty');
 
@@ -248,7 +273,7 @@ class ProductionService
 
            
 
-            $html.="<td><input class='total' disabled style='width:100px' readonly type='text' name='issue_cost[]' value='".number_format($per_cost,2)."'></td>";
+            $html.="<td><input class='total'  style='width:100px' readonly type='text' name='issue_cost[]' value='".number_format($per_cost,2)."'></td>";
             $html.="</td>";
 
             $html.="</tr>";
