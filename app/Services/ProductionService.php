@@ -206,6 +206,7 @@ class ProductionService
         $total_qty=0;
         $total_cost=0;
         $html="";
+        $totalCost=0;
         foreach ($products as $index => $productId) {
             $product = Inventory::where('id', $productId->inv_id)->first();
             $name = [
@@ -241,11 +242,12 @@ class ProductionService
             $html.=$available;
             $html.="</td>";
 
-            $html.="<td><input class='runtimeCheckValue' id='".$index."' title='".$perunitCost."' type='text' name='issue[]' value='".$issue."'></td>";
+            $html.="<td><input class='runtimeCheckValue' style='width:100px' id='".$index."' title='".$perunitCost."' type='text' name='issue[]' value='".$issue."'></td>";
             $html.="</td>";
 
-            $html.="<td>";
-            $html.=number_format($per_cost,2);
+           
+
+            $html.="<td><input class='total' disabled style='width:100px' readonly type='text' name='issue[]' value='".number_format($per_cost,2)."'></td>";
             $html.="</td>";
 
             $html.="</tr>";
@@ -255,7 +257,17 @@ class ProductionService
             // $product = Inventory::find($productId);
             // $total_qty+=$quantities[$index];
             // $total_cost+=$quantities[$index]*$product->avg_cost;
+            $totalCost+=$per_cost;
         }
+
+        $html.='<tr>
+        <th class="rounded-start-bottom">Total Cost Price</th>
+        <th id="grand-total">'.number_format($totalCost,2).'</th>
+        <th></th>
+        <th>Per Piece Cost </th>
+         <th id="per-piece">'.number_format($totalCost/$qty,2).'</th>
+        </tr>';
+
         return response()->json([
             'success' => true,
             'html_' => $html,
