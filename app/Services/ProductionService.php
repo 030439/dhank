@@ -231,6 +231,7 @@ class ProductionService
 
             $html.="<tr>";
             $html.="<td>";
+            $html.="<input type='hidden' name='products[]' value='".$productId->inv_id."'>";
             $html.=$name['name'];
             $html.="</td>";
 
@@ -247,7 +248,7 @@ class ProductionService
 
            
 
-            $html.="<td><input class='total' disabled style='width:100px' readonly type='text' name='issue[]' value='".number_format($per_cost,2)."'></td>";
+            $html.="<td><input class='total' disabled style='width:100px' readonly type='text' name='issue_cost[]' value='".number_format($per_cost,2)."'></td>";
             $html.="</td>";
 
             $html.="</tr>";
@@ -267,6 +268,7 @@ class ProductionService
         <th>Per Piece Cost </th>
          <th id="per-piece">'.number_format($totalCost/$qty,2).'</th>
         </tr>';
+        $html.='<tr><td></td><td></td><td></td><td></td><td><button class="btn btn-primary" id="final-submit">Submit</button></td></tr>';
 
         return response()->json([
             'success' => true,
