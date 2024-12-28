@@ -169,6 +169,7 @@ class ProductionService
             if($chck_if_product_issued){
                 // $rec_amount=($chck_if_product_issued->amount/$chck_if_product_issued->qty)* $chck_if_product_issued->receive;
                 $chck_if_product_issued->qty += $qty;
+                $chck_if_product_issued->labour_charges = $cost;
                 $chck_if_product_issued->amount += $total;
                 // $chck_if_product_issued->amount += $rec_amount;
                 $chck_if_product_issued->save();
@@ -177,10 +178,10 @@ class ProductionService
             }else{
 
                 $data = [
-
                     'karigar'=>$vendor,
                     'finish_product'=>$product,
                     'qty'=>$qty,
+                    'labour_charges'=>$cost,
                     'amount'=>$amount,
                     'ref'=>$customer,
                     'receive'=>0,
