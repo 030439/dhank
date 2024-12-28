@@ -21,9 +21,18 @@ class ProductionController extends Controller
     {
         return view('production.add');
     }
+    public function ledger($id)
+    {
+        return view('production.product-ledger',compact('id'));
+    }
     public function listing(){
         return $this->productionService->listing();
     }
+    
+    public function productLedger($id){
+        return $this->productionService->productLedger($id);
+    }
+
     public function getFormData(){
         return $this->productionService->getFormData();
     }

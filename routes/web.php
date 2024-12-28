@@ -138,6 +138,7 @@ Route::middleware('auth')->group(function () {
         Route::get('index','index')->name('production.index');
         Route::post('listing','listing');
         Route::get('create','create');
+        Route::get('ledger/{id}','ledger');
         Route::post('store','store');
         Route::post('receiveStore','receiveStore');
         Route::get('receive','receive')->name('issue.read');

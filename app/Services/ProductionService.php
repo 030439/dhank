@@ -125,7 +125,7 @@ class ProductionService
         ];
     }
 
-    public function productLedger()
+    public function productLedger($id)
     {
         // Use request parameters with fallback defaults
         $perPage = $this->request->input('length', 10);

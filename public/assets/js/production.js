@@ -110,7 +110,7 @@ $(function() {
                     render: function(t, e, a, s) {
                         return `
                             <div class="d-flex align-items-center">
-                                <a href="javascript:;" 
+                                <a href="/production/ledger/${a.id}" 
                                    class="text-info edit-record" 
                                    data-id="${a.id}" 
                                    onclick="showEditModal(${a.id})">
