@@ -176,7 +176,7 @@
         </a>
         <ul class="menu-sub">
             <li class="menu-item">
-                <a href="{{ route('sale.index') }}" class="menu-link">
+                <a href="{{ route('sale.create') }}" class="menu-link">
                     <div data-i18n="List">Sale List</div>
                 </a>
             </li>

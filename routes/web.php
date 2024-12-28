@@ -13,6 +13,7 @@ use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\FinishController;
 use App\Http\Controllers\DesignController;
 use App\Http\Controllers\PurchaseController;
+use App\Http\Controllers\SaleController;
 use App\Http\Controllers\KarahiController;
 use App\Http\Controllers\IssueController;
 use App\Http\Controllers\ProductionController;
@@ -163,6 +164,15 @@ Route::middleware('auth')->group(function () {
         Route::get('{id}/detail','detail');
     });
 
+    Route::controller(SaleController::class)
+    ->prefix('sale')
+    ->group(function(){
+        Route::get('list','index')->name('designs.index');
+        Route::post('listing','listing')->name('designs.read');
+        Route::get('create','create')->name('sale.create');
+        Route::post('store','store')->name('designs.create');
+    });
+    
     Route::controller(KarahiController::class)
     ->prefix('karahi')
     ->group(function(){
