@@ -132,6 +132,13 @@ class PermissionsTableSeeder extends Seeder
             ['name' => 'production.create', 'guard_name' => 'web'],
             ['name' => 'production.delete', 'guard_name' => 'web'],
             ['name' => 'production.list', 'guard_name' => 'web'],
+
+            ['name' => 'sale.read', 'guard_name' => 'web'],
+            ['name' => 'sale.index', 'guard_name' => 'web'],
+            ['name' => 'sale.write', 'guard_name' => 'web'],
+            ['name' => 'sale.create', 'guard_name' => 'web'],
+            ['name' => 'sale.delete', 'guard_name' => 'web'],
+            ['name' => 'sale.list', 'guard_name' => 'web'],
             
         ];
 
