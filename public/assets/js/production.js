@@ -435,8 +435,34 @@ function addPlotSize() {
     getFormData();
 }
 
+function getProductByKariger(k) {
+    $.ajax({
+        method: "POST",
+        url: "/api/production/getProductByKariger/"+k,
+        headers: {
+            "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
+        },
+        success: function(data) {
+            if (data.success) {
+                document.getElementById("products").disabled = false;
+                populateDropdown('products', data.products);
+
+            } else {
+                showToast("Error: " + data.message, "danger");
+            }
+        },
+        error: function(jqXHR) {
+            const errorResponse = jqXHR.responseJSON;
+            if (errorResponse && errorResponse.error) {
+                showToast("Error: " + errorResponse.message, "danger");
+            } else {
+                showToast("Failed to load scheme details.", "danger");
+            }
+        }
+    });
+}
 
 $('#vendors').on('change', function () {
     const selectedOption = $(this).val();
-        parentAccount(selectedOption);
+        getProductByKariger(selectedOption);
 });
