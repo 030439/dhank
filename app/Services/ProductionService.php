@@ -140,47 +140,42 @@ class ProductionService
         $searchValue = $this->request->get('search')['value']; // This is the value you want to search for
         
         $columns = [
-            'production.id as id',
-            'production.labour_charges',
-            'production.qty as qty',
-            'production.receive as receive_qty',
-            'production.edate as edate',
-            'production.ref as ref',
-            'contacts.name as karigar',
-            'inventories.name as product',
+            'production_tracks.id as id',
+            'production_tracks.issued_qty as issue',
+            'production_tracks.received_qty as received',
+            'production_tracks.edate as edate',
         ];
-        $joins = [
-            [
-                'table' => 'inventories',
-                'first' => 'production.finish_product',
-                'operator' => '=',
-                'second' => 'inventories.id',
-                'type'=>'leftJoin'
-            ],
+        // $joins = [
+        //     [
+        //         'table' => 'inventories',
+        //         'first' => 'production.finish_product',
+        //         'operator' => '=',
+        //         'second' => 'inventories.id',
+        //         'type'=>'leftJoin'
+        //     ],
 
-            [
-                'table' => 'contacts',
-                'first' => 'production.karigar',
-                'operator' => '=',
-                'second' => 'contacts.id',
-                'type'=>'leftJoin'
-            ],
-        ];
+        //     [
+        //         'table' => 'contacts',
+        //         'first' => 'production.karigar',
+        //         'operator' => '=',
+        //         'second' => 'contacts.id',
+        //         'type'=>'leftJoin'
+        //     ],
+        // ];
+        $joins=[];
         // Initialize an array for the conditions
         $filters = [];
 
         if (!empty($searchValue)) {
             // Using an associative array instead of a nested array
-            $filters['production.qty'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
-            $filters['inventories.name'] = '%' . $searchValue . '%';
-            $filters['production.receive'] = '%' . $searchValue . '%';
-            $filters['contacts.name'] = '%' . $searchValue . '%';
-            $filters['production.edate'] = '%' . $searchValue . '%';
+            $filters['production_tracks.issued_qty'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
+            $filters['production_tracks.issued_qty'] = '%' . $searchValue . '%';
+            $filters['production_tracks.edate'] = '%' . $searchValue . '%';
         }
-        $conditions=[];//= ['inventories.type', '=', "finish"];
+        $conditions[] = ['production_tracks.production_id', '=', $id];
         // Fetch the records using QueryTrait's fetchRecords method
         $result = $this->fetchRecords(
-            $this->table,
+            "production_tracks",
             $columns,
             $conditions,
             $filters,
@@ -194,17 +189,7 @@ class ProductionService
             $paginate = true
         );
 
-        $data = $result['data'];
-        foreach ($data as &$row) {
-            // Example logic for the 'ref' key
-            if ($row->ref == '0') {
-                $row->ref = 'Self Production';
-            }
-             else {
-                $ref=Contact::where('id', $row->ref)->pluck('name')->first();
-                $row->ref= $ref; // Apply default value if no conditions match
-            }
-        }
+     
 
         // Return only the data if pagination is enabled, or full response if not paginated
         return[

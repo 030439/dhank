@@ -7,7 +7,7 @@
 <!-- Content -->
 
   <div class="container-xxl flex-grow-1 container-p-y">
-    
+    <input type="hidden" id="pid" value="{{$id}}">
     
 
       <!-- Users List Table -->
@@ -25,6 +25,7 @@
 
 
   </div>
+  
 @endsection
 @section('files')
   <script src="../../assets/vendor/libs/jquery/jquery.js"></script>
