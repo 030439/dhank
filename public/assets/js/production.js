@@ -434,3 +434,9 @@ function addPlotSize() {
     addCCModal.show();
     getFormData();
 }
+
+
+$('#vendors').on('change', function () {
+    const selectedOption = $(this).val();
+        parentAccount(selectedOption);
+});
