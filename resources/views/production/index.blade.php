@@ -33,7 +33,8 @@
                 <h5 class="modal-title" id="exampleModalLabel3">Modal title</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
               </div>
-              <div class="modal-body">
+             <form id="form-records">
+             <div class="modal-body">
                 <div class="row">
                 <div class="col-md-6">
                     <label class="form-label " for="name"> Vendor/Karigar</label>
@@ -58,7 +59,7 @@
                   </div>
                   <div class="col-md-6">
                     <label for="emailLarge" class="form-label">Labour Charges</label>
-                    <input type="text" id="emailLarge" class="form-control">
+                    <input type="text" id="labour-charges" class="form-control">
                   </div>
                   <div class="col-md-6">
                     <label for="emailLarge" class="form-label">Narration</label>
@@ -71,6 +72,7 @@
                   </div>
                 </div>
               </div>
+             </form>
               <div class="modal-footer">
                 <button type="button" class="btn btn-label-secondary waves-effect" data-bs-dismiss="modal">Close</button>
                 <button type="button" class="btn btn-primary waves-effect waves-light">Save changes</button>

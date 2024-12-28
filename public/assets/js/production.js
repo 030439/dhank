@@ -38,11 +38,11 @@ $(function() {
                 { data: 'name',title:"#" },    
                 { data: 'name',title:"Date" },    // Map to 'id' in the returned JSON
                 { data: 'opening_qty',title:"Karigar" },     // Map to 'name' in the returned JSON
-                { data: 'total_qty',title:"Ref" },       // Map to 'id' in the returned JSON
                 { data: 'unit',title:"Product" }, 
-                { data: 'avg_cost',title:"Issued-Qty" },   
-                { data: 'id',title:"Received-Qty" }, 
-                { data: 'id',title:"Remaining-Qty" }, 
+                { data: 'avg_cost',title:"Issued" },   
+                { data: 'id',title:"Received" }, 
+                { data: 'id',title:"Remaining" },
+                { data: 'id',title:"lcharges" }, 
                 { data: 'id',title:"Actions" }, 
             ],
             columnDefs: [
@@ -68,36 +68,37 @@ $(function() {
                         return '<span class="text-heading">' + a.karigar + "</span>";
                     }
                 },
+               
                 {
                     targets: 3,
-                    render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.ref + "</span>";
-                    }
-                },
-                {
-                    targets: 4,
                     render: function(t, e, a, s) {
                         return '<span class="text-heading">' + a.product + "</span>";
                     }
                 },
                 {
-                    targets: 5,
+                    targets: 4,
                     render: function(t, e, a, s) {
                         return '<span class="text-heading">' + a.qty + "</span>";
                     }
                 },
                 {
-                    targets: 6,
+                    targets: 5,
                     render: function(t, e, a, s) {
                         return '<span class="text-heading">' + a.receive_qty + "</span>";
                     }
                 },
                 {
-                    targets: 7,
+                    targets: 6,
                     render: function(t, e, a, s) {
                         let qty = parseFloat(a.qty) || 0; // Convert to number or default to 0
                         let receiveQty = parseFloat(a.receive_qty) || 0; // Convert to number or default to 0
                         return '<span class="text-heading">' + (qty - receiveQty) + "</span>";
+                    }
+                },
+                {
+                    targets: 7,
+                    render: function(t, e, a, s) {
+                        return '<span class="text-heading">' + a.labour_charges + "</span>";
                     }
                 },
                 
@@ -225,7 +226,7 @@ $(function() {
                 text: '<i class="ti ti-plus ti-xs me-0 me-sm-2"></i><span class="d-none d-sm-inline-block">Receive Production</span>',
                 className: "add-new btn btn-primary mb-6 mb-md-0 waves-effect waves-light",
                 attr: {
-                    
+                    style:"margin-left:3px",
                     onclick: "addPlotSize();"
                 },
                 init: function (e, a, t) {
@@ -318,74 +319,82 @@ function saveScheme(scheme) {
     });
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-    document.getElementById("schemeForm").addEventListener("submit", function (e) {
-        e.preventDefault(); // Prevent default form submission
-        let isValid = true;
-
-        // Reset all fields to remove previous error states
-        const fields = document.querySelectorAll(".form-control");
-        fields.forEach(field => {
-            field.classList.remove("is-invalid");
-            const errorContainer = field.nextElementSibling;
-            if (errorContainer && errorContainer.classList.contains("invalid-feedbacks")) {
-                errorContainer.style.display = "none";
-            }
-        });
-
-        // Validate Scheme Name
-        const schemeName = document.getElementById("schemeName");
-        if (schemeName.value.trim() === "") {
-            setError(schemeName, "Please enter the scheme name.");
-            isValid = false;
-        }
-
-        // Validate Area (must be a positive number)
-        const schemeArea = document.getElementById("schemeArea");
-        if (schemeArea.value.trim() === "" || isNaN(schemeArea.value) || parseFloat(schemeArea.value) <= 0) {
-            setError(schemeArea, "Please enter a valid area.");
-            isValid = false;
-        }
-
-        // Validate Number of Plots (must be a positive integer)
-        const numberOfPlots = document.getElementById("numberOfPlots");
-        if (numberOfPlots.value.trim() === "" || isNaN(numberOfPlots.value) || parseInt(numberOfPlots.value) <= 0) {
-            setError(numberOfPlots, "Please enter a valid number of plots.");
-            isValid = false;
-        }
-
-        // Validate Total Valuation (must be a positive number)
-        const totalValuation = document.getElementById("totalValuation");
-        if (totalValuation.value.trim() === "" || isNaN(totalValuation.value) || parseFloat(totalValuation.value) <= 0) {
-            setError(totalValuation, "Please enter a valid total valuation.");
-            isValid = false;
-        }
-
-        if (isValid) {
-            const scheme = {
-                schemeName: schemeName.value,
-                schemeArea: schemeArea.value,
-                numberOfPlots: numberOfPlots.value,
-                totalValuation: totalValuation.value
-            };
-
-            saveScheme(scheme);
-        }
-    });
-
-    // Function to set error message
-    function setError(element, message) {
-        element.classList.add("is-invalid");
-        const errorContainer = element.nextElementSibling;
-        if (errorContainer && errorContainer.classList.contains("invalid-feedbacks")) {
-            errorContainer.textContent = message;
-            errorContainer.style.display = "block";
-        }
-    }
-
-    // Example function to handle valid scheme data
+const formButton = document.getElementById("add-btn");
+formButton.addEventListener("click", function () {
+    confirmForm();
 });
 
+function confirmForm(event) {
+    // Show loading dialog for 1 second before submitting the form
+    Swal.fire({
+        title: "Processing...",
+        text: "Please wait",
+        icon: "info",
+        showConfirmButton: false,
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        willOpen: () => {
+            Swal.showLoading(); // Show the loading spinner
+        },
+    });
+
+    // Wait for 1 second before submitting the form
+    setTimeout(function () {
+        // Create a new FormData object from the form
+        const formData = new FormData(document.getElementById("bankform"));
+
+        fetch("/api/contacts/store", {
+            method: "POST",
+            body: formData,
+            headers: {
+                "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
+            },
+        })
+        .then(response => {
+            if (!response.ok) {
+                Swal.close(); // Close the loading dialog
+            
+                Swal.fire({
+                    icon: 'error',
+                    text: response,
+                });
+            }
+            return response.json(); // Assuming JSON response
+        })
+        .then(data => {
+            Swal.close(); // Close the loading dialog
+            
+            if (data.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Success!',
+                    text: data.message,
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+
+                // Redirect after success
+                setTimeout(function() {
+                     window.location.href = "/charts-of-account/list";
+                }, 2000); 
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: data.message,
+                });
+            }
+        })
+        .catch(error => {
+            Swal.close(); // Close the loading dialog
+            
+            Swal.fire({
+                icon: 'error',
+                text: error,
+            });
+        });
+    }, 1000); // Delay of 1 second (1000 milliseconds)
+}
 function populateDropdown(selectId, items) {
     const selectElement = document.getElementById(selectId);
     selectElement.innerHTML = "<option value=''>Select</option>"; // Reset options
@@ -411,7 +420,6 @@ function getFormData() {
         success: function(data) {
             if (data.success) {
                 populateDropdown('vendors', data.vendors);
-                populateDropdown('products', data.products);
 
             } else {
                 showToast("Error: " + data.message, "danger");
@@ -433,6 +441,33 @@ function addPlotSize() {
     const addCCModal = new bootstrap.Modal(document.getElementById('largeModal'));
     addCCModal.show();
     getFormData();
+}
+
+function getLabourChargesByProduct(p) {
+    $.ajax({
+        method: "POST",
+        url: "/api/production/getLabourChargesByProduct/"+p,
+        headers: {
+            "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
+        },
+        success: function(data) {
+            if (data.success) {
+
+                 $('#labour-charges').val(data.charges);
+
+            } else {
+                showToast("Error: " + data.message, "danger");
+            }
+        },
+        error: function(jqXHR) {
+            const errorResponse = jqXHR.responseJSON;
+            if (errorResponse && errorResponse.error) {
+                showToast("Error: " + errorResponse.message, "danger");
+            } else {
+                showToast("Failed to load scheme details.", "danger");
+            }
+        }
+    });
 }
 
 function getProductByKariger(k) {
@@ -465,4 +500,8 @@ function getProductByKariger(k) {
 $('#vendors').on('change', function () {
     const selectedOption = $(this).val();
         getProductByKariger(selectedOption);
+});
+$('#products').on('change', function () {
+    var selectedOption_ = $(this).val();
+    getLabourChargesByProduct(selectedOption_);
 });

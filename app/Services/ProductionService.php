@@ -50,6 +50,7 @@ class ProductionService
         
         $columns = [
             'production.id as id',
+            'production.labour_charges',
             'production.qty as qty',
             'production.receive as receive_qty',
             'production.edate as edate',
@@ -445,14 +446,14 @@ class ProductionService
 
     public function getProductByKariger($id){
         $results = Production::join('inventories', 'inventories.id', '=', 'production.finish_product')
-            ->select('production.qty', 'production.receive','inventories.name','production.finish_product as id ')
+            ->select('production.qty', 'production.receive','inventories.name','production.finish_product')
             ->get();
 
         $product_=$results->map(function ($result) {
             $rem=$result->qty-$result->receive;
             $product=$result->name. " ( " . $rem." )";
             return [
-                'value' => $result->id, // assuming 'id' is a unique identifier
+                'value' => $result->finish_product, // assuming 'id' is a unique identifier
                 'label' => $product// assuming 'name' holds the display name
             ];
         });
@@ -462,5 +463,13 @@ class ProductionService
         ]);
     }
 
+    public function getLabourChargesByProduct($id){
+        $results = Production::Where('finish_product',$id)->pluck('labour_charges')->first();
+       
+        return response()->json([
+            'success' => true,
+            'charges'=>$results,
+        ]);
+    }
 
 }

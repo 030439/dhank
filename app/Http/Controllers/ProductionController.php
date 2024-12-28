@@ -39,4 +39,8 @@ class ProductionController extends Controller
     public function getProductByKariger($id){
         return $this->productionService->getProductByKariger($id);
     }
+
+    public function getLabourChargesByProduct($id){
+        return $this->productionService->getLabourChargesByProduct($id);
+    }
 }
