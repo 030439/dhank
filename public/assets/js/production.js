@@ -319,7 +319,7 @@ function saveScheme(scheme) {
     });
 }
 
-const formButton = document.getElementById("add-btn");
+const formButton = document.getElementById("save-changes");
 formButton.addEventListener("click", function () {
     confirmForm();
 });
@@ -341,9 +341,9 @@ function confirmForm(event) {
     // Wait for 1 second before submitting the form
     setTimeout(function () {
         // Create a new FormData object from the form
-        const formData = new FormData(document.getElementById("bankform"));
+        const formData = new FormData(document.getElementById("form-records"));
 
-        fetch("/api/contacts/store", {
+        fetch("/api/production/receive", {
             method: "POST",
             body: formData,
             headers: {
