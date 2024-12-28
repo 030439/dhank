@@ -375,7 +375,7 @@ function confirmForm(event) {
 
                 // Redirect after success
                 setTimeout(function() {
-                     window.location.href = "/charts-of-account/list";
+                     window.location.href = "/production/index";
                 }, 2000); 
             } else {
                 Swal.fire({
