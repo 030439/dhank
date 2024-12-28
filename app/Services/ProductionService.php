@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
 use App\Models\Inventory;
+use App\Models\ContactLedger;
 use App\Models\FinishProduct;
 use App\Models\finishProductFormula;
 use App\Models\FinishProductMaterials;
@@ -330,139 +331,174 @@ class ProductionService
         }
     
         DB::beginTransaction();
-    
         try {
             $vendor = $this->request->input('vendor');
             $product = $this->request->input('product');
             $qty = $this->request->input('qty');
             $charges = $this->request->input('charges');
-            $edate = $this->request->input('edate');
+            $cdate = $this->request->input('edate');
             $narration = $this->request->input('narration');
 
             $labourCharges=0;
-             $labourCharges += $charges*$qty;
+
+            $labourCharges += $charges*$qty;
 
             $chck_if_product_issued=Production::where('finish_product',$product)->where('karigar',$vendor)->first();
            
         
                 $per_peice=$chck_if_product_issued->amount/$chck_if_product_issued->qty;
-                // $rec_amount=($chck_if_product_issued->amount/$chck_if_product_issued->qty)* $chck_if_product_issued->receive;
+                $lastInsertedId=$chck_if_product_issued->id;
+                $receive_amount=$per_peice*$qty;
                 $chck_if_product_issued->receive+= $qty;
                 $chck_if_product_issued->labour_charges = $charges;
-                $chck_if_product_issued->receive_amount += $per_peice*$qty;
-                // $chck_if_product_issued->amount += $rec_amount;
+                $chck_if_product_issued->rec_amount += $receive_amount;
+
                 $chck_if_product_issued->save();
-                $lastInsertedId=$chck_if_product_issued->id;
+               
 
+                $final_cost=$receive_amount*$labourCharges;
      
-            // $lastInsertedId = $production->id;
-
-            foreach ($products as $index => $productId) {
-                $records = [
-                    'production_id' => $lastInsertedId, // Should be an integer
-                    'inv_id' => $productId,
-                    'req_qty' => $req_qty[$index],
-                    'iss_qty' => $issue_qty[$index],
-                    'rem_qty' => $req_qty[$index] - $issue_qty[$index],
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ];
-                
-                $production_issue_id = ProductionMaterialDetail::create($records);
                 
 
-                
+                $item = Inventory::where('id',$product)->first();
 
-                $item = Inventory::where('id',$productId)->first();
                 $name = [
                     'name' => $item->name,
                     'total_qty' => $item->total_qty,
                     'avg_cost' => $item->avg_cost,
                     'unit'=>$item->unit_id
                 ];
-                $unit_conversion = DB::table('units')->select('id', 'conversion')->where('id',$name['unit'])->first();
-               
-                $deduct_qty=$issue_qty[$index]/$unit_conversion->conversion;
-           
 
-                $item->total_qty -= $deduct_qty;
-                $item->avg_cost -= $issue_cost[$index];
+                $item->total_qty += $qty;
+                $item->avg_cost -= $final_cost;
                 $item->save();
                
                 $track=[
-                    'inv_id'=>(int)$productId,
-                    'out'=>(float)$issue_qty[$index],
-                    'in'=>0,
-                    'total_cost'=>(float)$issue_cost[$index],
+                    'inv_id'=>(int)$product,
+                    'out'=>0,
+                    'in'=>(float)$qty,
+                    'total_cost'=>(float)$final_cost,
                     'narrtion'=>'production issue',
                     'entry_id'=>$lastInsertedId
                 ];
                  $inv_track=InventoryTrack::create($track);
                
-            }
             
-            //credit entery for production issue
-            $transaction = Transaction::create([
-                'account_id'  => 4,
+            
+
+            $wransaction = Transaction::create([
+            'account_id'  => 8, //work in progress
+            'debit'        => 0,
+            'credit'       =>$receive_amount,
+            'narration'    =>"production receive",
+            'transaction_type'=>"issue",
+            'entry_id'=>$lastInsertedId,
+            'tdate'=>$cdate]);
+            
+            $wleger=[
+            'account_id'=>8,
+            'transaction_id'=>$wransaction->id,
+            'credit'        => $receive_amount,
+            'debit'       =>0,
+            'tdate'=>$cdate
+            ];
+            GeneralLedger::create($wleger);
+
+            //credit entery for production receive
+            $fransaction = Transaction::create([
+                'account_id'  => 5, //finish product
                 'debit'        => 0,
-                'credit'       =>$total,
-                'narration'    =>"production issue",
+                'credit'       =>$final_cost,
+                'narration'    =>"production receive",
                 'transaction_type'=>"issue",
                 'entry_id'=>$lastInsertedId,
-                'tdate'=>$edate]);
+                'tdate'=>$cdate]);
 
-                $leger=[
-                    'account_id'=>4,
-                    'transaction_id'=>$transaction->id,
-                    'credit'        => $total,
+                $fleger=[
+                    'account_id'=>5,
+                    'transaction_id'=>$fransaction->id,
+                    'credit'        => $final_cost,
                     'debit'       =>0,
-                    'tdate'=>$edate
+                    'tdate'=>$cdate
                 ];
-                GeneralLedger::create($leger);
-
-                //debit entery for production issue
-                $dtransaction = Transaction::create([
-                    'account_id'  => 8,
-                    'debit'        => $total,
-                    'credit'       =>0,
-                    'narration'    =>"production issue",
+                GeneralLedger::create($fleger);
+                //contact 
+                $ktransaction = Transaction::create([
+                    'account_id'  => 10, //contact karigar
+                    'debit'        => 0,
+                    'credit'       =>$final_cost,
+                    'narration'    =>"production receive",
                     'transaction_type'=>"issue",
                     'entry_id'=>$lastInsertedId,
-                    'tdate'=>$edate]);
-
-                    $leger=[
-                        'account_id'=>8,
-                        'transaction_id'=>$dtransaction->id,
-                        'credit'        => 0,
-                        'debit'       =>$total,
-                        'tdate'=>$edate
+                    'tdate'=>$cdate]);
+    
+                    $kleger=[
+                        'account_id'=>10,
+                        'transaction_id'=>$ktransaction->id,
+                        'credit'        => $final_cost,
+                        'debit'       =>0,
+                        'tdate'=>$cdate
                     ];
-                    GeneralLedger::create($leger);
+                    GeneralLedger::create($kleger);
+                    //contact karigar ledger
+
+                    ContactLedger::create([
+                        'contact_id' => $vendor,
+                        'payment_vid' => "",
+                        'received_vid' => "",
+                        'credit' => $labourCharges,
+                        'debit' => 0,
+                        'narration' => "Production Received",
+                        'status' => 1,
+                    ]);
+
+                    $cktransaction = Transaction::create([
+
+                        'account_id' => 3,
+                        'contact_id' => $vendor,
+                        'debit' => 0,
+                        'credit' => $labourCharges,
+                        'narration' => "Production receive ",
+                        'transaction_type' => "receive",
+                        'entry_id' => $lastInsertedId,
+                        'tdate' => $cdate,
+                    ]);
+            
+                    $ck_tid = $cktransaction->id;
+
+                    GeneralLedger::create([
+                        'account_id' => 5,
+                        'transaction_id' => $ck_tid,
+                        'debit' => 0,
+                        'credit' => $labourCharges,
+                        'tdate' => $cdate,
+                    ]);
+
 
 
 
             $production_track=[
                 'production_id'=>$lastInsertedId,
                 'finish_product'=>$product,
-                'issued_qty'=>$qty,
-                'received_qty'=>0,
-                'edate'=>$edate,
-                'labour_charges'=>$cost
+                'issued_qty'=>0,
+                'received_qty'=>$qty,
+                'edate'=>$cdate,
+                'labour_charges'=>$final_cost
             ];
             
             ProductionTrack::create($production_track);
             
           
-            logAction('Production Created ', $lastInsertedId);
+            logAction('Production received ', $lastInsertedId);
             DB::commit();
             // Success response
             return response()->json([
-                'message' => 'Production  created successfully!',
+                'message' => 'Production  received successfully!',
                 'success' => true
             ]);
         } catch (\Exception $e) {
             DB::rollBack();
-            \Log::error('Error creating inventory: ' . $e->getMessage());
+            \Log::error('Error creating Production  received: ' . $e->getMessage());
             return response()->json([
                 'message' =>  $e->getMessage(),
                 'success' => false
