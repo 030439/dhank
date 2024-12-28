@@ -9,5 +9,5 @@ class ProductionTrack extends Model
 {
     use HasFactory;
     protected $table='production_tracks';
-    protected $fillable=['production_id','finish_product','issued_qty','received_qty','edate'];
+    protected $fillable=['production_id','finish_product','issued_qty','labour_charges','received_qty','edate'];
 }

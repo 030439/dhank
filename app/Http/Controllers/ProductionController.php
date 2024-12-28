@@ -35,4 +35,8 @@ class ProductionController extends Controller
     public function store(){
         return $this->productionService->storeProduction();
     }
+
+    public function getProductByKariger($id){
+        return $this->productionService->getProductByKariger($id);
+    }
 }

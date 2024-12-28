@@ -307,7 +307,7 @@
 
                             // Redirect after success
                             setTimeout(function() {
-                                window.location.href = "/finish-products/list";
+                                window.location.href = "/production/index";
                             }, 2000); 
                         } else {
                             Swal.fire({

@@ -47,6 +47,7 @@ Route::middleware(['auth:sanctum','access'])->group(function () {
         Route::post('store','store')->name('production.create');
         Route::post('calculateQty','calculateQty')->name('production.create');
         Route::post('listing','listing')->name('production.create');
+        Route::post('getProductByKariger/{id}','getProductByKariger')->name('production.create');
     });
     Route::controller(IssueController::class)
     ->prefix('issue')

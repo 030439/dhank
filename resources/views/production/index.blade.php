@@ -38,13 +38,13 @@
                 <div class="col-md-6">
                     <label class="form-label " for="name"> Vendor/Karigar</label>
                     <select id="vendors" name="vendor" title="0" class="select2 form-select" data-style="btn-default" data-live-search="true" tabindex="null">
-                      <option selected >Select</option>
+                   
                     </select>
                 </div>
                 <div class="col-md-6">
                     <label class="form-label" for="products"> Product</label>
                     <select disabled id="products" name="product" title="0" class="select2 form-select form-select-lg select2-hidden-accessible" data-style="btn-default" data-live-search="true" tabindex="null">
-                        <option selected >Select</option>
+                  
                     
                     </select>
                 </div>

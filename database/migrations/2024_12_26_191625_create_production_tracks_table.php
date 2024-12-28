@@ -16,6 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('production_id');
             $table->unsignedBigInteger('finish_product');
             $table->decimal('issued_qty');
+            $table->decimal('labour_charges');
             $table->decimal('received_qty');
             $table->date('edate');
             $table->softDeletes();

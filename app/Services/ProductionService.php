@@ -167,18 +167,24 @@ class ProductionService
             $chck_if_product_issued=Production::where('finish_product',$product)->where('karigar',$vendor)->first();
            
             if($chck_if_product_issued){
-                
+                // $rec_amount=($chck_if_product_issued->amount/$chck_if_product_issued->qty)* $chck_if_product_issued->receive;
                 $chck_if_product_issued->qty += $qty;
+                $chck_if_product_issued->amount += $total;
+                // $chck_if_product_issued->amount += $rec_amount;
                 $chck_if_product_issued->save();
                 $lastInsertedId=$chck_if_product_issued->id;
 
             }else{
+
                 $data = [
+
                     'karigar'=>$vendor,
                     'finish_product'=>$product,
                     'qty'=>$qty,
+                    'amount'=>$amount,
                     'ref'=>$customer,
                     'receive'=>0,
+                    'receive_amount'=>0,
                     'edate'=>$edate,
                 ];
                 $production_=Production::create($data);
@@ -275,8 +281,10 @@ class ProductionService
                 'finish_product'=>$product,
                 'issued_qty'=>$qty,
                 'received_qty'=>0,
-                'edate'=>$edate
+                'edate'=>$edate,
+                'labour_charges'=>$cost
             ];
+            
             ProductionTrack::create($production_track);
             
           
@@ -339,8 +347,12 @@ class ProductionService
             }else{
                 $issue=$available;
             }
-
-            $per_cost= (($name['avg_cost']/$name['total_qty'])/$unit_conversion->conversion)*$issue;
+            if((int)$name['total_qty']==0){
+                $per_cost=0;
+            }
+            else{
+                $per_cost= (($name['avg_cost']/$name['total_qty']));
+            }
           
             $perunitCost=$per_cost/$req;
 
@@ -430,6 +442,24 @@ class ProductionService
         ]);
     }
 
+    public function getProductByKariger($id){
+        $results = Production::join('inventories', 'inventories.id', '=', 'production.finish_product')
+            ->select('production.qty', 'production.receive','inventories.name','production.finish_product as id ')
+            ->get();
+
+        $product_=$results->map(function ($result) {
+            $rem=$result->qty-$result->receive;
+            $product=$result->name. " ( " . $rem." )";
+            return [
+                'value' => $result->id, // assuming 'id' is a unique identifier
+                'label' => $product// assuming 'name' holds the display name
+            ];
+        });
+        return response()->json([
+            'success' => true,
+            'products' => $product_
+        ]);
+    }
 
 
 }
