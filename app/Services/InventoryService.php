@@ -125,8 +125,8 @@ class InventoryService
         DB::beginTransaction();
     
         try {
-           $lastInsertedId=Inventory::create($data);
-
+           $inventory=Inventory::create($data);
+            $lastInsertedId = $inventory->id;
             $track=['inv_id'=>$lastInsertedId,'in'=>
                     $this->request->input('opening_qty'),
                     'out'=>0,'total_cost'=>$opening_cost,
@@ -143,9 +143,10 @@ class InventoryService
                 'entry_id'=>$lastInsertedId,
                 'tdate'=>$this->request->input('edate')
             ]);
+            $tid=$transaction->id;
             $leger=[
                 'account_id'=>4,
-                'transaction_id'=>$transaction,
+                'transaction_id'=>$tid,
                 'debit'        => $opening_cost,
                 'credit'       =>0,
                 'tdate'=>$this->request->input('edate')

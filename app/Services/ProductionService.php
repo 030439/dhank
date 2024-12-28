@@ -30,7 +30,7 @@ class ProductionService
 
     public function __construct(Request $request)
     {
-        $this->table = 'inventories'; // Define the table name for users
+        $this->table = 'production'; // Define the table name for users
         $this->request = $request; // Inject Request
     }
 
@@ -49,20 +49,28 @@ class ProductionService
         $searchValue = $this->request->get('search')['value']; // This is the value you want to search for
         
         $columns = [
-            'inventories.id as id',
-            'inventories.name',
-            'inventories.opening_qty',
-            'inventories.total_qty',
-            'inventories.opening_cost',
-            'inventories.avg_cost',
-            'units.name  as unit',
+            'production.id as id',
+            'production.qty as qty',
+            'production.receive as receive_qty',
+            'production.edate as edate',
+            'production.ref as ref',
+            'contacts.name as karigar',
+            'inventories.name as product',
         ];
         $joins = [
             [
-                'table' => 'units',
-                'first' => 'inventories.unit_id',
+                'table' => 'inventories',
+                'first' => 'production.finish_product',
                 'operator' => '=',
-                'second' => 'units.id',
+                'second' => 'inventories.id',
+                'type'=>'leftJoin'
+            ],
+
+            [
+                'table' => 'contacts',
+                'first' => 'production.karigar',
+                'operator' => '=',
+                'second' => 'contacts.id',
                 'type'=>'leftJoin'
             ],
         ];
@@ -71,13 +79,13 @@ class ProductionService
 
         if (!empty($searchValue)) {
             // Using an associative array instead of a nested array
-            $filters['inventories.opening_qty'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
+            $filters['production.qty'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
             $filters['inventories.name'] = '%' . $searchValue . '%';
-            $filters['inventories.avg_cost'] = '%' . $searchValue . '%';
-            $filters['inventories.opening_cost'] = '%' . $searchValue . '%';
-            $filters['units.name'] = '%' . $searchValue . '%';
+            $filters['production.receive'] = '%' . $searchValue . '%';
+            $filters['contacts.name'] = '%' . $searchValue . '%';
+            $filters['production.edate'] = '%' . $searchValue . '%';
         }
-        $conditions[] = ['inventories.type', '=', "finish"];
+        $conditions=[];//= ['inventories.type', '=', "finish"];
         // Fetch the records using QueryTrait's fetchRecords method
         $result = $this->fetchRecords(
             $this->table,
@@ -93,6 +101,18 @@ class ProductionService
             $page ,
             $paginate = true
         );
+
+        $data = $result['data'];
+        foreach ($data as &$row) {
+            // Example logic for the 'ref' key
+            if ($row->ref == '0') {
+                $row->ref = 'Self Production';
+            }
+             else {
+                $ref=Contact::where('id', $row->ref)->pluck('name')->first();
+                $row->ref= $ref; // Apply default value if no conditions match
+            }
+        }
 
         // Return only the data if pagination is enabled, or full response if not paginated
         return[
@@ -143,27 +163,42 @@ class ProductionService
                 $cleanedCost = floatval(str_replace(',', '', $issue_cost[$index]));
                 $total += $cleanedCost;
             }
-            $data = [
-                'karigar'=>$vendor,
-                'finish_product'=>$product,
-                'qty'=>$qty,
-                'ref'=>$customer,
-                'receive'=>0,
-                'edate'=>$edate,
-            ];
-            $production=Production::create($data);
-            
-            $lastInsertedId = $production->id;
+
+            $chck_if_product_issued=Production::where('finish_product',$product)->where('karigar',$vendor)->first();
+           
+            if($chck_if_product_issued){
+                
+                $chck_if_product_issued->qty += $qty;
+                $chck_if_product_issued->save();
+                $lastInsertedId=$chck_if_product_issued->id;
+
+            }else{
+                $data = [
+                    'karigar'=>$vendor,
+                    'finish_product'=>$product,
+                    'qty'=>$qty,
+                    'ref'=>$customer,
+                    'receive'=>0,
+                    'edate'=>$edate,
+                ];
+                $production_=Production::create($data);
+                $lastInsertedId =$production_->id;
+            }
+            // $lastInsertedId = $production->id;
 
             foreach ($products as $index => $productId) {
-                $records=[];
-                $records['production_id']=$lastInsertedId;
-                $records['inv_id']=$productId;
-                $records['req_qty']=$req_qty[$index];
-                $records['iss_qty']=$issue_qty[$index];
-                $records['rem_qty']=$req_qty[$index]-$issue_qty[$index];
-
-                ProductionMaterialDetail::create($records);
+                $records = [
+                    'production_id' => $lastInsertedId, // Should be an integer
+                    'inv_id' => $productId,
+                    'req_qty' => $req_qty[$index],
+                    'iss_qty' => $issue_qty[$index],
+                    'rem_qty' => $req_qty[$index] - $issue_qty[$index],
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ];
+                
+                $production_issue_id = ProductionMaterialDetail::create($records);
+                
 
                 
 
@@ -175,48 +210,81 @@ class ProductionService
                     'unit'=>$item->unit_id
                 ];
                 $unit_conversion = DB::table('units')->select('id', 'conversion')->where('id',$name['unit'])->first();
-                $deduct_qty=$issue_qty[$index]/$unit_conversion;
-                $item->total_qty -= $deduct_qty;
-                $item->save();
-            }
+               
+                $deduct_qty=$issue_qty[$index]/$unit_conversion->conversion;
+           
 
-            $track=[
+                $item->total_qty -= $deduct_qty;
+                $item->avg_cost -= $issue_cost[$index];
+                $item->save();
+               
+                $track=[
+                    'inv_id'=>(int)$productId,
+                    'out'=>(float)$issue_qty[$index],
+                    'in'=>0,
+                    'total_cost'=>(float)$issue_cost[$index],
+                    'narrtion'=>'production issue',
+                    'entry_id'=>$lastInsertedId
+                ];
+                 $inv_track=InventoryTrack::create($track);
+               
+            }
+            
+            //credit entery for production issue
+            $transaction = Transaction::create([
+                'account_id'  => 4,
+                'debit'        => 0,
+                'credit'       =>$total,
+                'narration'    =>"production issue",
+                'transaction_type'=>"issue",
+                'entry_id'=>$lastInsertedId,
+                'tdate'=>$edate]);
+
+                $leger=[
+                    'account_id'=>4,
+                    'transaction_id'=>$transaction->id,
+                    'credit'        => $total,
+                    'debit'       =>0,
+                    'tdate'=>$edate
+                ];
+                GeneralLedger::create($leger);
+
+                //debit entery for production issue
+                $dtransaction = Transaction::create([
+                    'account_id'  => 8,
+                    'debit'        => $total,
+                    'credit'       =>0,
+                    'narration'    =>"production issue",
+                    'transaction_type'=>"issue",
+                    'entry_id'=>$lastInsertedId,
+                    'tdate'=>$edate]);
+
+                    $leger=[
+                        'account_id'=>8,
+                        'transaction_id'=>$dtransaction->id,
+                        'credit'        => 0,
+                        'debit'       =>$total,
+                        'tdate'=>$edate
+                    ];
+                    GeneralLedger::create($leger);
+
+
+
+            $production_track=[
                 'production_id'=>$lastInsertedId,
-                'finish_product '=>$product,
+                'finish_product'=>$product,
                 'issued_qty'=>$qty,
                 'received_qty'=>0,
                 'edate'=>$edate
             ];
-            ProductionTrack::create($track);
+            ProductionTrack::create($production_track);
             
-
-            
-
-
-            $transaction = Transaction::create([
-                'account_id'  => 5,
-                'debit'        => $opening_cost,
-                'credit'       =>0,
-                'narration'    =>"inventory opening account",
-                'transaction_type'=>"opening",
-                'entry_id'=>$lastInsertedId,
-                'tdate'=>$this->request->input('edate')
-            ]);
-            $tid=$transaction->id;
-            $leger=[
-                'account_id'=>5,
-                'transaction_id'=>$tid,
-                'debit'        => $opening_cost,
-                'credit'       =>0,
-                'tdate'=>$this->request->input('edate')
-            ];
-             GeneralLedger::create($leger);
-            
+          
             logAction('Production Created ', $lastInsertedId);
             DB::commit();
             // Success response
             return response()->json([
-                'message' => 'Inventory  created successfully!',
+                'message' => 'Production  created successfully!',
                 'success' => true
             ]);
         } catch (\Exception $e) {

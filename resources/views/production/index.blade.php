@@ -25,6 +25,59 @@
 
 
   </div>
+
+  <div class="modal fade" id="largeModal" tabindex="-1" aria-modal="true" role="dialog" style="display: none; padding-left: 0px;">
+          <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel3">Modal title</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                <div class="row">
+                <div class="col-md-6">
+                    <label class="form-label " for="name"> Vendor/Karigar</label>
+                    <select id="vendors" name="vendor" title="0" class="select2 form-select" data-style="btn-default" data-live-search="true" tabindex="null">
+                      <option selected >Select</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="products"> Product</label>
+                    <select disabled id="products" name="product" title="0" class="select2 form-select form-select-lg select2-hidden-accessible" data-style="btn-default" data-live-search="true" tabindex="null">
+                        <option selected >Select</option>
+                    
+                    </select>
+                </div>
+
+                 
+                </div>
+                <div class="row ">
+                  <div class="col-md-6">
+                    <label for="emailLarge" class="form-label">Quantity</label>
+                    <input type="text" id="emailLarge" class="form-control">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="emailLarge" class="form-label">Labour Charges</label>
+                    <input type="text" id="emailLarge" class="form-control">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="emailLarge" class="form-label">Narration</label>
+                    <input type="text" id="emailLarge" class="form-control">
+                  </div>
+                  
+                  <div class="col-md-6">
+                    <label for="dobLarge" class="form-label">Date</label>
+                    <input type="date" id="dobLarge" class="form-control">
+                  </div>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-label-secondary waves-effect" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary waves-effect waves-light">Save changes</button>
+              </div>
+            </div>
+          </div>
+        </div>
           
 @endsection
 @section('files')
@@ -46,6 +99,18 @@
     <script src="../../assets/js/main.js"></script>
     <!-- Page JS -->
     <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
+
+<script>
+  $(document).ready(function(){
+   
+   
+  })
+ 
+            
+     
+
+
+</script>
 <script src="../../assets/js/production.js"></script>
 @endsection
           

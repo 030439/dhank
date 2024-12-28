@@ -27,7 +27,7 @@ $(function() {
             scrollX: true,
             pageLength: 10,
             ajax: {
-                url: "/finish-products/listing",
+                url: "/api/production/listing",
                 headers: {
                     "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
                 },
@@ -35,12 +35,15 @@ $(function() {
                 dataSrc: "data" // Server response should contain the "data" key for rows
             },
             columns: [   // Map to 'name' in the returned JSON
-                { data: 'name',title:"Name" },       // Map to 'id' in the returned JSON
-                { data: 'opening_qty',title:"Opening-Qty" },     // Map to 'name' in the returned JSON
-                { data: 'total_qty',title:"Total-Qty" },       // Map to 'id' in the returned JSON
-                { data: 'unit',title:"Unit" }, 
-                { data: 'avg_cost',title:"Average-Cost" },   
-                { data: 'id',title:"actions" }, 
+                { data: 'name',title:"#" },    
+                { data: 'name',title:"Date" },    // Map to 'id' in the returned JSON
+                { data: 'opening_qty',title:"Karigar" },     // Map to 'name' in the returned JSON
+                { data: 'total_qty',title:"Ref" },       // Map to 'id' in the returned JSON
+                { data: 'unit',title:"Product" }, 
+                { data: 'avg_cost',title:"Issued-Qty" },   
+                { data: 'id',title:"Received-Qty" }, 
+                { data: 'id',title:"Remaining-Qty" }, 
+                { data: 'id',title:"Actions" }, 
             ],
             columnDefs: [
                
@@ -48,33 +51,53 @@ $(function() {
                 {
                     targets: 0,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.name + "</span>";
+                        return '<span class="text-heading">' + a.id + "</span>";
                     }
                     
                 },
                 {
                     targets: 1,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.opening_qty + "</span>";
+                        return '<span class="text-heading">' + a.edate + "</span>";
                     }
                     
                 },
                 {
                     targets: 2,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.total_qty + "</span>";
+                        return '<span class="text-heading">' + a.karigar + "</span>";
                     }
                 },
                 {
                     targets: 3,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.unit + "</span>";
+                        return '<span class="text-heading">' + a.ref + "</span>";
                     }
                 },
                 {
                     targets: 4,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.avg_cost + "</span>";
+                        return '<span class="text-heading">' + a.product + "</span>";
+                    }
+                },
+                {
+                    targets: 5,
+                    render: function(t, e, a, s) {
+                        return '<span class="text-heading">' + a.qty + "</span>";
+                    }
+                },
+                {
+                    targets: 6,
+                    render: function(t, e, a, s) {
+                        return '<span class="text-heading">' + a.receive_qty + "</span>";
+                    }
+                },
+                {
+                    targets: 7,
+                    render: function(t, e, a, s) {
+                        let qty = parseFloat(a.qty) || 0; // Convert to number or default to 0
+                        let receiveQty = parseFloat(a.receive_qty) || 0; // Convert to number or default to 0
+                        return '<span class="text-heading">' + (qty - receiveQty) + "</span>";
                     }
                 },
                 
@@ -192,6 +215,18 @@ $(function() {
                 className: "add-new btn btn-primary mb-6 mb-md-0 waves-effect waves-light",
                 attr: {
                     onclick: "window.location.href='/production/create'"
+                },
+                init: function (e, a, t) {
+                    $(a).removeClass("btn-secondary");
+                }
+            },
+
+            {
+                text: '<i class="ti ti-plus ti-xs me-0 me-sm-2"></i><span class="d-none d-sm-inline-block">Issue Production</span>',
+                className: "add-new btn btn-primary mb-6 mb-md-0 waves-effect waves-light",
+                attr: {
+                    
+                    onclick: "addPlotSize();"
                 },
                 init: function (e, a, t) {
                     $(a).removeClass("btn-secondary");
@@ -350,3 +385,52 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Example function to handle valid scheme data
 });
+
+function populateDropdown(selectId, items) {
+    const selectElement = document.getElementById(selectId);
+    selectElement.innerHTML = "<option value=''>Select</option>"; // Reset options
+    items.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.value;
+        option.textContent = item.label;
+        selectElement.appendChild(option);
+    });
+    $("#"+selectId).select2();
+    $("#" + selectId).select2({
+        dropdownParent: $(".modal") // Append dropdown inside the modal
+    });
+}
+
+function getFormData() {
+    $.ajax({
+        method: "POST",
+        url: "/api/production/getFormData",
+        headers: {
+            "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
+        },
+        success: function(data) {
+            if (data.success) {
+                populateDropdown('vendors', data.vendors);
+                populateDropdown('products', data.products);
+
+            } else {
+                showToast("Error: " + data.message, "danger");
+            }
+        },
+        error: function(jqXHR) {
+            const errorResponse = jqXHR.responseJSON;
+            if (errorResponse && errorResponse.error) {
+                showToast("Error: " + errorResponse.message, "danger");
+            } else {
+                showToast("Failed to load scheme details.", "danger");
+            }
+        }
+    });
+}
+
+
+function addPlotSize() {
+    const addCCModal = new bootstrap.Modal(document.getElementById('largeModal'));
+    addCCModal.show();
+    getFormData();
+}

@@ -293,7 +293,7 @@ class Purchaseservice
             GeneralLedger::create([
                 'account_id' => 2,
                 'contact_id' => $supplier,
-                'transaction_id' => $transaction,
+                'transaction_id' => $tid,
                 'debit' => $grandTotal,
                 'credit' => 0,
                 'tdate' => $cdate,
@@ -313,7 +313,7 @@ class Purchaseservice
             $stid = $stransaction->id;
             GeneralLedger::create([
                 'account_id' => 5,
-                'transaction_id' => $stransaction,
+                'transaction_id' => $stid,
                 'debit' => $grandTotal,
                 'credit' => 0,
                 'tdate' => $cdate,
@@ -343,7 +343,7 @@ class Purchaseservice
             $etid = $etransaction->id;
             GeneralLedger::create([
                 'account_id' => 5,
-                'transaction_id' => $etransaction,
+                'transaction_id' => $etid,
                 'credit' => $tcharges,
                 'debit' => 0,
                 'tdate' => $cdate,
@@ -376,7 +376,7 @@ class Purchaseservice
             $e_tid = $etransaction->id;
             GeneralLedger::create([
                 'account_id' => 5,
-                'transaction_id' => $etransaction,
+                'transaction_id' => $e_tid,
                 'debit' => $tcharges,
                 'credit' => 0,
                 'tdate' => $cdate,
