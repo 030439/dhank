@@ -55,28 +55,29 @@
                 <div class="row ">
                   <div class="col-md-6">
                     <label for="emailLarge" class="form-label">Quantity</label>
-                    <input type="text" id="emailLarge" class="form-control">
+                    <input type="text" id="emailLarge" name="qty" class="form-control">
                   </div>
                   <div class="col-md-6">
                     <label for="emailLarge" class="form-label">Labour Charges</label>
-                    <input type="text" id="labour-charges" class="form-control">
+                    <input type="text" id="labour-charges" name="charges" class="form-control">
                   </div>
                   <div class="col-md-6">
                     <label for="emailLarge" class="form-label">Narration</label>
-                    <input type="text" id="emailLarge" class="form-control">
+                    <input type="text" id="emailLarge" name="narration" class="form-control">
                   </div>
                   
                   <div class="col-md-6">
                     <label for="dobLarge" class="form-label">Date</label>
-                    <input type="date" id="dobLarge" class="form-control">
+                    <input type="date" name="edate" id="dobLarge" class="form-control">
                   </div>
                 </div>
               </div>
-             </form>
               <div class="modal-footer">
                 <button type="button" class="btn btn-label-secondary waves-effect" data-bs-dismiss="modal">Close</button>
-                <button type="button" class="save-changes btn btn-primary waves-effect waves-light">Save changes</button>
+                <button type="button" onclick="confirmForm();" class="save-changes btn btn-primary waves-effect waves-light">Save changes</button>
               </div>
+             </form>
+              
             </div>
           </div>
         </div>

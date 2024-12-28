@@ -313,11 +313,10 @@ class ProductionService
         $validate = Validator::make($this->request->all(), [
             'vendor' => 'required|exists:contacts,id',
             'product' => 'required|integer|exists:inventories,id',
-            'customer' => 'required',
-            'opening_qty' => 'required',
-            'opening_cost' => 'required',
-            'edate' => 'required',
-            'products*' => 'required|integer|exists:inventories,id',
+            'qty' => 'required',
+            'charges' => 'required',
+            'narration' => 'required',
+            'edate' => 'required'
         ]);
 
         if ($validate->fails()) {
@@ -334,48 +333,28 @@ class ProductionService
     
         try {
             $vendor = $this->request->input('vendor');
-            $customer = $this->request->input('customer');
             $product = $this->request->input('product');
-            $qty = $this->request->input('opening_qty');
-            $cost = $this->request->input('opening_cost');
+            $qty = $this->request->input('qty');
+            $charges = $this->request->input('charges');
             $edate = $this->request->input('edate');
-            $products = $this->request->input('products');
-            $issue_qty = $this->request->input('issue');
-            $req_qty = $this->request->input('req');
-            $issue_cost = $this->request->input('issue_cost');
-            $total=0;
-            foreach($products as $index=> $pro){
-                $cleanedCost = floatval(str_replace(',', '', $issue_cost[$index]));
-                $total += $cleanedCost;
-            }
+            $narration = $this->request->input('narration');
+
+            $labourCharges=0;
+             $labourCharges += $charges*$qty;
 
             $chck_if_product_issued=Production::where('finish_product',$product)->where('karigar',$vendor)->first();
            
-            if($chck_if_product_issued){
+        
+                $per_peice=$chck_if_product_issued->amount/$chck_if_product_issued->qty;
                 // $rec_amount=($chck_if_product_issued->amount/$chck_if_product_issued->qty)* $chck_if_product_issued->receive;
-                $chck_if_product_issued->qty += $qty;
-                $chck_if_product_issued->labour_charges = $cost;
-                $chck_if_product_issued->amount += $total;
+                $chck_if_product_issued->receive+= $qty;
+                $chck_if_product_issued->labour_charges = $charges;
+                $chck_if_product_issued->receive_amount += $per_peice*$qty;
                 // $chck_if_product_issued->amount += $rec_amount;
                 $chck_if_product_issued->save();
                 $lastInsertedId=$chck_if_product_issued->id;
 
-            }else{
-
-                $data = [
-                    'karigar'=>$vendor,
-                    'finish_product'=>$product,
-                    'qty'=>$qty,
-                    'labour_charges'=>$cost,
-                    'amount'=>$amount,
-                    'ref'=>$customer,
-                    'receive'=>0,
-                    'receive_amount'=>0,
-                    'edate'=>$edate,
-                ];
-                $production_=Production::create($data);
-                $lastInsertedId =$production_->id;
-            }
+     
             // $lastInsertedId = $production->id;
 
             foreach ($products as $index => $productId) {
