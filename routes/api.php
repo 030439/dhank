@@ -60,6 +60,13 @@ Route::middleware(['auth:sanctum','access'])->group(function () {
         Route::post("issuekvDetailListing/{pro}/{vid}",'issuekvDetailListing')->name('issue.material');
     });
 
+    Route::controller(SaleController::class)
+    ->prefix('sale')
+    ->group(function(){
+        Route::post('listing','listing')->name('designs.read');
+        Route::post('store','store')->name('sale.create');
+    });
+
 
     // roles routes
     Route::post('/roles-read', [RolePermissionController::class, 'getRoles'])->name('roles.read');

@@ -169,10 +169,7 @@ Route::middleware('auth')->group(function () {
     Route::controller(SaleController::class)
     ->prefix('sale')
     ->group(function(){
-        Route::get('list','index')->name('designs.index');
-        Route::post('listing','listing')->name('designs.read');
         Route::get('create','create')->name('sale.create');
-        Route::post('store','store')->name('designs.create');
     });
     
     Route::controller(KarahiController::class)

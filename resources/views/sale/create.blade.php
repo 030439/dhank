@@ -26,14 +26,6 @@
                     @endif
                 </select>
             </dd>
-            <dd class="col-sm-3">
-                <span class="fw-normal">Date</span>
-                <input type="text" name="cdate" id="cdate" class="form-control invoice-date" placeholder="YYYY-MM-DD" />
-            </dd>
-            <dd class="col-sm-3">
-                <span class="fw-normal">Transport Charges</span>
-                <input type="number" name="tcharges" id="tcharges" class="form-control" placeholder="000000" />
-            </dd>
             <dd class="col-md-3">
             <span class="fw-normal">Inventory Type </span>
               <select name="invType" class="form-select item-details mb-6" title="0"  id="inv-type-0">
@@ -42,6 +34,24 @@
                   <option value="finish" >Finish</option>
               </select>
             </dd>
+            <dd class="col-md-2">
+            <span class="fw-normal">Sale Type </span>
+              <select name="saleType" class="form-select mb-6" title="0"  id="sale-type">
+                  <option selected>Select Type</option>
+                  <option value="vp" >VP</option>
+                  <option value="local" >Local</option>
+                  <option value="export" >Export</option>
+              </select>
+            </dd>
+            <dd class="col-sm-2">
+                <span class="fw-normal">Date</span>
+                <input type="text" name="cdate" id="cdate" class="form-control invoice-date" placeholder="YYYY-MM-DD" />
+            </dd>
+            <dd class="col-sm-2">
+                <span class="fw-normal">Charges</span>
+                <input type="number" name="tcharges" id="tcharges" class="form-control" placeholder="000000" />
+            </dd>
+            
         </dl>
     </div>
     </div>
@@ -92,7 +102,7 @@
   </div>
   <hr class="my-0 mt-3">
   <div class="col-12 mt-2">
-      <button type="button" id="add-btn" class="btn btn-sm btn-primary" ><i class='ti ti-check'></i>Submit Purchase</button>
+      <button type="button" id="add-btn" class="btn btn-sm btn-primary" ><i class='ti ti-check'></i>Submit Sale</button>
     </div>
 </form>
 </div>

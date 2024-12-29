@@ -107,6 +107,7 @@ function confirmForm(event) {
         const supplier = document.getElementById("supplier-name").value;
         const tcharges = document.getElementById("tcharges").value;
         const cdate = document.getElementById("cdate").value;
+        const saleType = document.getElementById("sale-type").value;
         const invType = document.getElementById("inv-type-0").value;
 
         // Append them to the FormData object
@@ -114,7 +115,8 @@ function confirmForm(event) {
         formData.append("cdate", cdate);
         formData.append("tcharges", tcharges);
         formData.append("invType",invType);
-        fetch("/purchase/store", {
+        formData.append("saleType",saleType);
+        fetch("/api/sale/store", {
             method: "POST",
             body: formData,
             headers: {

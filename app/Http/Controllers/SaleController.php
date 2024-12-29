@@ -25,4 +25,8 @@ class SaleController extends Controller
         $suppliers=$this->saleservice->getContacts();
         return view('sale.create',compact("suppliers")); // Corrected syntax
     }
+
+    public function store(){
+        return $this->saleservice->store();
+    }
 }
