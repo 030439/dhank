@@ -20,6 +20,9 @@ return new class extends Migration
             $table->decimal('unitprice',10,2);
             $table->decimal('quantity',10,2);
             $table->decimal('total',10,2);
+            $table->string('currency');
+            $table->decimal('crate',10,2); //conversion rate
+            $table->decimal('ctotal',10,2); //ctotal
             $table->timestamps();
 
             $table->foreign('sid')

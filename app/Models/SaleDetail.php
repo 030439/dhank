@@ -12,6 +12,9 @@ class SaleDetail extends Model
     protected $fillable = [
         'pid',
         'invType',
+        'currency',
+        'crate',//currency rate
+        'ctotal',//conversion total
         'item',
         'unitprice',
         'production_cost',

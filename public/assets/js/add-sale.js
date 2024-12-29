@@ -106,12 +106,16 @@ function confirmForm(event) {
         const formData = new FormData(document.getElementById("source-item"));
         const supplier = document.getElementById("supplier-name").value;
         const tcharges = document.getElementById("tcharges").value;
+        const currency = document.getElementById("currency").value;
+        const crate = document.getElementById("conversion-rate").value;
         const cdate = document.getElementById("cdate").value;
         const saleType = document.getElementById("sale-type").value;
         const invType = document.getElementById("inv-type-0").value;
 
         // Append them to the FormData object
         formData.append("supplier", supplier);
+        formData.append("crate", crate);
+        formData.append("currency", currency);
         formData.append("cdate", cdate);
         formData.append("tcharges", tcharges);
         formData.append("invType",invType);
