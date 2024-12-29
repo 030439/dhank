@@ -16,7 +16,7 @@
     <div class="col-md-12 ">
         <dl class="row">
             <dd class="col-sm-3">
-                <span class="fw-normal">Supplier</span>
+                <span class="fw-normal">Customer</span>
                 <select class="form-select" name="supplier" id="supplier-name">
                     <option selected >Select</option>
                     @if($suppliers)
@@ -54,7 +54,6 @@
             <dd class="col-md-4 d-none" id="c-type">
             <span class="fw-normal">Currency Type </span>
               <select name="currency" id="currency" class="form-select mb-6" title="0" required>
-                  <option selected>Select Type</option>
                   <option value="PKR" >PKR</option>
                   <option value="SAR" >SAR</option>
                   <option value="AED" >AED</option>
@@ -63,7 +62,7 @@
             </dd>
             <dd class="col-sm-4 d-none" id="conversion">
                 <span class="fw-normal">Conversion</span>
-                <input type="number" name="conversion-rate" required id="conversion-rate" class="form-control" placeholder="000000" />
+                <input type="number" name="conversion-rate" required id="conversion-rate" value="1" class="form-control" placeholder="000000" />
             </dd>
 
             

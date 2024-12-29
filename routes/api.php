@@ -3,6 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UsersController;
+use App\Http\Controllers\SaleController;
 use App\Http\Controllers\RolePermissionController;
 use App\Http\Controllers\ChartOfAccount;
 use App\Http\Controllers\ContactController;

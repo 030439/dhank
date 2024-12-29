@@ -221,10 +221,22 @@ $("#add-btn").on('click',function(){
 
         $(document).on("change", "#sale-type", function () {
             const sale_type = $(this).val();
+            $(".invoice-item-price").val(0);
+            $(".invoice-item-qty").val(0);
+            $(".invoice-item-total").val(0);
+            $(".conversion-rate-total").val(0);
           
             $("#conversion").toggleClass("d-none", !(sale_type === "export" || sale_type === "vp"))
             $("#c-type").toggleClass("d-none", !(sale_type === "export" || sale_type === "vp"))
             $(".conversion-total").toggleClass("d-none", !(sale_type === "export" || sale_type === "vp"))
+          
+          });
+          $(document).on("change", "#currency", function () {
+            const sale_type = $(this).val();
+            $(".invoice-item-price").val(0);
+            $(".invoice-item-qty").val(0);
+            $(".invoice-item-total").val(0);
+            $(".conversion-rate-total").val(0);
           
           });
 

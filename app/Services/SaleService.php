@@ -174,6 +174,7 @@ class SaleService
     }
 
     public function store(){
+        dd($this->request);
         $validate = Validator::make($this->request->all(), [
             'supplier' => 'required|integer|exists:contacts,id',
             'tcharges' => 'required',
