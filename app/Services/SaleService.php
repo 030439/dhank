@@ -181,7 +181,7 @@ class SaleService
             'saleType' => 'required',
             'cdate' => 'required',
             'products.*' => 'required|integer|exists:inventories,id',
-            'price.*' => 'required|integer|min:1',
+            'price.*' => 'required|min:1',
             'qty.*' => 'required|integer',
             'total.*' => 'required',
             'invType.*' => 'required',
@@ -207,6 +207,13 @@ class SaleService
         $cdate = $this->request->input('cdate');
         $tcharges = $this->request->input('tcharges');
         $invType = $this->request->input('invType');
+
+        //conversion rate and currency
+
+        $currency = $this->request->input('currency');
+        $crate = $this->request->input('crate');
+        $ctotal = $this->request->input('ctotal');
+
         $grandTotal = 0;
     
         // Total price calculation
@@ -230,28 +237,37 @@ class SaleService
     
             foreach($products as $index => $item){    
 
-                if($saleType=="export"){
-                    $coa=4;
-                }elseif($invType=="finish"){
-                    $coa=5;
-                }
-                elseif($invType=="design"){
-                    $coa=6;
-                }
-                else{
-                    $coa="";
-                }
+                // if($saleType=="export"){
+                //     $coa=4;
+                // }elseif($invType=="finish"){
+                //     $coa=5;
+                // }
+                // elseif($invType=="design"){
+                //     $coa=6;
+                // }
+                // else{
+                //     $coa="";
+                // }
 
                     $inventory = Inventory::find($item);
 
                     $per_Item=$inventory->total_qty/$inventory->total_qty;
                     $production_cost=$per_Item*$qty[$index];
-                    
+
+                    if($inventory->total_qty<$qty[$index]){
+                        return response()->json([
+                            'success' => false,
+                            'message' =>"Required Sale Stock For" .$inventory->name ."is Not Available"
+                        ], 422);
+                    }
 
                     $pd = [
-                        'pid' => $lastInsertedId,
+                        'sid' => $lastInsertedId,
                         'invType' => $invType,
                         'item' => $item,
+                        'currency'=>$currency,
+                        'crate'=>$crate,//currency rate
+                        'ctotal'=>$ctotal,//conversion total
                         'production_cost'=>$production_cost,
                         'unitprice' => $price[$index],
                         'quantity' => $qty[$index],
@@ -269,6 +285,7 @@ class SaleService
                         $inventory->avg_cost -= $totals[$index];
                         $inventory->save();
                         // Now track inventory
+
                         InventoryTrack::create([
                             'inv_id' => $item,
                             'in' =>0,

@@ -225,14 +225,17 @@ $("#add-btn").on('click',function(){
             $(".invoice-item-qty").val(0);
             $(".invoice-item-total").val(0);
             $(".conversion-rate-total").val(0);
+            $("#currency").val('PKR');
+            $("#conversion-rate").val(1);
           
             $("#conversion").toggleClass("d-none", !(sale_type === "export" || sale_type === "vp"))
             $("#c-type").toggleClass("d-none", !(sale_type === "export" || sale_type === "vp"))
             $(".conversion-total").toggleClass("d-none", !(sale_type === "export" || sale_type === "vp"))
+            
           
           });
           $(document).on("change", "#currency", function () {
-            const sale_type = $(this).val();
+
             $(".invoice-item-price").val(0);
             $(".invoice-item-qty").val(0);
             $(".invoice-item-total").val(0);
