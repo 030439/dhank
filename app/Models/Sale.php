@@ -10,7 +10,7 @@ class Sale extends Model
     use HasFactory;
     protected $table="sales";
     protected $fillable = [
-        'supplier_id',
+        'customer_id',
         'edate',
         'tcharges',
         'saleType',

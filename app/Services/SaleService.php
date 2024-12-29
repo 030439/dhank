@@ -223,7 +223,7 @@ class SaleService
     
         try {
             $data = [
-                'supplier_id' => $supplier,
+                'customer_id' => $supplier,
                 'tcharges' => $tcharges,
                 'edate' => $cdate,
                 'saleType'=>$saleType,
@@ -237,17 +237,17 @@ class SaleService
     
             foreach($products as $index => $item){    
 
-                // if($saleType=="export"){
-                //     $coa=4;
-                // }elseif($invType=="finish"){
-                //     $coa=5;
-                // }
-                // elseif($invType=="design"){
-                //     $coa=6;
-                // }
-                // else{
-                //     $coa="";
-                // }
+                if($saleType=="inventory"){
+                    $coa=4;
+                }elseif($invType=="finish"){
+                    $coa=5;
+                }
+                elseif($invType=="design"){
+                    $coa=6;
+                }
+                else{
+                    $coa="";
+                }
 
                     $inventory = Inventory::find($item);
 
@@ -298,28 +298,38 @@ class SaleService
                         throw new Exception("Inventory record not found.");
                     }
             }
+
     
             // Create transactions and ledger entries
-            $transaction = Transaction::create([
-                'account_id' => $coa,
+            //check sale type 
+            if($saleType=="local"){
+                $sale_type_account=13;
+            }elseif($saleType=="vp"){
+                $sale_type_account=12;
+            }elseif($saleType=="export"){
+                $sale_type_account=14;
+            }
+
+            $stransaction = Transaction::create([
+                'account_id' => $sale_type_account,
                 'contact_id' => $supplier,
-                'debit' => $grandTotal,
-                'credit' => 0,
+                'debit' => 0,
+                'credit' => $grandTotal,
                 'narration' => "sale",
                 'transaction_type' => "sale",
                 'entry_id' => $lastInsertedId,
                 'tdate' => $cdate,
             ]);
-    
-            $tid = $transaction->id;
             GeneralLedger::create([
-                'account_id' => 2,
-                'contact_id' => $supplier,
-                'transaction_id' => $tid,
-                'debit' => $grandTotal,
-                'credit' => 0,
+                'account_id' => $sale_type_account,
+                // 'contact_id' => $supplier,
+                'transaction_id' => $$stransaction->id,
+                'debit' => 0,
+                'credit' => $grandTotal,
                 'tdate' => $cdate,
             ]);
+
+            
     
             $stransaction = Transaction::create([
                 'account_id' => 2,

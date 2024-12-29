@@ -127,7 +127,7 @@ class ChartsOfAccountService
     {   
         $validate = Validator::make($this->request->all(), [
             'account_name' => 'required',
-            'account_type' => 'required|in:asset,liability,equity,income,expense',
+            'account_type' => 'required|in:asset,liability,equity,revenue,expense',
             'parent_account_id' => 'nullable',
             'opening_balance' => 'required|numeric',
             'opening_balance_type' => 'required',
@@ -144,7 +144,7 @@ class ChartsOfAccountService
         }
         $validator = $validate->validated();
       
-        $startingCodes = ['asset' => '01', 'liability' => '02', 'equity' => '03', 'income' => '04', 'expense' => '05'];
+        $startingCodes = ['asset' => '01', 'liability' => '02', 'equity' => '03', 'revenue' => '04', 'expense' => '05'];
 
         DB::beginTransaction();
     

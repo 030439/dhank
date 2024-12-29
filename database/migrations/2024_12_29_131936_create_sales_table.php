@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('sales', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('supplier_id');
+            $table->unsignedBigInteger('customer_id');
             $table->date('edate');
             $table->decimal('tcharges',10,2);
             $table->string('saleType');
@@ -21,7 +21,7 @@ return new class extends Migration
             $table->softDeletes();
             $table->timestamps();
 
-            $table->foreign('supplier_id')
+            $table->foreign('customer_id')
             ->references('id')
             ->on('contacts')
             ->onDelete('cascade'); // Cascade delete

@@ -40,7 +40,7 @@
                     <div class="col-md-4">
                         <label for="raw_material_id-0" class="form-label">Raw Product/Inventory </label>
                         <div class="dropdown bootstrap-select w-100 dropup">
-                            <select id="raw_material_id-0" name="products[]" title="0" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                            <select id="raw_material_id-0" name="products[]" title="0" class="form-control w-100" data-style="btn-default" data-live-search="true" tabindex="null">
                                 <option selected >Select</option>
                                 @if($inventory)
                                 @foreach($inventory as $product)
