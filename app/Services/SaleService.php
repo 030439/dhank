@@ -4,10 +4,10 @@ namespace App\Services;
 
 use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
-use App\Models\Purchase;
+use App\Models\Sale;
 use App\Models\Inventory;
 use App\Models\InventoryTrack;
-use App\Models\PurchaseDetail;
+use App\Models\SaleDetail;
 use App\Models\ExpenseLedger;
 use App\Models\ContactLedger;
 use App\Models\Transaction;
@@ -47,16 +47,16 @@ class SaleService
         $searchValue = $this->request->get('search')['value']; // This is the value you want to search for
         
         $columns = [
-            'purchases.id as id',
-            'purchases.edate',
-            'purchases.tcharges',
-            'purchases.gtotal',
+            'sales.id as id',
+            'sales.edate',
+            'sales.tcharges',
+            'sales.gtotal',
             'contacts.name as supplier',
         ];
         $joins = [
             [
                 'table' => 'contacts',
-                'first' => 'purchases.supplier_id',
+                'first' => 'sales.supplier_id',
                 'operator' => '=',
                 'second' => 'contacts.id',
                 'type'=>'leftJoin'
@@ -75,7 +75,7 @@ class SaleService
         $conditions=[];
         // Fetch the records using QueryTrait's fetchRecords method
         $result = $this->fetchRecords(
-            "purchases",
+            "sales",
             $columns,
             $conditions,
             $filters,
@@ -113,17 +113,17 @@ class SaleService
         $searchValue = $this->request->get('search')['value']; // This is the value you want to search for
         
         $columns = [
-            'purchase_detail.id as id',
-            'purchase_detail.unitprice as unitprice',
-            'purchase_detail.total as total',
-            'purchase_detail.quantity as quantity',
+            'sale_detail.id as id',
+            'sale_detail.unitprice as unitprice',
+            'sale_detail.total as total',
+            'sale_detail.quantity as quantity',
             'inventories.name as name',
             'units.name as unit',
         ];
         $joins = [
             [
                 'table' => 'inventories',
-                'first' => 'purchase_detail.item',
+                'first' => 'sale_detail.item',
                 'operator' => '=',
                 'second' => 'inventories.id',
                 'type'=>'leftJoin'
@@ -142,15 +142,15 @@ class SaleService
         if (!empty($searchValue)) {
             // Using an associative array instead of a nested array
             $filters['inventories.name'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
-            $filters['purchase_detail.unitprice'] = '%' . $searchValue . '%';
-            $filters['purchase_detail.quantity'] = '%' . $searchValue . '%';
+            $filters['sale_detail.unitprice'] = '%' . $searchValue . '%';
+            $filters['sale_detail.quantity'] = '%' . $searchValue . '%';
             $filters['units.name'] = '%' . $searchValue . '%';
-            $filters['purchase_detail.total'] = '%' . $searchValue . '%';
+            $filters['sale_detail.total'] = '%' . $searchValue . '%';
         }
-       $conditions[] = ['purchase_detail.pid', '=', $id];
+       $conditions[] = ['sale_detail.pid', '=', $id];
         // Fetch the records using QueryTrait's fetchRecords method
         $result = $this->fetchRecords(
-            "purchase_detail",
+            "sale_detail",
             $columns,
             $conditions,
             $filters,
@@ -175,7 +175,7 @@ class SaleService
 
     public function store(){
         $validate = Validator::make($this->request->all(), [
-            'supplier' => 'required|unique:inventories,name',
+            'supplier' => 'required|integer|exists:contacts,id',
             'tcharges' => 'required',
             'saleType' => 'required',
             'cdate' => 'required',
@@ -218,31 +218,18 @@ class SaleService
                 'supplier_id' => $supplier,
                 'tcharges' => $tcharges,
                 'edate' => $cdate,
+                'saleType'=>$saleType,
                 'gtotal' => $grandTotal,
                 'created_at' => now(),
                 'updated_at' => now(),
             ];
-            
-            $lastInsertedId = Purchase::create($data);
+
+            $lastInsertedId = Sale::create($data);
             // $lastInsertedId = $inventory->id;
     
-            foreach($products as $index => $item){
-                $pd = [
-                    'pid' => $lastInsertedId,
-                    'invType' => $invType,
-                    'item' => $item,
-                    'unitprice' => $price[$index],
-                    'quantity' => $qty[$index],
-                    'total' => $totals[$index],
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ];
-                // Purchase detail for deep detail of purchase
-            
-                PurchaseDetail::create($pd);
-    
-               
-                if($invType=="inventory"){
+            foreach($products as $index => $item){    
+
+                if($saleType=="export"){
                     $coa=4;
                 }elseif($invType=="finish"){
                     $coa=5;
@@ -253,29 +240,45 @@ class SaleService
                 else{
                     $coa="";
                 }
-    
-                if($coa>0) {
+
                     $inventory = Inventory::find($item);
+
+                    $per_Item=$inventory->total_qty/$inventory->total_qty;
+                    $production_cost=$per_Item*$qty[$index];
+                    
+
+                    $pd = [
+                        'pid' => $lastInsertedId,
+                        'invType' => $invType,
+                        'item' => $item,
+                        'production_cost'=>$production_cost,
+                        'unitprice' => $price[$index],
+                        'quantity' => $qty[$index],
+                        'total' => $totals[$index],
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ];
+                    // Sale detail for deep detail of Sale
+                
+                    SaleDetail::create($pd);
+
                   
                     if ($inventory) {
-                        $inventory->total_qty += $qty[$index];
-                        $inventory->avg_cost += $totals[$index];
+                        $inventory->total_qty -= $qty[$index];
+                        $inventory->avg_cost -= $totals[$index];
                         $inventory->save();
                         // Now track inventory
                         InventoryTrack::create([
                             'inv_id' => $item,
-                            'in' => $qty[$index],
-                            'out' => 0,
+                            'in' =>0,
+                            'out' =>  $qty[$index],
                             'total_cost' => $totals[$index],
-                            'narrtion' => 'purchase',
+                            'narrtion' => 'sale',
                             'entry_id' => $lastInsertedId,
                         ]);
                     } else {
                         throw new Exception("Inventory record not found.");
                     }
-                }else{
-                    throw new Exception("Inventory record not found.");
-                }
             }
     
             // Create transactions and ledger entries
@@ -284,8 +287,8 @@ class SaleService
                 'contact_id' => $supplier,
                 'debit' => $grandTotal,
                 'credit' => 0,
-                'narration' => "purchase",
-                'transaction_type' => "purchase",
+                'narration' => "sale",
+                'transaction_type' => "sale",
                 'entry_id' => $lastInsertedId,
                 'tdate' => $cdate,
             ]);
@@ -305,8 +308,8 @@ class SaleService
                 'contact_id' => $supplier,
                 'debit' => $grandTotal,
                 'credit' => 0,
-                'narration' => "purchase",
-                'transaction_type' => "purchase",
+                'narration' => "sale",
+                'transaction_type' => "sale",
                 'entry_id' => $lastInsertedId,
                 'tdate' => $cdate,
             ]);
@@ -326,7 +329,7 @@ class SaleService
                 'received_vid' => "",
                 'credit' => $grandTotal,
                 'debit' => 0,
-                'narration' => "Material Purchase",
+                'narration' => "Material sale",
                 'status' => 1,
             ]);
             //expnse effect for contacts
@@ -394,17 +397,17 @@ class SaleService
             ]);
 
 
-            logAction('Purchase Created ', $lastInsertedId);
+            logAction('sale Created ', $lastInsertedId);
             DB::commit();
     
             // Success response
             return response()->json([
-                'message' => 'Purchase created successfully!',
+                'message' => 'sale created successfully!',
                 'success' => true
             ]);
         } catch (\Exception $e) {
             DB::rollBack();
-            \Log::error('Error creating purchase: ' . $e->getMessage());
+            \Log::error('Error creating sale: ' . $e->getMessage());
             return response()->json([
                 'message' => $e->getMessage(),
                 'success' => false

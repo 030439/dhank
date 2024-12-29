@@ -14,6 +14,7 @@ class SaleDetail extends Model
         'invType',
         'item',
         'unitprice',
+        'production_cost',
         'quantity',
         'total',
     ];

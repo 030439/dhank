@@ -175,6 +175,7 @@ $("#add-btn").on('click',function(){
     // Field Formatting with Cleave.js
     var e = document.querySelectorAll(".invoice-item-price"),
         t = document.querySelectorAll(".invoice-item-qty"),
+        x = document.querySelectorAll(".conversion-rate-total"),
         n = document.querySelectorAll(".date-picker"),
         o = document.querySelector(".invoice-date");
     e &&
@@ -183,6 +184,10 @@ $("#add-btn").on('click',function(){
         });
     t &&
         t.forEach(function (e) {
+            new Cleave(e, { delimiter: "", numeral: !0 });
+        });
+    x &&
+        x.forEach(function (e) {
             new Cleave(e, { delimiter: "", numeral: !0 });
         });
     n &&
@@ -210,6 +215,15 @@ $("#add-btn").on('click',function(){
             itemsByType(get_id,type_);
         });
 
+        $(document).on("change", "#sale-type", function () {
+            const sale_type = $(this).val();
+          
+            $("#conversion").toggleClass("d-none", !(sale_type === "export" || sale_type === "vp"))
+            $("#c-type").toggleClass("d-none", !(sale_type === "export" || sale_type === "vp"))
+            $(".conversion-total").toggleClass("d-none", !(sale_type === "export" || sale_type === "vp"))
+          
+          });
+
         // Repeater Functionality
         $(".source-item").repeater({
             show: function () {
@@ -225,9 +239,16 @@ $("#add-btn").on('click',function(){
                             let baseWithoutDigit = baseName.replace(/\d+/, ""); // Remove the old number
                             let newId = `${baseWithoutDigit}${rowIndex}`; // Append the new number
                             $(this).attr("id", newId);
+
+                            var _sale_type_=$("#sale-type").val();
+                            $(".conversion-total").toggleClass("d-none", !(_sale_type_ === "export" || _sale_type_ === "vp"))
+                            
+
                             var get_id=("products");
                             var type_=$(".item-details").val();
                              itemsByTypes("product-"+rowIndex,type_);
+
+                            
                     });
 
                 // Initialize tooltips dynamically
@@ -247,8 +268,9 @@ $("#add-btn").on('click',function(){
         // Real-Time Calculations for Total Price
         $(document).on(
             "input",
-            ".invoice-item-price, .invoice-item-qty",
+            ".invoice-item-price, .invoice-item-qty, conversion-rate-total",
             function () {
+                const cr=$("#conversion-rate").val();
                 const $row = $(this).closest(".repeater-wrapper");
                 const price =
                     parseFloat(
@@ -258,9 +280,16 @@ $("#add-btn").on('click',function(){
                     parseFloat(
                         $row.find(".invoice-item-qty").val().replace(",", "")
                     ) || 0;
+                // const ct =
+                //     parseFloat(
+                //         $row.find(".conversion-rate-total").val().replace(",", "")
+                //     ) || 0;
                 $row
                     .find(".invoice-item-total")
                     .val((price * qty).toFixed(2));
+                $row
+                    .find(".conversion-rate-total")
+                    .val((price/cr * qty).toFixed(2));
             }
         );
     });

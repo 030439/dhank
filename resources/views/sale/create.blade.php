@@ -34,23 +34,38 @@
                   <option value="finish" >Finish</option>
               </select>
             </dd>
-            <dd class="col-md-2">
-            <span class="fw-normal">Sale Type </span>
-              <select name="saleType" class="form-select mb-6" title="0"  id="sale-type">
-                  <option selected>Select Type</option>
-                  <option value="vp" >VP</option>
-                  <option value="local" >Local</option>
-                  <option value="export" >Export</option>
-              </select>
-            </dd>
-            <dd class="col-sm-2">
+            <dd class="col-sm-3">
                 <span class="fw-normal">Date</span>
                 <input type="text" name="cdate" id="cdate" class="form-control invoice-date" placeholder="YYYY-MM-DD" />
             </dd>
-            <dd class="col-sm-2">
+            <dd class="col-sm-3">
                 <span class="fw-normal">Charges</span>
                 <input type="number" name="tcharges" id="tcharges" class="form-control" placeholder="000000" />
             </dd>
+            <dd class="col-md-4">
+              <span class="fw-normal">Sale Type </span>
+              <select name="saleType" class="form-control mb-6" title="0"  id="sale-type">
+                    <option selected>Select Type</option>
+                    <option value="vp" >VP</option>
+                    <option value="local" >Local</option>
+                    <option value="export" >Export</option>
+                </select>
+            </dd>
+            <dd class="col-md-4 d-none" id="c-type">
+            <span class="fw-normal">Currency Type </span>
+              <select name="currency" id="currency" class="form-select mb-6" title="0" required>
+                  <option selected>Select Type</option>
+                  <option value="PKR" >PKR</option>
+                  <option value="SAR" >SAR</option>
+                  <option value="AED" >AED</option>
+                  <option value="USD" >USD</option>
+              </select>
+            </dd>
+            <dd class="col-sm-4 d-none" id="conversion">
+                <span class="fw-normal">Conversion</span>
+                <input type="number" name="conversion-rate" required id="conversion-rate" class="form-control" placeholder="000000" />
+            </dd>
+
             
         </dl>
     </div>
@@ -65,7 +80,7 @@
       <div class="d-flex border rounded position-relative pe-0">
         <div class="row w-100 p-6">
         
-          <div class="col-md-6 col-12 ">
+          <div class="col-md-4 col-12 ">
           
             <div class=" -select w-100 dropup">
             <label class="form-label" for="qty-0">Item</label>
@@ -86,6 +101,10 @@
             <div class="col-md-2">
                 <label class="form-label" for="total-0">Total</label>
                 <input type="text" id="total-0" class="form-control invoice-item-total" placeholder="000000" name="total[]" />
+            </div>
+            <div class="col-md-2 d-none conversion-total">
+                <label class="form-label" for="total-0">Conversion Total</label>
+                <input type="text" id="conversion-t-0" class="form-control conversion-rate-total" placeholder="000000" name="ctotal[]" />
             </div>
         </div>
         <div class="d-flex flex-column align-items-center justify-content-between border-start p-2">
@@ -179,6 +198,6 @@
 <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
 <script src="../../assets/js/add-sale.js"></script>
 <script>
-     $("#supplier-name").select2();
+     $("#supplier-name").select2()
 </script>
 @endsection 

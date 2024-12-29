@@ -16,6 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('sid');
             $table->string('invType');
             $table->unsignedBigInteger('item');
+            $table->decimal('production_cost',10,2);
             $table->decimal('unitprice',10,2);
             $table->decimal('quantity',10,2);
             $table->decimal('total',10,2);
