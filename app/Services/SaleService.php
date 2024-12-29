@@ -177,6 +177,7 @@ class SaleService
         $validate = Validator::make($this->request->all(), [
             'supplier' => 'required|unique:inventories,name',
             'tcharges' => 'required',
+            'saleType' => 'required',
             'cdate' => 'required',
             'products.*' => 'required|integer|exists:inventories,id',
             'price.*' => 'required|integer|min:1',
@@ -199,6 +200,7 @@ class SaleService
         $products = $this->request->input('products');
         $price = $this->request->input('price');
         $qty = $this->request->input('qty');
+        $saleType = $this->request->input('saleType');
         $totals = $this->request->input('total');
         $supplier = $this->request->input('supplier');
         $cdate = $this->request->input('cdate');
@@ -220,8 +222,7 @@ class SaleService
                 'created_at' => now(),
                 'updated_at' => now(),
             ];
-    
-            // First general detail for purchase goes in the purchases table
+            
             $lastInsertedId = Purchase::create($data);
             // $lastInsertedId = $inventory->id;
     
