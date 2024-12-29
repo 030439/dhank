@@ -212,6 +212,26 @@ class InventoryService
             'types' => $accounts
         ]);
     }
+
+    public function getInventoryProductsByTypeForSale(){
+        $type=$this->request->input('type');
+        if($type=="inventory"){
+            $parentAccounts = Inventory::select('id','name')->where('type','!=','finish')->get();
+        }elseif($type=="finish"){
+            $parentAccounts = Inventory::select('id','name')->where('type',$type)->get();
+        }
+        $accounts=$parentAccounts->map(function ($parentAccount) {
+            return [
+                'value' => $parentAccount->id, // assuming 'id' is a unique identifier
+                'label' => $parentAccount->name // assuming 'name' holds the display name
+            ];
+        });
+        return response()->json([
+            'success' => true,
+            'types' => $accounts
+        ]);
+    }
+
     public function getInventoryItemQty(){
         $id=$this->request->input('item');
         $qty = Inventory::select('total_qty')->where('id',$id)->first();
