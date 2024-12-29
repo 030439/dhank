@@ -40,7 +40,6 @@
                   <option selected>Select Type</option>
                   <option value="inventory" >Raw Products</option>
                   <option value="finish" >Finish</option>
-                  <option value="design" >Design</option>
               </select>
             </dd>
         </dl>
@@ -168,7 +167,7 @@
 
 <!-- Page-specific JS -->
 <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
-<script src="../../assets/js/add-purchase.js"></script>
+<script src="../../assets/js/add-sale.js"></script>
 <script>
      $("#supplier-name").select2();
 </script>

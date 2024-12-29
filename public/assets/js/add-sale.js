@@ -36,7 +36,7 @@ function populateDropdowns(selectId, items) {
 function itemsByType(id,type) {
     $.ajax({
         method: "POST",
-        url: "/inventory/get-inventory-item-by-type",
+        url: "/inventory/get-inventory-item-by-type-for-sale",
         data:{type:type},
         headers: {
             "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
@@ -61,7 +61,7 @@ function itemsByType(id,type) {
 function itemsByTypes(id,type) {
     $.ajax({
         method: "POST",
-        url: "/inventory/get-inventory-item-by-type-for-sale",
+        url: "/inventory/get-inventory-item-by-type",
         data:{type:type},
         headers: {
             "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
