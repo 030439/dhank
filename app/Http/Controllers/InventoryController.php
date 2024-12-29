@@ -40,6 +40,9 @@ class InventoryController extends Controller
     public function getInventoryProductsByType(){
         return $this->inventoryservice->getInventoryProductsByType();
     }
+    public function getInventoryProductsByTypeForSale(){
+        return $this->inventoryservice->getInventoryProductsByTypeForSale();
+    }
     public function getInventoryItemQty(){
         return $this->inventoryservice->getInventoryItemQty();
     }

@@ -109,6 +109,8 @@ Route::middleware('auth')->group(function () {
         Route::post('get-inventory-item-by-type','getInventoryProductsByType');
         Route::post("get-inventory-item-qty","getInventoryItemQty");
         Route::post("get-machines","getMachines");
+
+        Route::post('get-inventory-item-by-type-for-sale','getInventoryProductsByTypeForSale');
     });
     //Finish Products controller
     Route::controller(FinishController::class)

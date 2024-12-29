@@ -1,15 +1,15 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Services\Purchaseservice;
+use App\Services\SaleService;
 use Illuminate\Http\Request;
 
 class SaleController extends Controller
 {
-    protected $purchaseservice;
-    public function __construct(Purchaseservice $purchaseservice)
+    protected $saleservice;
+    public function __construct(SaleService $saleservice)
     {
-        $this->purchaseservice = $purchaseservice;
+        $this->saleservice = $saleservice;
        
     }
     //inventory index 
@@ -18,11 +18,11 @@ class SaleController extends Controller
         return view('purchase.index');
     }
     public function listing(){
-        return $this->purchaseservice->listing();
+        return $this->saleservice->listing();
     }
     public function create()
     {
-        $suppliers=$this->purchaseservice->getSuppliers();
+        $suppliers=$this->saleservice->getContacts();
         return view('sale.create',compact("suppliers")); // Corrected syntax
     }
 }
