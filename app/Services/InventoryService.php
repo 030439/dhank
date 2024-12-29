@@ -30,9 +30,10 @@ class InventoryService
 
     public function listing()
     {
-        // Use request parameters with fallback defaults
         $perPage = $this->request->input('length', 10);
         $page = $this->request->input('page', 1);
+ $start = $this->request->input('start', 0);
+        $length = $this->request->input('length', 10);
         $joins = $this->request->input('joins', []);
         $orderColumn = $this->request->input('orderColumn', 'id');
         $orderDirection = $this->request->input('orderDirection', 'asc');
@@ -85,7 +86,7 @@ class InventoryService
             $groupBy ,
             $having ,
             $perPage ,
-            $page ,
+           $page = ($start / $length) + 1 ,
             $paginate = true
         );
 

@@ -27,9 +27,10 @@ class AccountService
 
     public function getAll()
     {
-        // Use request parameters with fallback defaults
         $perPage = $this->request->input('length', 10);
         $page = $this->request->input('page', 1);
+ $start = $this->request->input('start', 0);
+        $length = $this->request->input('length', 10);
         $joins = $this->request->input('joins', []);
         $orderColumn = $this->request->input('orderColumn', 'id');
         $orderDirection = $this->request->input('orderDirection', 'asc');
@@ -62,7 +63,7 @@ class AccountService
             $groupBy ,
             $having ,
             $perPage ,
-            $page ,
+           $page = ($start / $length) + 1 ,
             $paginate = true
         );
 
@@ -266,9 +267,10 @@ class AccountService
 
     public function getPaymentsVoucher()
     {
-        // Use request parameters with fallback defaults
         $perPage = $this->request->input('length', 10);
         $page = $this->request->input('page', 1);
+ $start = $this->request->input('start', 0);
+        $length = $this->request->input('length', 10);
         $joins = $this->request->input('joins', []);
         $orderColumn = $this->request->input('orderColumn', 'id');
         $orderDirection = $this->request->input('orderDirection', 'asc');
@@ -346,7 +348,7 @@ class AccountService
             $groupBy ,
             $having ,
             $perPage ,
-            $page ,
+           $page = ($start / $length) + 1 ,
             $paginate = true
         );
 
@@ -376,9 +378,10 @@ class AccountService
     //get all expenses
     public function getExpenses()
     {
-        // Use request parameters with fallback defaults
         $perPage = $this->request->input('length', 10);
         $page = $this->request->input('page', 1);
+ $start = $this->request->input('start', 0);
+        $length = $this->request->input('length', 10);
         $joins = $this->request->input('joins', []);
         $orderColumn = $this->request->input('orderColumn', 'id');
         $orderDirection = $this->request->input('orderDirection', 'asc');
@@ -457,7 +460,7 @@ class AccountService
             $groupBy ,
             $having ,
             $perPage ,
-            $page ,
+           $page = ($start / $length) + 1 ,
             $paginate = true
         );
 
@@ -473,9 +476,10 @@ class AccountService
     //get payment listing
     public function getPayments()
     {
-        // Use request parameters with fallback defaults
         $perPage = $this->request->input('length', 10);
         $page = $this->request->input('page', 1);
+ $start = $this->request->input('start', 0);
+        $length = $this->request->input('length', 10);
         $joins = $this->request->input('joins', []);
         $orderColumn = $this->request->input('orderColumn', 'id');
         $orderDirection = $this->request->input('orderDirection', 'asc');
@@ -554,7 +558,7 @@ class AccountService
             $groupBy ,
             $having ,
             $perPage ,
-            $page ,
+           $page = ($start / $length) + 1 ,
             $paginate = true
         );
 
