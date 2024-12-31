@@ -153,6 +153,7 @@ class ContactService
             ], 422); // Unprocessable Entity
         }
         $validator = $validate->validated();
+        $opening_balance_type=$validator['opening_balance_type'];
         DB::beginTransaction();
         $startingCodes = ['asset' => '01', 'liability' => '02', 'equity' => '03', 'revenue' => '04', 'expense' => '05'];
         try {
@@ -160,10 +161,7 @@ class ContactService
             $prefix = $startingCodes[$validator['sub']] ?? null;
 
             $parentCode =$validator['sub'];
-            //  optional(
-            //     ChartsOfAccount::where('account_code', $validator['sub'])->first()
-            // )->account_code;
-    // dd($parentCode);
+
             $latestCode = Contact::where('type', $validator['sub'] ?? null)
                 ->where('code', 'like', $parentCode ? "$parentCode-%" : "$prefix-%")
                 ->orderBy('code', 'asc')
@@ -189,6 +187,43 @@ class ContactService
             ]);
             // $lastInsertedId = $newAccount->id;
             logAction('Contact Created ', $lastInsertedId);
+            if($opening_balance_type=="Debit"){
+                $credit=0;
+                $debit=$opening_balance_type;
+            }else{
+                $debit=0;
+                $credit=$opening_balance_type;
+            }
+            $stransaction = Transaction::create([
+                'account_id' => 2,
+                'contact_id' => $supplier,
+                'debit' => $grandTotal,
+                'credit' => 0,
+                'narration' => "purchase",
+                'transaction_type' => "purchase",
+                'entry_id' => $lastInsertedId,
+                'tdate' => $cdate,
+            ]);
+    
+            $stid = $stransaction->id;
+            GeneralLedger::create([
+                'account_id' => 5,
+                'transaction_id' => $stid,
+                'debit' => $grandTotal,
+                'credit' => 0,
+                'tdate' => $cdate,
+            ]);
+    
+            ContactLedger::create([
+                'contact_id' => $supplier,
+                'payment_vid' => "",
+                'received_vid' => "",
+                'credit' => $grandTotal,
+                'debit' => 0,
+                'narration' => "Material Purchase",
+                'status' => 1,
+            ]);
+
             DB::commit();
             
         

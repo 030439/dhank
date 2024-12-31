@@ -36,9 +36,9 @@ $(function() {
             },
             columns: [   // Map to 'name' in the returned JSON
                 { data: 'id',title:"type" },       // Map to 'id' in the returned JSON
+                { data: 'id',title:"code" },
                 { data: 'id',title:"name" },     // Map to 'name' in the returned JSON
-                { data: 'id',title:"phone" },   
-                { data: 'id',title:"cnic" },  
+                { data: 'id',title:"phone" },  
                 { data: 'id',title:"opening_balance" },
                 { data: 'id',title:"balance_type" },
                 { data: 'id',title:"actions" },    
@@ -54,23 +54,23 @@ $(function() {
                 {
                     targets: 1,
                     render: function(t, e, a, s) {
+                        return '<span class="text-heading">' + a.code + "</span>";
+                    }
+                },
+                {
+                    targets: 2,
+                    render: function(t, e, a, s) {
                         return '<span class="text-heading">' + a.name + "</span>";
                     }
                     
                 },
                 {
-                    targets: 2,
+                    targets: 3,
                     render: function(t, e, a, s) {
                         return '<span class="text-heading">' + a.phone + "</span>";
                     }
                 },
                 
-                {
-                    targets: 3,
-                    render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.cnic + "</span>";
-                    }
-                },
                 {
                     targets: 4,
                     render: function(t, e, a, s) {
