@@ -13,7 +13,8 @@ return new class extends Migration
     {
         Schema::create('contacts', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('type'); 
+            $table->string('type'); 
+            $table->string('code'); 
             $table->string('name'); 
             $table->string('phone'); 
             $table->string('address'); 
@@ -25,8 +26,8 @@ return new class extends Migration
             $table->softDeletes();
             //feorign id type for connection with contact type table
             $table->foreign('type')
-            ->references('id')
-            ->on('contact_type')
+            ->references('account_code')
+            ->on('chart_of_accounts')
             ->onDelete('cascade'); 
         });
     }

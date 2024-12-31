@@ -157,6 +157,7 @@ class ContactService
         try {
             $lastInsertedId=Contact::create([
                 'type' => $this->request->input('type'),
+                'code'=>$code,
                 'name' =>  $this->request->input('name'),
                 'phone' =>  $this->request->input('phone'),
                 'address' =>  $this->request->input('address'),

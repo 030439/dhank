@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('chart_of_accounts', function (Blueprint $table) {
-            $table->integer('account_id');
+            $table->id('account_id');
             $table->string('account_code')->nullable()->unique();  // Ensure this is unique
             $table->string('account_name')->nullable()->unique(); 
             $table->string('account_type');

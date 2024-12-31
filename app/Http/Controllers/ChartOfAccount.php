@@ -32,4 +32,8 @@ class ChartOfAccount extends Controller
         $result = $this->chartsofaccountservice->store();
         return ($result);
     }
+    public function getSubAccounts(){
+        $result = $this->chartsofaccountservice->getSubAccounts();
+        return ($result);
+    }
 }

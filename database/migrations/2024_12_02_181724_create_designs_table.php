@@ -18,10 +18,11 @@ return new class extends Migration
             $table->string('code');
             $table->string('image');
             $table->timestamps();
-            $table->foreign('pid')
-            ->references('id')
-            ->on('inventories')
-            ->onDelete('cascade');
+
+            // $table->foreign('pid')
+            // ->references('id')
+            // ->on('inventories')
+            // ->onDelete('cascade');
         });
     }
 

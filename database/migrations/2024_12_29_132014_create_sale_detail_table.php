@@ -27,7 +27,7 @@ return new class extends Migration
 
             $table->foreign('sid')
             ->references('id')
-            ->on('sale')
+            ->on('sales')
             ->onDelete('cascade');
 
             $table->foreign('item')

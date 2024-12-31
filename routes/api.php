@@ -31,7 +31,7 @@ Route::middleware(['auth:sanctum','access'])->group(function () {
         Route::post('listing','listing')->name('charts.read');
         Route::post('store','store')->name('charts.create');
         Route::post('delete','destroy')->name('charts.delete');
-        Route::post("get-sub-contacts",'getSubAccounts');
+        Route::post("get-sub-contacts",'getSubAccounts')->name('charts.read');
     });
     Route::controller(ContactController::class)
     ->prefix('contacts')

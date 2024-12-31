@@ -246,6 +246,21 @@ class ChartsOfAccountService
                 'name' => $contactType->name,
             ];
         });
+    }
+
+    public function getSubAccounts(){
+        $id=$this->request->input('id');
+        $parentAccounts= ChartsOfAccount::select('account_code', 'account_name')->where('parent_account_id',$id)->get();
+        $accounts=$parentAccounts->map(function ($parentAccount) {
+            return [
+                'value' => $parentAccount->account_code, // assuming 'id' is a unique identifier
+                'label' => $parentAccount->account_name // assuming 'name' holds the display name
+            ];
+        });
+        return response()->json([
+            'success' => true,
+            'accounts' => $accounts
+        ]);
         
     }
 

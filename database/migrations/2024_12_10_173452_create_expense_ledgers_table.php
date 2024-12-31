@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('expense_ledgers', function (Blueprint $table) {
             $table->id();
-            $table->integer('coa'); //chart of account 
+            $table->unsignedBigInteger('coa'); //chart of account 
             $table->string('narration');
             $table->string('debit');
             $table->string('credit');

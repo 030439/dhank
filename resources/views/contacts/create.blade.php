@@ -25,8 +25,8 @@
                 <div class="dropdown bootstrap-select w-100 dropup">
                     <select id="accountType" name="type" class="form-control w-100" data-style="btn-default" data-live-search="true" tabindex="null">
                     <option selected >Select</option>
-                        <option value="01-03">RECEIVEABLE ACCOUNT</option>
-                        <option value="02-01">VENDORS ACCOUNT</option>
+                        <option value="24">RECEIVEABLE ACCOUNT</option>
+                        <option value="28">VENDORS ACCOUNT</option>
                     </select>
                 </div>
               </div>
@@ -119,16 +119,17 @@
                 });
                 $("#"+selectId).select2();
             }
-            function parentAccount(id) {
+            function getSubAccount(id) {
                 $.ajax({
                     method: "POST",
-                    url: "/api/charts-of-account/get-sub-contacts",
+                    url: "/api/chartsofaccount/get-sub-contacts",
+                    data:{id:id},
                     headers: {
                         "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
                     },
                     success: function(data) {
                         if (data.success) {
-                            populateDropdown(id, data.products);
+                            populateDropdown("sub-accounts", data.accounts);
                         } else {
                             showToast("Error: " + data.message, "danger");
                         }
@@ -145,8 +146,8 @@
             }
           
             $(document).on("change", "#accountType", function () {
-                var item = $(this).val();
-                alert(item);
+                var account = $(this).val();
+                getSubAccount(account);
             });
           });
         </script>
