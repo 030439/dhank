@@ -23,13 +23,18 @@
               <div class="col-md-4">
                 <label for="accountType" class="form-label">Account Type </label>
                 <div class="dropdown bootstrap-select w-100 dropup">
-                    <select id="accountType" name="type" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                    <select id="accountType" name="type" class="form-control w-100" data-style="btn-default" data-live-search="true" tabindex="null">
                     <option selected >Select</option>
-                        @if($types)
-                        @foreach($types as $type)
-                        <option value="{{$type['id']}}">{{$type['name']}}</option>
-                        @endforeach
-                        @endif
+                        <option value="01-03">RECEIVEABLE ACCOUNT</option>
+                        <option value="02-01">VENDORS ACCOUNT</option>
+                    </select>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <label for="accountType" class="form-label">Account Type </label>
+                <div class="dropdown bootstrap-select w-100 dropup">
+                    <select id="sub-accounts" name="sub" class="select2 form-select form-select-lg select2-hidden-accessible" data-style="btn-default" data-live-search="true" tabindex="null">
+                 
                     </select>
                 </div>
               </div>
@@ -48,7 +53,7 @@
                 <div class="col-md-4">
                     <label for="balance-type" class="form-label">Balance Type </label>
                     <div class="dropdown bootstrap-select w-100 dropup">
-                        <select id="balance-type" name="opening_balance_type" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                        <select id="balance-type" name="opening_balance_type" class="form-control w-100" data-style="btn-default" data-live-search="true" tabindex="null">
                             <option data-tokens="credit">Credit</option>
                             <option data-tokens="debit">Debit</option>
                         </select>
@@ -101,17 +106,48 @@
         <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
         <script src="../../assets/js/add-contact.js"></script>
         <script>
+          const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
           $(document).ready(function(){ 
-            // Initialize select2
-            $("#SelExample").select2();
-            $("#SelExample").select2("val", "4");
-            $('#SelExample option:selected').text('Vizag');
-            // Read selected option
-            $('#but_read').click(function(){
-              var username = $('#SelExample option:selected').text();
-              var userid = $('#SelExample').val();
-              $('#result').text("id : " + userid + ", name : " + username);
+            function populateDropdown(selectId, items) {
+                const selectElement = document.getElementById(selectId);
+                selectElement.innerHTML = "<option value=''>Select</option>"; // Reset options
+                items.forEach(item => {
+                    const option = document.createElement("option");
+                    option.value = item.value;
+                    option.textContent = item.label;
+                    selectElement.appendChild(option);
+                });
+                $("#"+selectId).select2();
+            }
+            function parentAccount(id) {
+                $.ajax({
+                    method: "POST",
+                    url: "/api/charts-of-account/get-sub-contacts",
+                    headers: {
+                        "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
+                    },
+                    success: function(data) {
+                        if (data.success) {
+                            populateDropdown(id, data.products);
+                        } else {
+                            showToast("Error: " + data.message, "danger");
+                        }
+                    },
+                    error: function(jqXHR) {
+                        const errorResponse = jqXHR.responseJSON;
+                        if (errorResponse && errorResponse.error) {
+                            showToast("Error: " + errorResponse.message, "danger");
+                        } else {
+                            showToast("Failed to load scheme details.", "danger");
+                        }
+                    }
+                });
+            }
+          
+            $(document).on("change", "#accountType", function () {
+                var item = $(this).val();
+                alert(item);
             });
-            });
+          });
         </script>
     @endsection 

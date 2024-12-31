@@ -1,5 +1,5 @@
 
-const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
+
 
 const formButton = document.getElementById("add-btn");
 

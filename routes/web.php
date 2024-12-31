@@ -58,6 +58,7 @@ Route::middleware('auth')->group(function () {
         Route::get('list','index')->name('charts.index');
         Route::get('create','create');
         Route::post('parent-account/{id}','parentAccount');
+       
     });
     //contacts managment
     Route::controller(ContactController::class)
