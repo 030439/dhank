@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
 use App\Models\Contact;
+use App\Models\ChartsOfAccount;
 use App\Models\ContactType;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
@@ -44,18 +45,18 @@ class ContactService
             'contacts.id',
             'contacts.name',
             'contacts.phone',
-            'contacts.cnic',
+            'contacts.code',
             'contacts.address',
             'contacts.opening_balance',
             'contacts.opening_balance_type',
-            'contact_type.name  as type',
+            'chart_of_accounts.account_name  as type',
         ];
         $joins = [
             [
-                'table' => 'contact_type',
+                'table' => 'chart_of_accounts',
                 'first' => 'contacts.type',
                 'operator' => '=',
-                'second' => 'contact_type.id',
+                'second' => 'chart_of_accounts.account_code',
                 'type'=>'leftJoin'
             ],
         ];
@@ -133,7 +134,7 @@ class ContactService
     public function store()
     {   
         $validate = Validator::make($this->request->all(), [
-            'type' => 'required|numeric',
+            'sub' => 'required',
             'name' => 'required',
             'phone' => 'required',
             'address' => 'required',
@@ -153,11 +154,30 @@ class ContactService
         }
         $validator = $validate->validated();
         DB::beginTransaction();
-    
+        $startingCodes = ['asset' => '01', 'liability' => '02', 'equity' => '03', 'revenue' => '04', 'expense' => '05'];
         try {
+
+            $prefix = $startingCodes[$validator['sub']] ?? null;
+
+            $parentCode =$validator['sub'];
+            //  optional(
+            //     ChartsOfAccount::where('account_code', $validator['sub'])->first()
+            // )->account_code;
+    // dd($parentCode);
+            $latestCode = Contact::where('type', $validator['sub'] ?? null)
+                ->where('code', 'like', $parentCode ? "$parentCode-%" : "$prefix-%")
+                ->orderBy('code', 'asc')
+                ->value('code');
+            $newNumber = $latestCode
+                ? (int)substr($latestCode, strrpos($latestCode, '-') + 1) + 1
+                : 1;
+    
+            $newCode = $parentCode  ? "$parentCode-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT)
+                                    : "$prefix-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT);
+                              
             $lastInsertedId=Contact::create([
-                'type' => $this->request->input('type'),
-                'code'=>$code,
+                'type' => $this->request->input('sub'),
+                'code'=>$newCode,
                 'name' =>  $this->request->input('name'),
                 'phone' =>  $this->request->input('phone'),
                 'address' =>  $this->request->input('address'),

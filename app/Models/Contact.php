@@ -11,6 +11,7 @@ class Contact extends Model
     protected $fillable = [
         'type',
         'name',
+        'code',
         'phone',
         'address',
         'cnic',

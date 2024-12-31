@@ -134,6 +134,7 @@ class ChartsOfAccountService
             'opening_balance_type' => 'required',
         ]);
 
+        
         if ($validate->fails()) {
             // Format the error messages as a single string with line breaks
             $errorMessages = implode("\n", $validate->errors()->all());

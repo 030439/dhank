@@ -133,12 +133,26 @@ class PermissionsTableSeeder extends Seeder
             ['name' => 'production.delete', 'guard_name' => 'web'],
             ['name' => 'production.list', 'guard_name' => 'web'],
 
+            ['name' => 'charts.read', 'guard_name' => 'web'],
+            ['name' => 'charts.index', 'guard_name' => 'web'],
+            ['name' => 'charts.write', 'guard_name' => 'web'],
+            ['name' => 'charts.create', 'guard_name' => 'web'],
+            ['name' => 'charts.delete', 'guard_name' => 'web'],
+            ['name' => 'charts.list', 'guard_name' => 'web'],
+            
             ['name' => 'sale.read', 'guard_name' => 'web'],
             ['name' => 'sale.index', 'guard_name' => 'web'],
             ['name' => 'sale.write', 'guard_name' => 'web'],
             ['name' => 'sale.create', 'guard_name' => 'web'],
             ['name' => 'sale.delete', 'guard_name' => 'web'],
             ['name' => 'sale.list', 'guard_name' => 'web'],
+
+            ['name' => 'contacts.read', 'guard_name' => 'web'],
+            ['name' => 'contacts.index', 'guard_name' => 'web'],
+            ['name' => 'contacts.write', 'guard_name' => 'web'],
+            ['name' => 'contacts.create', 'guard_name' => 'web'],
+            ['name' => 'contacts.delete', 'guard_name' => 'web'],
+            ['name' => 'contacts.list', 'guard_name' => 'web'],
             
         ];
 
