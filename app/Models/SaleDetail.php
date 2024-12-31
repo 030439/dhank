@@ -21,4 +21,5 @@ class SaleDetail extends Model
         'quantity',
         'total',
     ];
+    
 }

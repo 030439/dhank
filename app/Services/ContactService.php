@@ -161,7 +161,8 @@ class ContactService
         DB::beginTransaction();
         $startingCodes = ['asset' => '01', 'liability' => '02', 'equity' => '03', 'revenue' => '04', 'expense' => '05'];
         try {
-            $edate=date('d-m-Y');
+            $customDate=date('d-m-Y');
+            $edate = date('Y-m-d', strtotime($customDate));
             $prefix = $startingCodes[$validator['sub']] ?? null;
 
             $parentCode =$validator['sub'];

@@ -19,4 +19,5 @@ class PaymentSchedule extends Model
         'surcharge',
         'pay_date'
     ];
+    
 }

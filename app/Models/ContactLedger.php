@@ -20,5 +20,6 @@ class ContactLedger extends Model
         'contact_id',
          // 'subtype',
     ];
+    
 
 }

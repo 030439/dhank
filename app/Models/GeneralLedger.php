@@ -15,4 +15,15 @@ class GeneralLedger extends Model
         'credit',
         'tdate'
     ];
+
+    public function setTdateAttribute($value)
+    {
+        $this->attributes['tdate'] = date('Y-m-d', strtotime($value));
+    }
+
+    // Automatically convert MySQL format back to custom format on retrieval
+    public function getTdateAttribute($value)
+    {
+        return date('d-m-Y', strtotime($value));
+    }
 }
