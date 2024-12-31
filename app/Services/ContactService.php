@@ -6,6 +6,9 @@ use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
 use App\Models\Contact;
 use App\Models\ChartsOfAccount;
+use App\Models\ContactLedger;
+use App\Models\Transaction;
+use App\Models\GeneralLedger;
 use App\Models\ContactType;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
@@ -154,10 +157,11 @@ class ContactService
         }
         $validator = $validate->validated();
         $opening_balance_type=$validator['opening_balance_type'];
+        $opening_balance=$validator['opening_balance'];
         DB::beginTransaction();
         $startingCodes = ['asset' => '01', 'liability' => '02', 'equity' => '03', 'revenue' => '04', 'expense' => '05'];
         try {
-
+            $edate=date('d-m-Y');
             $prefix = $startingCodes[$validator['sub']] ?? null;
 
             $parentCode =$validator['sub'];
@@ -172,8 +176,9 @@ class ContactService
     
             $newCode = $parentCode  ? "$parentCode-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT)
                                     : "$prefix-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT);
+            $account =ChartsOfAccount::where('account_code','=', $validator['sub'])->first()->account_id;
                               
-            $lastInsertedId=Contact::create([
+            $newAccount=Contact::create([
                 'type' => $this->request->input('sub'),
                 'code'=>$newCode,
                 'name' =>  $this->request->input('name'),
@@ -185,42 +190,41 @@ class ContactService
                 'created_at' => now(),  // Add the current timestamp
                 'updated_at' => now(),
             ]);
-            // $lastInsertedId = $newAccount->id;
+             $lastInsertedId = $newAccount->id;
             logAction('Contact Created ', $lastInsertedId);
             if($opening_balance_type=="Debit"){
                 $credit=0;
-                $debit=$opening_balance_type;
+                $debit=$opening_balance;
             }else{
                 $debit=0;
-                $credit=$opening_balance_type;
+                $credit=$opening_balance;
             }
             $stransaction = Transaction::create([
-                'account_id' => 2,
-                'contact_id' => $supplier,
-                'debit' => $grandTotal,
-                'credit' => 0,
-                'narration' => "purchase",
-                'transaction_type' => "purchase",
+                'account_id' => $account,
+                'contact_id' => $lastInsertedId,
+                'debit' => $credit,
+                'credit' => $debit,
+                'narration' => "contact opening",
+                'transaction_type' => "opening",
                 'entry_id' => $lastInsertedId,
-                'tdate' => $cdate,
+                'tdate' => $edate,
             ]);
-    
-            $stid = $stransaction->id;
+
             GeneralLedger::create([
                 'account_id' => 5,
-                'transaction_id' => $stid,
-                'debit' => $grandTotal,
-                'credit' => 0,
-                'tdate' => $cdate,
+                'transaction_id' => $stransaction->id,
+                'debit' => $credit,
+                'credit' => $debit,
+                'tdate' => $edate,
             ]);
-    
+
             ContactLedger::create([
-                'contact_id' => $supplier,
+                'contact_id' => $lastInsertedId,
                 'payment_vid' => "",
                 'received_vid' => "",
-                'credit' => $grandTotal,
-                'debit' => 0,
-                'narration' => "Material Purchase",
+                'debit' => $credit,
+                'credit' => $debit,
+                'narration' => "contact opening",
                 'status' => 1,
             ]);
 
