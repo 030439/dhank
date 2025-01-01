@@ -212,7 +212,7 @@ class ContactService
             ]);
 
             GeneralLedger::create([
-                'account_id' => 5,
+                'account_id' => $account,
                 'transaction_id' => $stransaction->id,
                 'debit' => $credit,
                 'credit' => $debit,

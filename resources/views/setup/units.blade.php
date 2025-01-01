@@ -6,53 +6,7 @@
     <div class="content-wrapper">
         <div class="container-xxl flex-grow-1 container-p-y">
             <div class="row">
-                <div class="col-xxl-4 col-xl-6 col-lg-12">
-                    <div class="card h-100">
-                    <div class="card-header d-flex justify-content-between">
-                        <div class="card-title mb-0">
-                        <h5 class="mb-1">Expense Categories  </h5>
-                        </div>
-                        <div class="dropdown">
-                        <button class="btn btn-secondary add-new btn-primary waves-effect waves-light"  type="button" onclick="addPlotLocation()">
-                                <span><i class="ti ti-plus me-0 me-sm-1 ti-xs"></i>
-                                    <span class="d-none d-sm-inline-block">Add Expense Category</span>
-                                </span>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                            <div class="table-responsive text-nowrap">
-                                <table class="table">
-                                    <thead>
-                                        <tr>
-                                        <th>Expense Category</th>
-                                        <th>Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                    @if ($units_expCat['expenseCat']->isNotEmpty())
-                                    @foreach ($units_expCat['expenseCat'] as $expenses)
-                                        <tr>
-                                            <td><span class="fw-medium">{{ $expenses['name'] }}</span></td>
-                                            <td>
-                                                <div class="dropdown">
-                                                    <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ti ti-dots-vertical"></i></button>
-                                                    <div class="dropdown-menu">
-                                                        <a class="dropdown-item waves-effect" href="javascript:void(0);"><i class="ti ti-pencil me-1"></i> Edit</a>
-                                                        <a class="dropdown-item waves-effect" href="javascript:void(0);"><i class="ti ti-trash me-1"></i> Delete</a>
-                                                    </div>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        @endforeach
-                                        @endif
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xxl-4 col-xl-6 col-lg-12">
+                <div class="col-xxl-12 col-xl-12 col-lg-12">
                     <div class="card h-100">
                         <div class="card-header d-flex justify-content-between">
                             <div class="card-title mb-0">
@@ -77,11 +31,11 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @if ($units_expCat['units']->isNotEmpty())
-                                        @foreach ($units_expCat['units'] as $unit)
+                                        @if ($units_expCat->isNotEmpty())
+                                        @foreach ($units_expCat as $unit)
                                         <tr>
-                                        <td><span class="fw-medium">{{ $unit['name'] }}</span></td>
-                                        <td><span class="fw-medium">{{ $unit['conversion'] }}</span></td>
+                                        <td><span class="fw-medium">{{ $unit->name}}</span></td>
+                                        <td><span class="fw-medium">{{ $unit->conversion }}</span></td>
                                         <td>
                                             <div class="dropdown">
                                             <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ti ti-dots-vertical"></i></button>

@@ -89,7 +89,7 @@
                     <div>Contacts</div>
                 </a>
             </li>
-            <li class="menu-item {{ request()->routeIs('contactsType.*') ? 'active open' : '' }}">
+            <!-- <li class="menu-item {{ request()->routeIs('contactsType.*') ? 'active open' : '' }}">
                 <a href="javascript:void(0);" class="menu-link menu-toggle">
                     <div>Setup</div>
                 </a>
@@ -100,7 +100,7 @@
                         </a>
                     </li>
                 </ul>
-            </li>
+            </li> -->
         </ul>
     </li>
 

@@ -39,9 +39,6 @@ $(function() {
                 { data: 'account_id',title:"name" },     // Map to 'name' in the returned JSON
                 { data: 'account_id',title:"type" },       // Map to 'id' in the returned JSON
                 { data: 'account_id',title:"parent" }, 
-                { data: 'account_id',title:"opening" },  
-                { data: 'account_id',title:"balance" },  
-                { data: 'account_id',title:"actions" },    
             ],
             columnDefs: [
                
@@ -69,56 +66,16 @@ $(function() {
                 {
                     targets: 3,
                     render: function(t, e, a, s) {
-                        var parent;
-                        if(a.parent_account_id=""){
-                            parent=a.parent_account_id;
-                        }
-                        else{
-                            parent="-";
-                        }
-                        return '<span class="text-heading">' + parent + "</span>";
+                        // var parent;
+                        // if(a.parent_account_id=""){
+                        //     parent=a.parent_account_id;
+                        // }
+                        // else{
+                        //     parent="-";
+                        // }
+                        return '<span class="text-heading">' + a.parent_account_id + "</span>";
                     }
                 },
-                {
-                    targets: 4,
-                    render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.opening_balance + "</span>";
-                    }
-                },
-                {
-                    targets: 5,
-                    render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.opening_balance_type + "</span>";
-                    }
-                },
-               
-                
-                {
-                    targets: -1,
-                    title: "Actions",
-                    searchable: false,
-                    orderable: false,
-                    render: function(t, e, a, s) {
-                        return `
-                            <div class="d-flex align-items-center">
-                                <a href="javascript:;" 
-                                   class="text-info" 
-                                   data-id="${a.id}" 
-                                   onclick="showEditModal(${a.id})">
-                                    <i class="ti ti-eye ti-md"></i>
-                                </a>
-                                <a href="${r}" class="text-warning">
-                                    <i class="ti ti-edit ti-md"></i>
-                                </a>
-                                <a href="javascript:;" class="text-danger"
-                                    onclick="deleteFunction('/api/banks/delete', ${a.id})">
-                                    <i class="ti ti-trash ti-md"></i>
-                                </a>
-
-                            </div>`;
-                    }
-                    
-                }
             ],
             order: [[2, "desc"]],
             dom: '<"row"<"col-md-2"<"ms-n2"l>><"col-md-10"<"dt-action-buttons text-xl-end text-lg-start text-md-end text-start d-flex align-items-center justify-content-end flex-md-row flex-column mb-6 mb-md-0 mt-n6 mt-md-0"fB>>>t<"row"<"col-sm-12 col-md-6"i><"col-sm-12 col-md-6"p>>',

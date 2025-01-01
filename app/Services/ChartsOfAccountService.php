@@ -68,9 +68,21 @@ class ChartsOfAccountService
             $paginate = true
         );
 
+        $data = $result['data'];
+        foreach ($data as &$row) {
+            // Example logic for the 'ref' key
+            if (empty($row->parent_account_id)) {
+                $row->parent_account_id = '-';
+            }
+             else {
+                $ref=ChartsOfAccount::where('account_id', $row->parent_account_id)->pluck('account_name')->first();
+                $row->parent_account_id= $ref; // Apply default value if no conditions match
+            }
+        }
+
         // Return only the data if pagination is enabled, or full response if not paginated
         return[
-            'data' => $result['data'],
+            'data' => $data,
             'recordsTotal' => $result['recordsTotal'],
             'recordsFiltered' => $result['recordsFiltered'],
             'draw' => $draw,

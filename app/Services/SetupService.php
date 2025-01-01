@@ -100,13 +100,13 @@ class SetupService
     }
     //get units and expense categories
     public function unitsAndExpCat(){
-        $units = DB::table('units')->select('id', 'name')->get();
+        $units = DB::table('units')->select('id', 'name','conversion')->get();
 
         $all_units=$units->map(function ($unit) {
             return [
                 'id' => $unit->id, // assuming 'id' is a unique identifier
                 'name' => $unit->name, // assuming 'name' holds the display name
-                'conversion' => $unit->name
+                'conversion' => $unit->conversion
             ];
         });
         $expense_category = DB::table('expense_categories')->select('id', 'name')->get();
@@ -124,7 +124,7 @@ class SetupService
     }
 
     public function getunits(){
-        return DB::table('units')->select('id', 'name')->get();
+        return DB::table('units')->select('id', 'name','conversion')->get();
     }
 
     //store expense category

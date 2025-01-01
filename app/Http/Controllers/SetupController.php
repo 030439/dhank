@@ -14,8 +14,12 @@ class SetupController extends Controller
         $this->setupservice = $setupservice;
     }
     public function units(){
-        $units_expCat=$this->setupservice->unitsAndExpCat();
+        $units_expCat=$this->setupservice->getunits();
         return view('setup.units',compact('units_expCat'));
+    }
+    public function expense(){
+        $units_expCat=$this->setupservice->getunits();
+        return view('setup.expense',compact('units_expCat'));
     }
     public function getunits(){
         return $this->setupservice->getunits();
