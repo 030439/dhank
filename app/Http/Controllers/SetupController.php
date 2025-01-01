@@ -18,8 +18,8 @@ class SetupController extends Controller
         return view('setup.units',compact('units_expCat'));
     }
     public function expense(){
-        $units_expCat=$this->setupservice->getunits();
-        return view('setup.expense',compact('units_expCat'));
+        $expenses=$this->setupservice->expenses();
+        return view('setup.expense',compact('expenses'));
     }
     public function getunits(){
         return $this->setupservice->getunits();

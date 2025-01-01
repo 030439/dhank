@@ -126,6 +126,9 @@ class SetupService
     public function getunits(){
         return DB::table('units')->select('id', 'name','conversion')->get();
     }
+    public function expenses(){
+        return DB::table('expense_categories')->select('id', 'name')->get();
+    }
 
     //store expense category
     public function expCatStore(){
