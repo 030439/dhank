@@ -161,6 +161,13 @@ class PermissionsTableSeeder extends Seeder
             ['name' => 'expense.create', 'guard_name' => 'web'],
             ['name' => 'expense.delete', 'guard_name' => 'web'],
             ['name' => 'expense.list', 'guard_name' => 'web'],
+
+            ['name' => 'machine.read', 'guard_name' => 'web'],
+            ['name' => 'machine.index', 'guard_name' => 'web'],
+            ['name' => 'machine.write', 'guard_name' => 'web'],
+            ['name' => 'machine.create', 'guard_name' => 'web'],
+            ['name' => 'machine.delete', 'guard_name' => 'web'],
+            ['name' => 'machine.list', 'guard_name' => 'web'],
             
         ];
 

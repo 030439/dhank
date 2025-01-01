@@ -146,7 +146,12 @@
                     </li>
                     <li class="menu-item">
                         <a href="{{ route('machine.index') }}" class="menu-link">
-                            <div>Machines & Designs</div>
+                            <div>Machines</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ route('machine.designs') }}" class="menu-link">
+                            <div>Designs</div>
                         </a>
                     </li>
                 </ul>

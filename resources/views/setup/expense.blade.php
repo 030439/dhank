@@ -6,7 +6,7 @@
     <div class="content-wrapper">
         <div class="container-xxl flex-grow-1 container-p-y">
             <div class="row">
-                <div class="col-xxl-4 col-xl-6 col-lg-12">
+                <div class="col-xxl-12 col-xl-12 col-lg-12">
                     <div class="card h-100">
                     <div class="card-header d-flex justify-content-between">
                         <div class="card-title mb-0">

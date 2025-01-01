@@ -81,7 +81,8 @@ Route::middleware('auth')->group(function () {
         Route::get('expense','expense')->name('expense.index');
         Route::post('expense-category','expCatStore')->name('expense-category');
         Route::post('unit','unitStore')->name('unit.store');
-        Route::get('machines-and-designs','machinesAndDesigns')->name('machine.index');
+        Route::get('machines','getmachines')->name('machine.index');
+        Route::get('designs','getDesigns')->name('machine.designs');
         Route::post('machine','machineStore')->name('machine.delete');
         Route::post('design','designStore')->name('machine.store');
     });

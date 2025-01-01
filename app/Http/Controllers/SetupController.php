@@ -33,10 +33,16 @@ class SetupController extends Controller
         return $this->setupservice->unitStore();
     }
     //machines and designs setup
-    public function machinesAndDesigns(){
+    public function getDesigns(){
         $designs=$this->setupservice->machinesAndDesigns();
-        return view('setup.machinesAndDesigns',compact('designs'));
+        return view('setup.designs',compact('designs'));
     }
+
+    public function getmachines(){
+        $designs=$this->setupservice->machinesAndDesigns();
+        return view('setup.machines',compact('designs'));
+    }
+
     //design store with image
     public function designStore(){
         return $this->setupservice->designStore();
