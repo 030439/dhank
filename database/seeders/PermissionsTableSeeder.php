@@ -153,6 +153,14 @@ class PermissionsTableSeeder extends Seeder
             ['name' => 'contacts.create', 'guard_name' => 'web'],
             ['name' => 'contacts.delete', 'guard_name' => 'web'],
             ['name' => 'contacts.list', 'guard_name' => 'web'],
+
+            
+            ['name' => 'expense.read', 'guard_name' => 'web'],
+            ['name' => 'expense.index', 'guard_name' => 'web'],
+            ['name' => 'expense.write', 'guard_name' => 'web'],
+            ['name' => 'expense.create', 'guard_name' => 'web'],
+            ['name' => 'expense.delete', 'guard_name' => 'web'],
+            ['name' => 'expense.list', 'guard_name' => 'web'],
             
         ];
 

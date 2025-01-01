@@ -30,10 +30,10 @@
                                         </tr>
                                     </thead>
                                     <tbody>
-                                    @if ($units_expCat['expenseCat']->isNotEmpty())
-                                    @foreach ($units_expCat['expenseCat'] as $expenses)
+                                    @if ($expenses->isNotEmpty())
+                                    @foreach ($expenses as $expenses)
                                         <tr>
-                                            <td><span class="fw-medium">{{ $expenses['name'] }}</span></td>
+                                            <td><span class="fw-medium">{{ $expenses->name }}</span></td>
                                             <td>
                                                 <div class="dropdown">
                                                     <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ti ti-dots-vertical"></i></button>
@@ -43,54 +43,6 @@
                                                     </div>
                                                 </div>
                                             </td>
-                                        </tr>
-                                        @endforeach
-                                        @endif
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-xxl-4 col-xl-6 col-lg-12">
-                    <div class="card h-100">
-                        <div class="card-header d-flex justify-content-between">
-                            <div class="card-title mb-0">
-                            <h5 class="mb-1">Units  Lists</h5>
-                            </div>
-                            <div class="dropdown">
-                                <button class="btn btn-secondary add-new btn-primary waves-effect waves-light"  type="button" onclick="addPlotSize()">
-                                    <span><i class="ti ti-plus me-0 me-sm-1 ti-xs"></i>
-                                        <span class="d-none d-sm-inline-block">Add New Unit </span>
-                                    </span>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive text-nowrap">
-                                <table class="table">
-                                    <thead>
-                                        <tr>
-                                        <th>Unit</th>
-                                        <th>Conversion</th>
-                                        <th>Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @if ($units_expCat['units']->isNotEmpty())
-                                        @foreach ($units_expCat['units'] as $unit)
-                                        <tr>
-                                        <td><span class="fw-medium">{{ $unit['name'] }}</span></td>
-                                        <td><span class="fw-medium">{{ $unit['conversion'] }}</span></td>
-                                        <td>
-                                            <div class="dropdown">
-                                            <button type="button" class="btn p-0 dropdown-toggle hide-arrow" data-bs-toggle="dropdown"><i class="ti ti-dots-vertical"></i></button>
-                                            <div class="dropdown-menu">
-                                                <a class="dropdown-item waves-effect" href="javascript:void(0);"><i class="ti ti-pencil me-1"></i> Edit</a>
-                                                <a class="dropdown-item waves-effect" href="javascript:void(0);"><i class="ti ti-trash me-1"></i> Delete</a>
-                                            </div>
-                                            </div>
-                                        </td>
                                         </tr>
                                         @endforeach
                                         @endif
