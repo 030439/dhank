@@ -434,6 +434,7 @@ class IssueService
                     'narrtion' => 'design received',
                     'entry_id' => $design_receive_id->id,
                 ]);
+                //inv id
                 $inv_track_id=$inv_track->id;
 
 
