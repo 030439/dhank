@@ -183,10 +183,11 @@ class PermissionsTableSeeder extends Seeder
             Permission::firstOrCreate($permission);
         }
 
-        // DB::table('plot_categories')->insert([
-        //     'id' => 1,
-        //     'category_name'=>"Commercial"
-        // ]);
+        DB::table('units')->insert([
+            'id' => 1,
+            'name'=>"Pcs",
+            'conversion'=>1,
+        ]);
         // DB::table('plot_categories')->insert([
         //     'id' => 2,
         //     'category_name'=>"Residentail"

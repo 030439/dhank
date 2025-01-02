@@ -33,7 +33,7 @@ class ContactService
     {
         $perPage = $this->request->input('length', 10);
         $page = $this->request->input('page', 1);
- $start = $this->request->input('start', 0);
+        $start = $this->request->input('start', 0);
         $length = $this->request->input('length', 10);
         $joins = $this->request->input('joins', []);
         $orderColumn = $this->request->input('orderColumn', 'id');
@@ -59,7 +59,7 @@ class ContactService
                 'table' => 'chart_of_accounts',
                 'first' => 'contacts.type',
                 'operator' => '=',
-                'second' => 'chart_of_accounts.account_code',
+                'second' => 'chart_of_accounts.account_id',
                 'type'=>'leftJoin'
             ],
         ];
@@ -177,10 +177,20 @@ class ContactService
     
             $newCode = $parentCode  ? "$parentCode-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT)
                                     : "$prefix-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT);
+
             $account =ChartsOfAccount::where('account_code','=', $validator['sub'])->first()->account_id;
-                //    dd($this->request);           
+                //    dd($this->request);  
+            
+                
+            $contact_ = DB::table('chart_of_accounts')
+            ->where('chart_of_accounts.account_code', $this->request->input('sub')) // Match the item ID
+            ->select('chart_of_accounts.account_id') // Correct table reference
+            ->first();
+
+            $type_=$contact_->account_id;
+
             $newAccount=Contact::create([
-                'type' => $this->request->input('sub'),
+                'type' => $type_,
                 'code'=>$newCode,
                 'name' =>  $this->request->input('name'),
                 'phone' =>  $this->request->input('phone'),

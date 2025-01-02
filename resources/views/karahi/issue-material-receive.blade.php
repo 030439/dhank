@@ -1,6 +1,6 @@
 @extends('layout.app')
-<?php $breadCrumb='Purchase / <span class="text-primary">create</span></i>'?>
-@section('title', 'create-purchase')
+<?php $breadCrumb='Design-receive / <span class="text-primary">/ create</span></i>'?>
+@section('title', 'issue-receive')
 @section('content')
  <!-- Content wrapper -->
  <div class="content-wrapper">
@@ -22,7 +22,7 @@
         <dl class="row">
             <dd class="col-sm-4">
                 <span class="fw-normal">Supplier</span>
-                <select class="form-select" name="vendor" id="supplier-name">
+                <select class="form-select select2 form-select form-select-lg select2-hidden-accessible" name="vendor" id="supplier-name">
                    
                     @if($suppliers)
                     @foreach($suppliers as $supplier)
@@ -130,7 +130,7 @@
   </div>
   <hr class="my-0 mt-3">
   <div class="col-12 mt-2">
-      <button type="button" id="add-btn" class="btn btn-sm btn-primary" ><i class='ti ti-check'></i>Submit Purchase</button>
+      <button type="button" id="add-btn" class="btn btn-sm btn-primary" ><i class='ti ti-check'></i>Submit Receive</button>
     </div>
 </form>
 </div>
@@ -206,5 +206,7 @@
 <!-- Page-specific JS -->
 <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
 <script src="../../assets/js/receive-material.js"></script>
-
+<script>
+   $("#supplier-name").select2();
+</script>
     @endsection 

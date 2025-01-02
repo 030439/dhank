@@ -11,11 +11,10 @@ class DesignReceive extends Model
     protected $table = 'design_receive';  // Agar table ka naam plural nahi hai
     protected $primaryKey = 'id'; 
     protected $fillable = [
-        'kv ',
+        'kv',
         'amount',
         'idate',
         'invoice',
-        'amount',
     ];
 
     public function setTdateAttribute($value)

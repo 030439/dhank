@@ -1,6 +1,6 @@
 @extends('layout.app')
-<?php $breadCrumb=' <span class="text-primary"></span></i>'?>
-@section('title', 'plots sizes & locations')
+<?php $breadCrumb='Units <span class="text-primary">/ List</span></i>'?>
+@section('title', 'Unit Create')
 @section('content')
 
     <div class="content-wrapper">

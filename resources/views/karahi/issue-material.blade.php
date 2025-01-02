@@ -1,6 +1,6 @@
 @extends('layout.app')
-<?php $breadCrumb='Purchase / <span class="text-primary">create</span></i>'?>
-@section('title', 'create-purchase')
+<?php $breadCrumb='Issue / <span class="text-primary">create</span></i>'?>
+@section('title', 'create-issue')
 @section('content')
  <!-- Content wrapper -->
  <div class="content-wrapper">
@@ -24,12 +24,12 @@
   <div class="col-md-12 ">
         <dl class="row">
         <dd class="col-sm-3">
-                <span class="fw-normal">Date</span>
+                <span class="fw-normal">DATE</span>
                 <input type="date" name="idate" id="cdate" class="form-control invoice-date" placeholder="YYYY-MM-DD" />
             </dd>
             <dd class="col-sm-3">
-                <span class="fw-normal">Supplier</span>
-                <select class="form-select" name="kv" id="supplier-name">
+                <span class="fw-normal">EMBROIDERY  VENDORS</span>
+                <select class="form-select select2 form-select form-select-lg select2-hidden-accessible" name="kv" id="supplier-name">
                     <option selected >Select</option>
                     @if($vendors)
                     @foreach($vendors as $supplier)
@@ -39,9 +39,9 @@
                 </select>
             </dd>
             <dd class="col-md-3">
-            <span class="fw-normal">Inventory  </span>
-              <select name="item" class="form-select item-details mb-6" title="0"  id="inventory">
-                  <option selected>Select Type</option>
+            <span class="fw-normal">INVENTORY  </span>
+              <select name="item" class="item-details mb-6 select2 form-select form-select-lg select2-hidden-accessible" title="0"  id="inventory">
+                  <option selected>Select Item</option>
                   @if($products)
                     @foreach($products as $pro)
                     <option value="{{$pro->id}}">{{$pro->name}}</option>
@@ -136,6 +136,8 @@
 <!-- Page-specific JS -->
 <script src="../../assets/js/extended-ui-sweetalert2.js"></script>
     <script>
+             $("#supplier-name").select2();
+             $("#inventory").select2();
         const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
         function getItemQuantity(item) {
             $.ajax({
@@ -232,7 +234,7 @@
 
                         // Redirect after success
                         setTimeout(function() {
-                            window.location.href = "/issue/material";
+                            window.location.href = "/karahi/list";
                         }, 2000); 
                     } else {
                         Swal.fire({

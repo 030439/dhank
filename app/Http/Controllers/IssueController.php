@@ -21,7 +21,7 @@ class IssueController extends Controller
 
    public function material(){
       $products= $this->InventoryService->getAllInventory();
-      $vendors = Contact::where('type','=',2)->get();
+      $vendors = Contact::where('type','=','28')->get();
     return view('karahi.issue-material',compact('vendors','products'));
    }
 
@@ -39,7 +39,7 @@ class IssueController extends Controller
       return $this->IssueService->issuekvDetailListing($pro,$vid);
    }
    public function receive(){
-      $suppliers = Contact::where('type','=',2)->get();
+      $suppliers = Contact::where('type','=',28)->get(); //get all embroidry contacts
       $designes = Design::all();
       $machines = Machine::all();
       return view('karahi.issue-material-receive',compact('suppliers','designes','machines'));

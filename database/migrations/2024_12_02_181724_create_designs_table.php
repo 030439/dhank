@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->unsignedBigInteger('pid');
             $table->string('code');
-            $table->string('image');
+            $table->string('image')->nullable();
             $table->timestamps();
 
             // $table->foreign('pid')
