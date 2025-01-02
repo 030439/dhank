@@ -55,16 +55,15 @@ $(function() {
                 {
                     targets: 1,
                     render: function(t, e, a, s) {
-                        var qty=a.inout==0?a.quantity:"-";
-                        return '<span class="text-heading">' + qty + "</span>";
+                       
+                        return '<span class="text-heading">' + a.issue + "</span>";
                     }
                     
                 },
                 {
                     targets: 2,
                     render: function(t, e, a, s) {
-                        var qty=a.inout!==0?a.quantity:"-";
-                        return '<span class="text-heading">' + qty + "</span>";
+                        return '<span class="text-heading">' + a.received + "</span>";
                     }
                 },
                 {

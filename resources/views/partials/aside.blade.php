@@ -204,12 +204,31 @@
             <div >Finish Product</div>
         </a>
     </li>
-    <li class="menu-item {{ request()->routeIs('karahi.index') ? 'active' : '' }}">
-        <a href="{{ route('karahi.index') }}" class="menu-link">
-            <i class="menu-icon tf-icons ti ti-smart-home"></i>
-            <div >Karahi</div>
+   
+
+
+
+    <li class="menu-item">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons ti ti-map"></i>
+            <div>Karahi</div>
         </a>
+        <ul class="menu-sub">
+            <li class="menu-item {{ request()->routeIs('karahi.index') ? 'active' : '' }}">
+                <a href="{{ route('karahi.index') }}" class="menu-link">
+                    <i class="menu-icon tf-icons ti ti-smart-home"></i>
+                    <div >Issue Material</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->routeIs('design-receive.index') ? 'active' : '' }}">
+                <a href="{{ route('design-receive.index') }}" class="menu-link">
+                    <i class="menu-icon tf-icons ti ti-smart-home"></i>
+                    <div >Receive Design</div>
+                </a>
+            </li>
+        </ul>
     </li>
+
 
 </ul>
 

@@ -81,6 +81,53 @@ class IssueService
          ]);
     }
 
+
+    public function receivekvListingdesign()
+    {
+     // Use request parameters with fallback defaults
+     $perPage = $this->request->input('length', 10);
+     $start = $this->request->input('start', 0);
+     $length = $this->request->input('length', 10);
+     $page = ($start / $length) + 1;
+     $orderColumn = $this->request->input('orderColumn', 'plots.id');
+     $orderDirection = $this->request->input('orderDirection', 'asc');
+     $draw = $this->request->get('draw');
+     $searchValue = $this->request->input('search')['value'] ?? null;
+     $results = DB::table('design_receive')
+     ->select(
+         'design_receive.kv',
+         'contacts.name as vendor',
+         'contacts.id as vid',
+         'designs.id as pid',
+         'designs.name as items', // Combine item names into a single string
+         DB::raw('SUM(desigen_revceive_detail.design_qty) as received') // Calculate received quantity
+     )
+     ->leftJoin('desigen_revceive_detail', 'design_receive.id', '=', 'desigen_revceive_detail.ds_id')
+     ->leftJoin('designs', 'desigen_revceive_detail.design', '=', 'designs.id')
+     ->leftJoin('contacts', 'design_receive.kv', '=', 'contacts.id')
+     ->groupBy('design_receive.kv', 'contacts.name', 'contacts.id', 'designs.name', 'designs.id') // Group by necessary fields
+     ->get();
+ 
+ 
+ 
+     
+     // Step 4: Get the total records count
+     $totalRecords = count($results);
+     
+     
+         $data = $results;
+         $totalRecords=count($results);
+         $filteredRecords=count($results);
+         // Return the result (formatted for DataTables)
+         return response()->json([
+             'draw' => $draw,
+             'recordsTotal' => $totalRecords,
+             'recordsFiltered' => $filteredRecords,
+             'data' => $data
+         ]);
+    }
+
+
     public function issuekvDetailListing($pro,$vid)
     {
 
@@ -94,34 +141,47 @@ class IssueService
      $draw = $this->request->get('draw');
      $searchValue = $this->request->input('search')['value'] ?? null;
 
-        $results = DB::table('issue_material_kv_track')
-        ->select(
-            'issue_material_kv_track.kv',
-            'issue_material_kv_track.id as id',
-            'contacts.name as vendor',
-            'inventories.name as product',
-            'issue_material_kv_track.quantity',
-            'issue_material_kv_track.inout',
-            'issue_material_kv_track.idate'
-        )
-        ->leftJoin('contacts', 'issue_material_kv_track.kv', '=', 'contacts.id')
-        ->leftJoin('inventories', 'issue_material_kv_track.item', '=', 'inventories.id')
-        ->where('issue_material_kv_track.kv',$vid)
-        ->where('issue_material_kv_track.item',$pro);
-
-        if (!empty($searchValue)) {
-            $results->where(function ($query) use ($searchValue) {
-                $query->where('issue_material_kv_track.idate', 'LIKE', "%{$searchValue}%")
-                    ->orWhere('issue_material_kv_track.quantity', 'LIKE', "%{$searchValue}%");
-            });
-        }
-        
-        // Apply sorting
-        $results->orderBy($orderColumn, $orderDirection);
-        $result = $results
-        ->offset($start)
-        ->limit($length)
-        ->get();
+     $results = DB::table('issue_material_kv_track')
+     ->select(
+         'issue_material_kv_track.kv',
+         'issue_material_kv_track.id as id',
+         'contacts.name as vendor',
+         'inventories.name as product',
+         DB::raw("
+             CASE 
+                 WHEN issue_material_kv_track.inout = 0 THEN issue_material_kv_track.quantity
+                 ELSE 0
+             END as issue
+         "),
+         DB::raw("
+             CASE 
+                 WHEN issue_material_kv_track.inout = 1 THEN issue_material_kv_track.quantity
+                 ELSE 0
+             END as received
+         "),
+         'issue_material_kv_track.inout',
+         'issue_material_kv_track.idate'
+     )
+     ->leftJoin('contacts', 'issue_material_kv_track.kv', '=', 'contacts.id')
+     ->leftJoin('inventories', 'issue_material_kv_track.item', '=', 'inventories.id')
+     ->where('issue_material_kv_track.kv', $vid)
+     ->where('issue_material_kv_track.item', $pro);
+ 
+ if (!empty($searchValue)) {
+     $results->where(function ($query) use ($searchValue) {
+         $query->where('issue_material_kv_track.idate', 'LIKE', "%{$searchValue}%")
+             ->orWhere('issue_material_kv_track.quantity', 'LIKE', "%{$searchValue}%");
+     });
+ }
+ 
+ // Apply sorting
+ $results->orderBy($orderColumn, $orderDirection);
+ 
+ $result = $results
+     ->offset($start)
+     ->limit($length)
+     ->get();
+ 
     
      
      
@@ -384,6 +444,8 @@ class IssueService
 
                 $get_item=$design_->pid;   
 
+               
+
                 $issued_material = IssueMaterrialToKv::where('kv',$vendor)->where('item',$get_item)->first();
                
                 $total_issued_qty=$issued_material->quantity;
@@ -399,6 +461,19 @@ class IssueService
 
                 $final_cost=$material_cost+$design_cost;
                 // dd($material_cost,$design_cost,$final_cost);
+
+                $issueTrack = [
+                    'kv' => $vendor,
+                    'item' => $get_item,
+                    'idate' => $cdate,
+                    'quantity' => $use_material,
+                    'amount' => $material_cost,
+                    'inout'=>1,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ];
+                
+                IssueMaterialKv::create($issueTrack);
                 
                 
                  $pd = [
@@ -419,8 +494,11 @@ class IssueService
                 ];
                 //deduct issued material cost and qty from isseed vendor 
                 $issued_material->quantity-=$use_material;
+                // $issued_material->inout=1;
                 $issued_material->amount-=$material_cost;
                 $issued_material->save();
+
+                
                 //add inventory qty
                 $inventory_design = Inventory::where('design_id',$designs[$index])->first();
                

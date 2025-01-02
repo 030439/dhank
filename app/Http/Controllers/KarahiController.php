@@ -10,4 +10,8 @@ class KarahiController extends Controller
     {
         return view('karahi.index');
     }
+    public function designReceive()
+    {
+        return view('karahi.design-receive');
+    }
 }

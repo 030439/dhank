@@ -189,9 +189,11 @@ Route::middleware('auth')->group(function () {
     ->prefix('karahi')
     ->group(function(){
         Route::get('list','index')->name('karahi.index');
+        Route::get('design','designReceive')->name('design-receive.index');
         Route::post('listing','listing')->name('karahi.read');
         Route::get('add','create')->name('karahi.write');
         Route::post('store','store')->name('karahi.create');
+        
     });
 
 });

@@ -18,7 +18,7 @@ return new class extends Migration
             $table->integer('inout')->default('0');
             $table->decimal('amount', 10, 2)->default(0);
             $table->unsignedBigInteger('item');
-            $table->integer('quantity');
+            $table->decimal('quantity', 10, 2)->default(0);
             $table->timestamps();
 
             $table->foreign('kv')
