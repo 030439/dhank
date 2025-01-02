@@ -13,7 +13,20 @@ return new class extends Migration
     {
         Schema::create('other_accounts_ledger', function (Blueprint $table) {
             $table->id();
+            $table->unsignedBigInteger('contact_id'); 
+            $table->string('status'); 
+            $table->string('narration');
+            $table->string('debit');
+            $table->string('credit');
+            $table->string('payment_vid');
+            $table->string('received_vid');
             $table->timestamps();
+            $table->softDeletes();
+
+            $table->foreign('contact_id')
+            ->references('id')
+            ->on('contacts')
+            ->onDelete('cascade'); 
         });
     }
 

@@ -10,10 +10,22 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
+    {   
         Schema::create('other_accounts', function (Blueprint $table) {
             $table->id();
+            $table->string('type'); 
+            $table->string('code'); 
+            $table->string('name'); 
+            $table->string('comapny_name')->nullable(); 
+            $table->integer('opening_balance'); 
+            $table->string('opening_balance_type'); 
             $table->timestamps();
+            $table->softDeletes();
+            //feorign id type for connection with contact type table
+            $table->foreign('type')
+            ->references('account_code')
+            ->on('chart_of_accounts')
+            ->onDelete('cascade'); 
         });
     }
 
