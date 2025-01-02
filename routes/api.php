@@ -39,6 +39,7 @@ Route::middleware(['auth:sanctum','access'])->group(function () {
     ->group(function(){
         Route::post('store','store')->name('contacts.create');
         Route::post('listing','listing')->name('contacts.read');
+        Route::post('listing-embroidery-vendors','emblisting')->name('contacts.read');
         Route::post('type/store','TypeStore')->name('contactsType.create');
     });
 

@@ -101,6 +101,80 @@ class ContactService
         ];
     }
 
+    public function emblisting()
+    {
+        $perPage = $this->request->input('length', 10);
+        $page = $this->request->input('page', 1);
+        $start = $this->request->input('start', 0);
+        $length = $this->request->input('length', 10);
+        $joins = $this->request->input('joins', []);
+        $orderColumn = $this->request->input('orderColumn', 'id');
+        $orderDirection = $this->request->input('orderDirection', 'asc');
+        $groupBy = $this->request->input('groupBy', []);
+        $having = $this->request->input('having', []);
+        $paginate = $this->request->input('paginate', true);
+        $draw=$this->request->get('draw');
+        $searchValue = $this->request->get('search')['value']; // This is the value you want to search for
+        
+        $columns = [
+            'contacts.id',
+            'contacts.name',
+            'contacts.phone',
+            'contacts.code',
+            'contacts.address',
+            'contacts.opening_balance',
+            'contacts.opening_balance_type',
+            'chart_of_accounts.account_name  as type',
+        ];
+        $joins = [
+            [
+                'table' => 'chart_of_accounts',
+                'first' => 'contacts.type',
+                'operator' => '=',
+                'second' => 'chart_of_accounts.account_id',
+                'type'=>'leftJoin'
+            ],
+        ];
+        // Initialize an array for the conditions
+        $filters = [];
+
+        if (!empty($searchValue)) {
+            // Using an associative array instead of a nested array
+            $filters['contacts.name'] = '%' . $searchValue . '%'; // This will be like 'name' => '%searchValue%'
+            $filters['contacts.address'] = '%' . $searchValue . '%';
+            $filters['contacts.phone'] = '%' . $searchValue . '%';
+            $filters['contacts.cnic'] = '%' . $searchValue . '%';
+            $filters['contacts.opening_balance_type'] = '%' . $searchValue . '%';
+            $filters['contact_type.name'] = '%' . $searchValue . '%';
+        }
+
+        $conditions[] = ['contacts.type', '=', 289];
+
+        // Fetch the records using QueryTrait's fetchRecords method
+        $result = $this->fetchRecords(
+            $this->table,
+            $columns,
+            $conditions = [],
+            $filters,
+            $joins,
+            $orderColumn,
+            $orderDirection,
+            $groupBy ,
+            $having ,
+            $perPage ,
+           $page = ($start / $length) + 1 ,
+            $paginate = true
+        );
+
+        // Return only the data if pagination is enabled, or full response if not paginated
+        return[
+            'data' => $result['data'],
+            'recordsTotal' => $result['recordsTotal'],
+            'recordsFiltered' => $result['recordsFiltered'],
+            'draw' => $draw,
+        ];
+    }
+
     //parent accounts names
     public function parentAccount(){
         $id=$this->request->input('id');

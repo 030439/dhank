@@ -23,6 +23,10 @@ class ContactController extends Controller
         $result = $this->contactservice->getAll();
         return ($result);
     }
+    public function emblisting(){
+        $result = $this->contactservice->emblisting();
+        return ($result);
+    }
     public function create(){
         $types = $this->chartsofaccountservice->ContactTypes();
         return view('contacts.create', compact('types'));

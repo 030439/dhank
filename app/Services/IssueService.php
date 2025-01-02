@@ -398,7 +398,7 @@ class IssueService
                 $design_cost=$totals[$index];
 
                 $final_cost=$material_cost+$design_cost;
-                dd($material_cost,$design_cost,$final_cost);
+                // dd($material_cost,$design_cost,$final_cost);
                 
                 
                  $pd = [
