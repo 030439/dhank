@@ -27,7 +27,7 @@
               <div class="col-md-4">
                     <label for="unit" class="form-label">Unit Type </label>
                         <div class="dropdown bootstrap-select w-100 dropup">
-                            <select id="unit" name="unit_id" class="selectpicker w-100" data-style="btn-default" data-live-search="true" tabindex="null">
+                            <select id="unit" name="unit_id" class="select2 form-select form-select-lg select2-hidden-accessible" data-style="btn-default" data-live-search="true" tabindex="null">
                             <option selectd >Select</option>
                                 @if($units)
                                 @foreach($units as $unit)
@@ -46,7 +46,7 @@
                 <input type="number" id="opening-qty" class="form-control" placeholder="0000" name="opening_qty" />
               </div>
               <div class="col-md-4">
-                <label class="form-label" for="opening-cost">Opening Cost</label>
+                <label class="form-label" for="opening-cost">Per Unit Cost</label>
                 <input type="number" id="opening-cost" class="form-control" placeholder="000000" name="opening_cost" />
               </div>
                 
@@ -87,7 +87,7 @@
         <script>
             $(document).ready(function(){ 
             // Initialize select2
-                $("#SelExample").select2();
+                $("#unit").select2();
             });
             const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
 

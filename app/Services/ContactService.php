@@ -200,6 +200,7 @@ class ContactService
                 $debit=0;
                 $credit=$opening_balance;
             }
+            
             $stransaction = Transaction::create([
                 'account_id' => $account,
                 'contact_id' => $lastInsertedId,
