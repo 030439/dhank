@@ -388,10 +388,15 @@ class IssueService
                
                 $total_issued_qty=$issued_material->quantity;
                 $total_issued_amount=$issued_material->amount;
+
                 $getPerPieceCost=$total_issued_amount/$total_issued_qty;
+
                 $use_material=$sheets[$index]*$machine_size;
+                
                 $material_cost=($sheets[$index]*$machine_size)*($getPerPieceCost);
-                $design_cost=$totals[$index]*$qty[$index];
+
+                $design_cost=$totals[$index];
+
                 $final_cost=$material_cost+$design_cost;
                 dd($material_cost,$design_cost,$final_cost);
                 
