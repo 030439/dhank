@@ -426,14 +426,15 @@ class IssueService
 
                 $design_receive_id=DesigenReceiveDetail::create($pd);
                 
-                $inv_track_id=InventoryTrack::create([
+                $inv_track=InventoryTrack::create([
                     'inv_id' => $inventory_design->id,
                     'in' => $qty[$index],
                     'out' => 0,
                     'total_cost' => $totals[$index],
                     'narrtion' => 'design received',
-                    'entry_id' => $design_receive_id,
+                    'entry_id' => $design_receive_id->id,
                 ]);
+                $inv_track_id=$inv_track->id;
 
 
             }
