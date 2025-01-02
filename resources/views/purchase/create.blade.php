@@ -72,10 +72,10 @@
 
           <div class="col-md-5 col-12">
             <p class="h6 repeater-title">unit</p>
-            <input type="text" id="unit-0" class="form-control" placeholder="000000" name="unit[]" />
+            <input type="text" id="unit-0" disabled class="form-control setunits" placeholder="unit-name" name="unit[]" />
           </div>
            <div class="col-md-4 col-12 ">
-           <label class="form-label" for="qty-0">Unit Price</label>
+           <label class="form-label" for="qty-0">Per Unit Price</label>
             <input type="number" id="unit-cost-0" class="form-control invoice-item-price" placeholder="000000" name="price[]" />
           </div>
             <div class="col-md-4">

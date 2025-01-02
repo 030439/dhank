@@ -3,10 +3,18 @@ function populateDropdown(selectId, items) {
     // Get all elements with the class selectId
     const selectElements = document.getElementsByClassName(selectId);
 
-    // Loop through all the select elements with the given class
+    // Convert HTMLCollection to an Array for iteration
     Array.from(selectElements).forEach(selectElement => {
         // Reset existing options
         selectElement.innerHTML = "";
+
+        // Add default placeholder option
+        const defaultOption = document.createElement("option");
+        defaultOption.value = "";
+        defaultOption.disabled = true;
+        defaultOption.selected = true;
+        defaultOption.textContent = "Select";
+        selectElement.appendChild(defaultOption);
 
         // Add new options dynamically
         items.forEach(item => {
@@ -16,10 +24,11 @@ function populateDropdown(selectId, items) {
             selectElement.appendChild(option);
         });
 
-        // Reinitialize select2 for each select element (if using jQuery and select2)
+        // Initialize or refresh Select2 for the dropdown
         $(selectElement).select2();
     });
 }
+
 
 function populateDropdowns(selectId, items) {
     const selectElement = document.getElementById(selectId);
@@ -146,7 +155,7 @@ function confirmForm(event) {
 
                 // Redirect after success
                 setTimeout(function() {
-                    window.location.href = "/finish-products/list";
+                    window.location.href = "/purchase/list";
                 }, 2000); 
             } else {
                 Swal.fire({
@@ -244,7 +253,7 @@ $("#add-btn").on('click',function(){
 
         // Real-Time Calculations for Total Price
         $(document).on(
-            "input",
+            "input change",
             ".invoice-item-price, .invoice-item-qty",
             function () {
                 const $row = $(this).closest(".repeater-wrapper");
@@ -261,4 +270,31 @@ $("#add-btn").on('click',function(){
                     .val((price * qty).toFixed(2));
             }
         );
+
+        $(document).on("change", ".products", function () {
+            const $row = $(this).closest(".repeater-wrapper"); // Find the closest row
+            const item = $(this).val(); 
+
+            if (item > 0) {
+                // Perform AJAX request to fetch the unit
+                $.ajax({
+                    url: "/setup/get-unit-by-item/"+item, // Replace with your server endpoint
+                    method: "GET", // Pass the quantity to the server
+                    success: function (response) {
+                        // Assuming the server responds with a JSON object { unit: value }
+                        if (response && response.unit) {
+                            $row.find(".setunits").val(response.unit); // Set the unit value
+                        } else {
+                            $row.find(".setunits").val(""); // Clear if no valid response
+                        }
+                    },
+                    error: function () {
+                        console.error("Failed to fetch unit value.");
+                        $row.find(".setunits").val(""); // Clear on error
+                    }
+                });
+            } else {
+                $row.find(".setunits").val(""); // Clear if quantity is 0
+            }
+        });
     });

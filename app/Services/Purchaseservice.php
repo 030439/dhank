@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
 use App\Models\Purchase;
+use App\Models\Unit;
 use App\Models\Inventory;
 use App\Models\InventoryTrack;
 use App\Models\PurchaseDetail;
@@ -222,24 +223,33 @@ class Purchaseservice
                 'created_at' => now(),
                 'updated_at' => now(),
             ];
-    
+
             // First general detail for purchase goes in the purchases table
-            $lastInsertedId = Purchase::create($data);
+            $lastEntry = Purchase::create($data);
+            $lastInsertedId=$lastEntry->id;
             // $lastInsertedId = $inventory->id;
     
             foreach($products as $index => $item){
+
+                $unit = DB::table('units')
+                ->join('inventories', 'inventories.unit_id', '=', 'units.id')
+                ->where('inventories.id', $item) // Match the item ID
+                ->select('units.conversion', 'units.id') // Correct table reference
+                ->first();
+                $conversion=$unit->conversion;
+
                 $pd = [
                     'pid' => $lastInsertedId,
                     'invType' => $invType,
                     'item' => $item,
                     'unitprice' => $price[$index],
-                    'quantity' => $qty[$index],
+                    'quantity' => $qty[$index]*$conversion,
                     'total' => $totals[$index],
                     'created_at' => now(),
                     'updated_at' => now(),
                 ];
                 // Purchase detail for deep detail of purchase
-            
+           
                 PurchaseDetail::create($pd);
     
                
@@ -261,11 +271,12 @@ class Purchaseservice
                     if ($inventory) {
                         $inventory->total_qty += $qty[$index];
                         $inventory->avg_cost += $totals[$index];
+
                         $inventory->save();
                         // Now track inventory
                         InventoryTrack::create([
                             'inv_id' => $item,
-                            'in' => $qty[$index],
+                            'in' => $qty[$index]*$conversion,
                             'out' => 0,
                             'total_cost' => $totals[$index],
                             'narrtion' => 'purchase',
@@ -279,9 +290,9 @@ class Purchaseservice
                 }
             }
     
-            // Create transactions and ledger entries
+            // Create Inventory transactions and ledger entries
             $transaction = Transaction::create([
-                'account_id' => $coa,
+                'account_id' => 20,
                 'contact_id' => $supplier,
                 'debit' => $grandTotal,
                 'credit' => 0,
@@ -293,19 +304,25 @@ class Purchaseservice
     
             $tid = $transaction->id;
             GeneralLedger::create([
-                'account_id' => 2,
+                'account_id' => 20,
                 'contact_id' => $supplier,
                 'transaction_id' => $tid,
                 'debit' => $grandTotal,
                 'credit' => 0,
                 'tdate' => $cdate,
             ]);
-    
+         //supplier transaction effects
+            $contact = DB::table('contacts')
+            ->join('chart_of_accounts', 'contacts.type', '=', 'chart_of_accounts.account_code')
+            ->where('contacts.id', $supplier) // Match the item ID
+            ->select('chart_of_accounts.account_id') // Correct table reference
+            ->first();
+            $account=$contact->account_id;
             $stransaction = Transaction::create([
-                'account_id' => 2,
+                'account_id' => $account,
                 'contact_id' => $supplier,
-                'debit' => $grandTotal,
-                'credit' => 0,
+                'credit' => $grandTotal,
+                'debit' => 0,
                 'narration' => "purchase",
                 'transaction_type' => "purchase",
                 'entry_id' => $lastInsertedId,
@@ -314,10 +331,10 @@ class Purchaseservice
     
             $stid = $stransaction->id;
             GeneralLedger::create([
-                'account_id' => 5,
+                'account_id' => $account,
                 'transaction_id' => $stid,
-                'debit' => $grandTotal,
-                'credit' => 0,
+                'credit' => $grandTotal,
+                'debit' => 0,
                 'tdate' => $cdate,
             ]);
     
@@ -330,9 +347,11 @@ class Purchaseservice
                 'narration' => "Material Purchase",
                 'status' => 1,
             ]);
-            //expnse effect for contacts
+
+
+            //expnse effect for contacts credit
             $etransaction = Transaction::create([
-                'account_id' => 2,
+                'account_id' => $account,
                 'contact_id' => $supplier,
                 'credit' => $tcharges,
                 'debit' => 0,
@@ -344,7 +363,7 @@ class Purchaseservice
     
             $etid = $etransaction->id;
             GeneralLedger::create([
-                'account_id' => 5,
+                'account_id' => $account,
                 'transaction_id' => $etid,
                 'credit' => $tcharges,
                 'debit' => 0,
@@ -363,9 +382,9 @@ class Purchaseservice
             ]);
 
 
-            //expnse effect for Expense Account
+            //expnse effect for Expense Account debit
             $etransaction = Transaction::create([
-                'account_id' => $coa,
+                'account_id' => 44,
                 'contact_id' => $supplier,
                 'debit' => $tcharges,
                 'credit' => 0,
@@ -377,7 +396,7 @@ class Purchaseservice
     
             $e_tid = $etransaction->id;
             GeneralLedger::create([
-                'account_id' => 5,
+                'account_id' =>44,
                 'transaction_id' => $e_tid,
                 'debit' => $tcharges,
                 'credit' => 0,
@@ -385,7 +404,7 @@ class Purchaseservice
             ]);
     
             ExpenseLedger::create([
-                'coa' => 7,
+                'coa' =>44,
                 'payment_vid' => $lastInsertedId,
                 'received_vid' => 0,
                 'debit' => $tcharges,

@@ -178,7 +178,7 @@ class ContactService
             $newCode = $parentCode  ? "$parentCode-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT)
                                     : "$prefix-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT);
             $account =ChartsOfAccount::where('account_code','=', $validator['sub'])->first()->account_id;
-                              
+                //    dd($this->request);           
             $newAccount=Contact::create([
                 'type' => $this->request->input('sub'),
                 'code'=>$newCode,
@@ -193,6 +193,7 @@ class ContactService
             ]);
              $lastInsertedId = $newAccount->id;
             logAction('Contact Created ', $lastInsertedId);
+
             if($opening_balance_type=="Debit"){
                 $credit=0;
                 $debit=$opening_balance;
@@ -204,8 +205,8 @@ class ContactService
             $stransaction = Transaction::create([
                 'account_id' => $account,
                 'contact_id' => $lastInsertedId,
-                'debit' => $credit,
-                'credit' => $debit,
+                'debit' => $debit,
+                'credit' => $credit,
                 'narration' => "contact opening",
                 'transaction_type' => "opening",
                 'entry_id' => $lastInsertedId,
@@ -215,8 +216,8 @@ class ContactService
             GeneralLedger::create([
                 'account_id' => $account,
                 'transaction_id' => $stransaction->id,
-                'debit' => $credit,
-                'credit' => $debit,
+                'debit' => $debit,
+                'credit' => $credit, 
                 'tdate' => $edate,
             ]);
 
@@ -224,8 +225,8 @@ class ContactService
                 'contact_id' => $lastInsertedId,
                 'payment_vid' => "",
                 'received_vid' => "",
-                'debit' => $credit,
-                'credit' => $debit,
+                'debit' => $debit,
+                'credit' => $credit,
                 'narration' => "contact opening",
                 'status' => 1,
             ]);

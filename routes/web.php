@@ -78,6 +78,7 @@ Route::middleware('auth')->group(function () {
         
         Route::get('units','units')->name('unit.index');
         Route::get('getunits','getunits');
+        Route::get("get-unit-by-item/{id}","getUnitByItem");
         Route::get('expense','expense')->name('expense.index');
         Route::post('expense-category','expCatStore')->name('expense-category');
         Route::post('unit','unitStore')->name('unit.store');

@@ -52,4 +52,8 @@ class SetupController extends Controller
         return $this->setupservice->machineStore();
     }
 
+    public function getUnitByItem($id){
+        return $this->setupservice->getUnitByItem($id);
+    }
+
 }

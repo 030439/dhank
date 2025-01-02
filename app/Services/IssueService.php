@@ -163,6 +163,7 @@ class IssueService
         $item = $this->request->input('item');
         $idate = $this->request->input('idate');
         $quantity = $this->request->input('quantity');
+
         $itemData=Inventory::where('id',$item)->first();
         $prov_val= $itemData->avg_cost/$itemData->total_qty;
         // $prov_val=$this->productValue($item);
@@ -177,7 +178,7 @@ class IssueService
                 'created_at' => now(),
                 'updated_at' => now(),
             ];
-            $coa=8;
+            $coa=20; //raw inventory account 
             //get product value
             
             //check if item is already issued to kv
@@ -204,6 +205,7 @@ class IssueService
             $itemData->avg_cost-=round($prov_val * $quantity, 2);//plus amount into total amount
             $itemData->total_qty-=$quantity; //plus quantity into total quantity
             $itemData->save();
+
             $last_issue_id = IssueMaterialKv::create($data); 
             // $last_issue_id=$issuemkv->id;           
                     $inventory = Inventory::find($item);
@@ -229,7 +231,7 @@ class IssueService
             
     
             // Create transactions and ledger entries
-
+            $winp=21; //work in progress
             //work in progress account debit and kv account debit
             $transaction = Transaction::create([
                 'account_id' => $coa,
@@ -245,13 +247,14 @@ class IssueService
             GeneralLedger::create([
                 'account_id' => $coa,
                 'contact_id' => $kv,
-                'transaction_id' => $transaction,
+                'transaction_id' => $transaction->id,
                 'debit' => $amount,
                 'credit' => 0,
                 'tdate' => $idate,
             ]);
     
              //work in progress account credit and kv account debit
+             
              //Raw inventory accounts 
             $stransaction = Transaction::create([
                 'account_id' => 4,
