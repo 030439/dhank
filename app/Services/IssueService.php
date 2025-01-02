@@ -393,6 +393,7 @@ class IssueService
                 $material_cost=($sheets[$index]*$machine_size)*($getPerPieceCost);
                 $design_cost=$totals[$index]*$qty[$index];
                 $final_cost=$material_cost+$design_cost;
+                dd($material_cost,$design_cost,$final_cost);
                 
                 
                  $pd = [
