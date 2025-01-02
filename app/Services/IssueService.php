@@ -430,7 +430,7 @@ class IssueService
                     'inv_id' => $inventory_design->id,
                     'in' => $qty[$index],
                     'out' => 0,
-                    'total_cost' => $totals[$index],
+                    'total_cost' =>$final_cost,
                     'narrtion' => 'design received',
                     'entry_id' => $design_receive_id->id,
                 ]);
@@ -463,10 +463,10 @@ class IssueService
                 'debit' => 0,
                 'credit' => $material_cost,
                 'tdate' => $cdate,
-            ]);
-
+            ]); 
+            // other account
             OtherLedger::create([
-                'other_id' =>21,
+                'other_id' =>1,
                 'payment_vid' => "",
                 'received_vid' => "",
                 'debit' => 0,
