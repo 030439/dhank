@@ -6,6 +6,7 @@ use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
 use App\Models\Inventory;
 use App\Models\Machine;
+use App\Models\Unit;
 use App\Models\InventoryTrack;
 use App\Models\Transaction;
 use App\Models\GeneralLedger;
@@ -48,6 +49,7 @@ class InventoryService
             'inventories.id as id',
             'inventories.name',
             'inventories.opening_qty',
+            'inventories.converted_qty',
             'inventories.total_qty',
             'inventories.opening_cost',
             'inventories.avg_cost',
@@ -117,10 +119,14 @@ class InventoryService
                 'message' => "\n" . $errorMessages
             ], 422); // Unprocessable Entity
         }
-        $opening_cost=$this->request->input('opening_cost');
+        $unit=Unit::find($this->request->input('unit_id'));
+        $conversion=$unit->conversion;
+        
+        $opening_cost=$this->request->input('opening_cost')*$this->request->input('opening_qty');
         $data=$this->request->all();
+        $data['converted_qty']=$this->request->input('opening_qty')*$conversion;
         $data['total_qty']=$this->request->input('opening_qty');
-        $data['avg_cost']=$this->request->input('opening_cost');
+        $data['avg_cost']=$opening_cost;
         $data['type']='inventory';
         $data['opening_cost']=$opening_cost;
         DB::beginTransaction();
@@ -128,15 +134,16 @@ class InventoryService
         try {
            $inventory=Inventory::create($data);
             $lastInsertedId = $inventory->id;
-            $track=['inv_id'=>$lastInsertedId,'in'=>
-                    $this->request->input('opening_qty'),
-                    'out'=>0,'total_cost'=>$opening_cost,
+            $track=['inv_id'=>$lastInsertedId,
+                    'in'=>$this->request->input('opening_qty'),
+                    'out'=>0,
+                    'total_cost'=>$opening_cost,
                     'narrtion'=>'opening',
                     'entry_id'=>$lastInsertedId
                 ];
             InventoryTrack::create($track);
             $transaction = Transaction::create([
-                'account_id'  => 4,
+                'account_id'  => 20,
                 'debit'        => $opening_cost,
                 'credit'       =>0,
                 'narration'    =>"inventory opening account",
@@ -146,7 +153,7 @@ class InventoryService
             ]);
             $tid=$transaction->id;
             $leger=[
-                'account_id'=>4,
+                'account_id'=>20,
                 'transaction_id'=>$tid,
                 'debit'        => $opening_cost,
                 'credit'       =>0,

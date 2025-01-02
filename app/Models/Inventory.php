@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Inventory extends Model
 {
     use HasFactory;
-    protected $fillable = ['name','design_id' ,'opening_qty', 'total_qty', 'opening_cost','avg_cost','type','unit_id','edate'];
+    protected $fillable = ['name','design_id' ,'opening_qty','converted_qty', 'total_qty', 'opening_cost','avg_cost','type','unit_id','edate'];
 
     public function setTdateAttribute($value)
     {

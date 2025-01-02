@@ -38,6 +38,7 @@ $(function() {
                 { data: 'name',title:"Name" },       // Map to 'id' in the returned JSON
                 { data: 'opening_qty',title:"Opening-Qty" },     // Map to 'name' in the returned JSON
                 { data: 'total_qty',title:"Total-Qty" },       // Map to 'id' in the returned JSON
+                { data: 'unit',title:"Converted-Qty" }, 
                 { data: 'unit',title:"Unit" }, 
                 { data: 'avg_cost',title:"Average-Cost" },   
                 { data: 'id',title:"actions" }, 
@@ -68,11 +69,17 @@ $(function() {
                 {
                     targets: 3,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.unit + "</span>";
+                        return '<span class="text-heading">' + a.converted_qty + "</span>";
                     }
                 },
                 {
                     targets: 4,
+                    render: function(t, e, a, s) {
+                        return '<span class="text-heading">' + a.unit + "</span>";
+                    }
+                },
+                {
+                    targets: 5,
                     render: function(t, e, a, s) {
                         return '<span class="text-heading">' + a.avg_cost + "</span>";
                     }

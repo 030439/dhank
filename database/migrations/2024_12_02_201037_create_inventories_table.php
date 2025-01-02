@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->integer('design_id')->default(0);
             $table->float('opening_qty')->default(0); // Limit precision if needed
+            $table->float('converted_qty')->default(0); // Limit precision if needed
             $table->float('total_qty')->default(0);
             $table->decimal('opening_cost', 10, 2)->default(0);
             $table->decimal('avg_cost', 10, 2)->default(0);
