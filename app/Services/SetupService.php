@@ -234,7 +234,6 @@ class SetupService
             'opening_cost' => 'required',
             'edate' => 'required',
             'code' => 'required',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
         if ($validate->fails()) {
@@ -261,29 +260,36 @@ class SetupService
 
             // Handle the image upload and store it manually
             $image = $this->request->file('image');
-            $fileName = $image->getClientOriginalName();
-            $filePath = $image->storeAs('images', $fileName, 'public');
+            if($image){
+                $fileName = $image->getClientOriginalName();
+                 $filePath = $image->storeAs('images', $fileName, 'public');
+                DB::table('media')->insert([
+                    'name' => $fileName,
+                    'file_name' => $fileName,
+                    'disk' => 'public',
+                    'mime_type' => $image->getMimeType(),
+                    'size' => $image->getSize(),
+                    'collection_name' => 'images',
+                    'model_id' => $designsertedId, // ID of the unit
+                    'model_type' => 'designs',       // Reference to the units table
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+            
+            
 
             // Insert media information directly into the media table
-            DB::table('media')->insert([
-                'name' => $fileName,
-                'file_name' => $fileName,
-                'disk' => 'public',
-                'mime_type' => $image->getMimeType(),
-                'size' => $image->getSize(),
-                'collection_name' => 'images',
-                'model_id' => $designsertedId, // ID of the unit
-                'model_type' => 'designs',       // Reference to the units table
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
+            
             $opening_cost=$this->request->input('opening_qty')*$this->request->input('opening_cost');
             $data['name']=$this->request->input('name');
             $data['opening_qty']=$this->request->input('opening_qty');
             $data['edate']=$this->request->input('edate');
             $data['total_qty']=$this->request->input('opening_qty');
             $data['avg_cost']=$this->request->input('opening_cost');
+            $data['unit_id']=2;
             $data['type']='design';
+            $data['converted_qty']=1;
             $data['design_id']=$designsertedId;
             $data['opening_cost']=$opening_cost;
 
@@ -298,7 +304,7 @@ class SetupService
                 'entry_id'=>$lastInsertedId];
             InventoryTrack::create($track);
             $transaction = Transaction::create([
-                'account_id'  => 6,
+                'account_id'  => 20,
                 'debit'        => $opening_cost,
                 'credit'       =>0,
                 'narration'    =>"inventory opening account",
@@ -308,7 +314,7 @@ class SetupService
             ]);
             $tid=$transaction->id;
             $leger=[
-                'account_id'=>6,
+                'account_id'=>20,
                 'transaction_id'=>$tid,
                 'debit'        => $opening_cost,
                 'credit'       =>0,

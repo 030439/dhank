@@ -104,7 +104,7 @@
                             <div class="fv-plugins-message-container invalid-feedbacks"></div>
                         </div>
                         <div class="col-6 mb-4">
-                            <label class="form-label" for="cost"> Opening Cost</label>
+                            <label class="form-label" for="cost"> Per Unit Cost</label>
                             <input type="number" id="cost" name="cost" class="form-control" placeholder="00000">
                             <div class="fv-plugins-message-container invalid-feedbacks"></div>
                         </div>
