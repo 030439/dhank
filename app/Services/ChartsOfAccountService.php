@@ -261,6 +261,15 @@ class ChartsOfAccountService
         });
     }
 
+    public function getAccounTypes(){
+        return ChartsOfAccount::select('account_id', 'account_name')->get()->map(function ($contactType) {
+            return [
+                'id' => $contactType->account_id,
+                'name' => $contactType->account_name,
+            ];
+        });
+    }
+
     public function getSubAccounts(){
         $id=$this->request->input('id');
         $parentAccounts= ChartsOfAccount::select('account_code', 'account_name')->where('parent_account_id',$id)->get();

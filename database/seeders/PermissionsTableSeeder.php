@@ -168,6 +168,13 @@ class PermissionsTableSeeder extends Seeder
             ['name' => 'machine.create', 'guard_name' => 'web'],
             ['name' => 'machine.delete', 'guard_name' => 'web'],
             ['name' => 'machine.list', 'guard_name' => 'web'],
+
+            ['name' => 'other-account.read', 'guard_name' => 'web'],
+            ['name' => 'other-account.index', 'guard_name' => 'web'],
+            ['name' => 'other-account.write', 'guard_name' => 'web'],
+            ['name' => 'other-account.create', 'guard_name' => 'web'],
+            ['name' => 'other-account.delete', 'guard_name' => 'web'],
+            ['name' => 'other-account.list', 'guard_name' => 'web'],
             
         ];
 

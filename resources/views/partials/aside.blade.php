@@ -81,12 +81,17 @@
     <li class="menu-item {{ request()->routeIs('contacts.*') ||request()->routeIs('contactsType.*') ? 'active open' : '' }}">
         <a href="javascript:void(0);" class="menu-link menu-toggle">
             <i class="menu-icon tf-icons ti ti-map"></i>
-            <div>Contacts</div>
+            <div>Accounts</div>
         </a>
         <ul class="menu-sub">
             <li class="menu-item {{ request()->routeIs('contacts.index') ? 'active' : '' }}">
                 <a href="{{ route('contacts.index') }}" class="menu-link">
                     <div>Contacts</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->routeIs('other-account.index') ? 'active' : '' }}">
+                <a href="{{ route('other-account.index') }}" class="menu-link">
+                    <div>Other-Accounts</div>
                 </a>
             </li>
             <!-- <li class="menu-item {{ request()->routeIs('contactsType.*') ? 'active open' : '' }}">

@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RolePermissionController;
 use App\Http\Controllers\UsersController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\OtherAccountController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\SetupController;
@@ -72,6 +73,14 @@ Route::middleware('auth')->group(function () {
         Route::post('parent-account-for-type/{id}','parentAccountType');
         Route::post('get-karachi-vendors','getKarachiVendors');
     });
+    //other accounts
+    Route::controller(OtherAccountController::class)
+    ->prefix('other-account')
+    ->group(function(){
+        Route::get('list','index')->name('other-account.index');
+        Route::get('create','create');
+    });
+
     Route::controller(SetupController::class)
     ->prefix('setup')
     ->group(function(){

@@ -8,4 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 class OtherAccount extends Model
 {
     use HasFactory;
+    protected $fillable = [
+        'type',
+        'name',
+        'code',
+        'comapny_name',
+        'opening_balance',
+        'opening_balance_type',
+    ];
 }
