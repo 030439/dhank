@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('coa'); //chart of account 
             $table->string('narration');
-            $table->string('debit');
-            $table->string('credit');
+            $table->decimal('debit');
+            $table->decimal('credit');
             $table->string('payment_vid');
             $table->string('received_vid');
             $table->timestamps();

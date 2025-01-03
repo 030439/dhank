@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('kv');
             $table->date('idate');
-            $table->integer('inout')->default('0');
+            $table->decimal('inout')->default('0');
             $table->decimal('amount', 10, 2)->default(0);
             $table->unsignedBigInteger('item');
             $table->decimal('quantity', 10, 2)->default(0);

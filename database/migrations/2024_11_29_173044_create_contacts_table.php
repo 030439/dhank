@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('address'); 
             $table->string('cnic')->nullable(); 
             $table->string('comapny_name')->nullable(); 
-            $table->integer('opening_balance'); 
+            $table->decimal('opening_balance'); 
             $table->string('opening_balance_type'); 
             $table->timestamps();
             $table->softDeletes();

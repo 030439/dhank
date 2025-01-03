@@ -99,7 +99,6 @@ class Designservice
     }
 
     public function store(){
-
         $validate = Validator::make($this->request->all(), [
             'name' => 'required|unique:inventories,name',
             'opening_qty' => 'required',

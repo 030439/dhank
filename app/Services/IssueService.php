@@ -554,9 +554,12 @@ class IssueService
                 //add inventory qty
                 $inventory_design = Inventory::where('design_id',$designs[$index])->first();
                
-
+                $unit=Unit::find($inventory_design->unit_id);
+                $conversion=$unit->conversion;
+                $inventory_design->converted_qty+=$qty[$index];
                 $inventory_design->avg_cost+=$final_cost;
                 $inventory_design->total_qty+=$qty[$index];
+
 
                 $if_added=$inventory_design->save();
 

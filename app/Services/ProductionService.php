@@ -208,7 +208,7 @@ class ProductionService
         $validate = Validator::make($this->request->all(), [
             'vendor' => 'required|exists:contacts,id',
             'product' => 'required|integer|exists:inventories,id',
-            'customer' => 'required',
+            // 'customer' => 'required',
             'opening_qty' => 'required',
             'opening_cost' => 'required',
             'edate' => 'required',
@@ -363,7 +363,7 @@ class ProductionService
                         'tdate'=>$edate
                     ];
                     GeneralLedger::create($leger);
-
+                   
                     OtherLedger::create([
                         'other_id' => 2,  //WIP Production account in other account
                         'payment_vid' => "",
@@ -374,14 +374,14 @@ class ProductionService
                         'status' => 1,
                     ]);
 
-
+                
 
             $production_track=[
                 'production_id'=>$lastInsertedId,
                 'finish_product'=>$product,
                 'issued_qty'=>$qty,
-                'final_cost'=>$issue_cost+$cost,
-                'material_cost'=>$issue_cost,
+                'final_cost'=>$total+$cost,
+                'material_cost'=>$total,
                 'received_qty'=>0,
                 'edate'=>$edate,
                 'labour_charges'=>$cost
@@ -750,13 +750,21 @@ class ProductionService
         });
         $customers = Contact::whereIn('type', [24, 25, 26])->get();
 
-        
-        $customers_=$customers->map(function ($customer) {
+        $customers_ = collect([
+            ['value' => 0, 'label' => "Self Production"]
+        ]);
+
+        $mapped_customers = $customers->map(function ($customer) {
             return [
                 'value' => $customer->id, // assuming 'id' is a unique identifier
                 'label' => $customer->name // assuming 'name' holds the display name
             ];
         });
+
+        // Merge the default option with the mapped customers
+        $customers_ = $customers_->merge($mapped_customers);
+
+                
 
         return response()->json([
             'success' => true,

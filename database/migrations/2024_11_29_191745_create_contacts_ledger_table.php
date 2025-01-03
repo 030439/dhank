@@ -16,8 +16,8 @@ return new class extends Migration
             $table->unsignedBigInteger('contact_id'); 
             $table->string('status'); 
             $table->string('narration');
-            $table->string('debit');
-            $table->string('credit');
+            $table->decimal('debit');
+            $table->decimal('credit');
             $table->string('payment_vid');
             $table->string('received_vid');
             $table->timestamps();

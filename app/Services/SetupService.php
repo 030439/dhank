@@ -286,10 +286,10 @@ class SetupService
             $data['opening_qty']=$this->request->input('opening_qty');
             $data['edate']=$this->request->input('edate');
             $data['total_qty']=$this->request->input('opening_qty');
-            $data['avg_cost']=$this->request->input('opening_cost');
-            $data['unit_id']=2;
+            $data['avg_cost']=$this->request->input('opening_cost')*$this->request->input('opening_qty');;
+            $data['unit_id']=1;
             $data['type']='design';
-            $data['converted_qty']=1;
+            $data['converted_qty']=$this->request->input('opening_qty');;
             $data['design_id']=$designsertedId;
             $data['opening_cost']=$opening_cost;
 

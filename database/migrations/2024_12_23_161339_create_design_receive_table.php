@@ -16,7 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('kv');
             $table->date('idate');
             $table->string('invoice');
-            $table->decimal('amount');
+            $table->decimal('amount',10,2);
             $table->timestamps();
 
             $table->foreign('kv')
