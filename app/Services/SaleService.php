@@ -103,7 +103,7 @@ class SaleService
         $id=$this->request->input('pid');
         $perPage = $this->request->input('length', 10);
         $page = $this->request->input('page', 1);
- $start = $this->request->input('start', 0);
+        $start = $this->request->input('start', 0);
         $length = $this->request->input('length', 10);
         $joins = $this->request->input('joins', []);
         $orderColumn = $this->request->input('orderColumn', 'id');
@@ -176,7 +176,7 @@ class SaleService
     }
 
     public function store(){
-        dd($this->request);
+
         $validate = Validator::make($this->request->all(), [
             'supplier' => 'required|integer|exists:contacts,id',
             'tcharges' => 'required',
@@ -234,34 +234,35 @@ class SaleService
                 'updated_at' => now(),
             ];
 
-            $lastInsertedId = Sale::create($data);
-            // $lastInsertedId = $inventory->id;
-    
+            $sale = Sale::create($data);
+             $lastInsertedId = $sale->id;
+             $totalProductionCost=0;
             foreach($products as $index => $item){    
 
-                if($saleType=="inventory"){
-                    $coa=4;
-                }elseif($invType=="finish"){
-                    $coa=5;
-                }
-                elseif($invType=="design"){
-                    $coa=6;
-                }
-                else{
-                    $coa="";
-                }
+                // if($saleType=="inventory"){
+                //     $coa=4;
+                // }elseif($invType=="finish"){
+                //     $coa=5;
+                // }
+                // elseif($invType=="design"){
+                //     $coa=6;
+                // }
+                // else{
+                //     $coa="";
+                // }
 
                     $inventory = Inventory::find($item);
-
-                    $per_Item=$inventory->total_qty/$inventory->total_qty;
-                    $production_cost=$per_Item*$qty[$index];
 
                     if($inventory->total_qty<$qty[$index]){
                         return response()->json([
                             'success' => false,
-                            'message' =>"Required Sale Stock For" .$inventory->name ."is Not Available"
+                            'message' =>"Required Sale Stock For" .$inventory->name ." is Not Available"
                         ], 422);
                     }
+                    $per_Item=$inventory->total_qty/$inventory->total_qty;
+
+                    $production_cost=$per_Item*$qty[$index];
+                    $totalProductionCost+=$production_cost;
 
                     $pd = [
                         'sid' => $lastInsertedId,
@@ -284,7 +285,8 @@ class SaleService
                   
                     if ($inventory) {
                         $inventory->total_qty -= $qty[$index];
-                        $inventory->avg_cost -= $totals[$index];
+
+                        $inventory->avg_cost -= $production_cost;
                         $inventory->save();
                         // Now track inventory
 
@@ -292,7 +294,7 @@ class SaleService
                             'inv_id' => $item,
                             'in' =>0,
                             'out' =>  $qty[$index],
-                            'total_cost' => $totals[$index],
+                            'total_cost' => $production_cost,
                             'narrtion' => 'sale',
                             'entry_id' => $lastInsertedId,
                         ]);
@@ -303,17 +305,10 @@ class SaleService
 
     
             // Create transactions and ledger entries
-            //check sale type 
-            if($saleType=="local"){
-                $sale_type_account=13;
-            }elseif($saleType=="vp"){
-                $sale_type_account=12;
-            }elseif($saleType=="export"){
-                $sale_type_account=14;
-            }
+           
 
-            $stransaction = Transaction::create([
-                'account_id' => $sale_type_account,
+            $ctransaction = Transaction::create([
+                'account_id' => 38, //sales acccount
                 'contact_id' => $supplier,
                 'debit' => 0,
                 'credit' => $grandTotal,
@@ -323,18 +318,19 @@ class SaleService
                 'tdate' => $cdate,
             ]);
             GeneralLedger::create([
-                'account_id' => $sale_type_account,
+                'account_id' => 38,
                 // 'contact_id' => $supplier,
-                'transaction_id' => $$stransaction->id,
+                'transaction_id' => $ctransaction->id,
                 'debit' => 0,
                 'credit' => $grandTotal,
                 'tdate' => $cdate,
             ]);
 
-            
+            // $ref=Contact::where('id', $supplier)->pluck('type')->first();
+            // $row->ref= $type; // Apply default value if no conditions match
     
-            $stransaction = Transaction::create([
-                'account_id' => 2,
+            $rtransaction = Transaction::create([
+                'account_id' => 23, //receiveable account
                 'contact_id' => $supplier,
                 'debit' => $grandTotal,
                 'credit' => 0,
@@ -344,87 +340,88 @@ class SaleService
                 'tdate' => $cdate,
             ]);
     
-            $stid = $stransaction->id;
+            $rtid = $rtransaction->id;
             GeneralLedger::create([
-                'account_id' => 5,
-                'transaction_id' => $stid,
+                'account_id' => 23,
+                'transaction_id' => $rtid,
                 'debit' => $grandTotal,
                 'credit' => 0,
                 'tdate' => $cdate,
             ]);
-    
+
             ContactLedger::create([
                 'contact_id' => $supplier,
                 'payment_vid' => "",
                 'received_vid' => "",
-                'credit' => $grandTotal,
-                'debit' => 0,
-                'narration' => "Material sale",
+                'credit' => 0,
+                'debit' => $grandTotal,
+                'narration' => "Sell",
                 'status' => 1,
             ]);
             //expnse effect for contacts
-            $etransaction = Transaction::create([
-                'account_id' => 2,
+            $ftransaction = Transaction::create([
+                'account_id' => 22,  //finish good inventory account 
                 'contact_id' => $supplier,
-                'credit' => $tcharges,
+                'credit' => $totalProductionCost,
                 'debit' => 0,
-                'narration' => "Transport expense",
+                'narration' => "finish goood expense",
                 'transaction_type' => "expense",
                 'entry_id' => $lastInsertedId,
                 'tdate' => $cdate,
             ]);
-    
-            $etid = $etransaction->id;
-            GeneralLedger::create([
-                'account_id' => 5,
-                'transaction_id' => $etid,
-                'credit' => $tcharges,
+                GeneralLedger::create([
+                'account_id' => 23,
+                'transaction_id' => $ftransaction->id,
+                'credit' => $totalProductionCost,
                 'debit' => 0,
                 'tdate' => $cdate,
             ]);
-    
-            ContactLedger::create([
+
+
+
+            $costOFGoodT = Transaction::create([
+                'account_id' => 45,  //cost of good account
                 'contact_id' => $supplier,
+                'credit' => 0,
+                'debit' => $totalProductionCost,
+                'narration' => "finish goood expense",
+                'transaction_type' => "expense",
+                'entry_id' => $lastInsertedId,
+                'tdate' => $cdate,
+            ]);
+                GeneralLedger::create([
+                'account_id' => 45,
+                'transaction_id' => $costOFGoodT->id,
+                'credit' => 0,
+                'debit' => $totalProductionCost,
+                'tdate' => $cdate,
+            ]);
+
+
+             //check sale type 
+             if($saleType=="local"){
+                // $sale_type_account=3;
+
+                $sale_type_account='04-01-01';
+            }elseif($saleType=="vp"){
+                $sale_type_account='04-01-01';
+                // $sale_type_account=4;
+            }elseif($saleType=="export"){
+                $sale_type_account='04-01-01';
+                // $sale_type_account=5;
+            }
+
+            OtherLedger::create([
+                'other_id' => 2,  //WIP Production account in other account
                 'payment_vid' => "",
                 'received_vid' => "",
-                'credit' => $tcharges,
-                'narration' => "Transport Charges",
-                'debit' => 0,
-                'narration' => "",
+                'debit' => $total,
+                'credit' => 0,
+                'narration' => "Prodiction Issue",
                 'status' => 1,
             ]);
 
 
-            //expnse effect for Expense Account
-            $etransaction = Transaction::create([
-                'account_id' => $coa,
-                'contact_id' => $supplier,
-                'debit' => $tcharges,
-                'credit' => 0,
-                'narration' => "Transport expense",
-                'transaction_type' => "expense",
-                'entry_id' => $lastInsertedId,
-                'tdate' => $cdate,
-            ]);
-    
-            $e_tid = $etransaction->id;
-            GeneralLedger::create([
-                'account_id' => 5,
-                'transaction_id' => $e_tid,
-                'debit' => $tcharges,
-                'credit' => 0,
-                'tdate' => $cdate,
-            ]);
-    
-            ExpenseLedger::create([
-                'coa' => 7,
-                'payment_vid' => $lastInsertedId,
-                'received_vid' => 0,
-                'debit' => $tcharges,
-                'credit' => 0,
-                'narration' => "Transport Charges",
-                'status' => 1,
-            ]);
 
 
             logAction('sale Created ', $lastInsertedId);

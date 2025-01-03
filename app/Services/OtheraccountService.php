@@ -171,9 +171,12 @@ class OtheraccountService
             $newCode = $parentCode  ? "$parentCode-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT)
                                     : "$prefix-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT);
             $account =ChartsOfAccount::where('account_code','=', $validator['sub'])->first()->account_id;
-                //    dd($this->request);           
+                //    dd($this->request);    
+                
+            $account =ChartsOfAccount::where('account_code','=', $validator['sub'])->first()->account_id;
+            $type=$account->id;
             $newAccount=OtherAccount::create([
-                'type' => $this->request->input('sub'),
+                'type' => $type,
                 'code'=>$newCode,
                 'name' =>  $this->request->input('name'),
                 'opening_balance' =>  $this->request->input('opening_balance'),
