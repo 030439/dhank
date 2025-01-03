@@ -412,14 +412,16 @@ class SaleService
             }
 
             OtherLedger::create([
-                'other_id' => 2,  //WIP Production account in other account
+                'other_id' =>$sale_type_account,  //WIP Production account in other account
                 'payment_vid' => "",
                 'received_vid' => "",
-                'debit' => $total,
-                'credit' => 0,
-                'narration' => "Prodiction Issue",
+                'debit' => 0,
+                'credit' => $grandTotal,
+                'narration' => "Sell",
                 'status' => 1,
             ]);
+
+            ///go  
 
 
 
