@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('stock_adjustments', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('inv_id')->nullable(); // Foreign key column
-            $table->bigInteger('debit',10,2);
-            $table->bigInteger('credit',10,2);
+            $table->decimal('debit',10,2);
+            $table->decimal('credit',10,2);
             $table->string('narration');
             $table->date('tdate');
             $table->timestamps();

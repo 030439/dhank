@@ -16,11 +16,11 @@ return new class extends Migration
             $table->unsignedBigInteger('karigar');
             $table->unsignedBigInteger('finish_product');
             $table->float('qty')->default(0);
-            $table->bigInteger('amount');
-            $table->bigInteger('labour_charges');
-            $table->bigInteger('rec_amount');
+            $table->decimal('amount',10,2);
+            $table->decimal('labour_charges');
+            $table->decimal('rec_amount' ,10,2);
             $table->integer('ref')->default(0); //refeenace contact or self
-            $table->float('receive')->default(0);
+            $table->decimal('receive' ,20,2)->default(0);
             $table->date('edate');
             $table->softDeletes();
             $table->timestamps();

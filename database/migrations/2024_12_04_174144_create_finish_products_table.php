@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->unsignedBigInteger('inv_id');
-            $table->bigInteger('inv_qty',10,2)->default(0);
+            $table->decimal('inv_qty',10,2)->default(0);
             $table->date('edate');
             $table->timestamps();
             $table->softDeletes();

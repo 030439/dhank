@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('production_id');
             $table->unsignedBigInteger('inv_id');
-            $table->bigInteger('req_qty');
-            $table->bigInteger('iss_qty');
-            $table->bigInteger('rem_qty');
+            $table->decimal('req_qty',10,2);
+            $table->decimal('iss_qty',10,2);
+            $table->decimal('rem_qty',10,2);
             $table->softDeletes();
             $table->timestamps();
             

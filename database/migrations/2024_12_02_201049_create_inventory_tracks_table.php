@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('inventory_tracks', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('inv_id')->nullable(); // Foreign key column
-            $table->decimal('in')->default(0);
-            $table->decimal('out')->default(0);
-            $table->bigInteger('total_cost', 10, 2)->default(0);
+            $table->decimal('in',10,2)->default(0);
+            $table->decimal('out',10,2)->default(0);
+            $table->decimal('total_cost', 10, 2)->default(0);
             $table->string('narrtion');
             $table->unsignedBigInteger('entry_id');
             $table->timestamps();

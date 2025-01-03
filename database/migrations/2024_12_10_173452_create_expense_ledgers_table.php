@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('coa'); //chart of account 
             $table->string('narration');
-            $table->bigInteger('debit');
-            $table->bigInteger('credit');
-            $table->string('payment_vid');
-            $table->string('received_vid');
+            $table->decimal('debit',10,2);
+            $table->decimal('credit',10,2);
+            $table->integer('payment_vid')->nullable();
+            $table->integer('received_vid')->nullable();
             $table->timestamps();
             $table->softDeletes();
 

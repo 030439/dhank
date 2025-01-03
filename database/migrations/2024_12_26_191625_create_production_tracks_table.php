@@ -15,11 +15,11 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('production_id');
             $table->unsignedBigInteger('finish_product');
-            $table->decimal('issued_qty');
-            $table->bigInteger('labour_charges');
-            $table->bigInteger('material_cost');
-            $table->bigInteger('final_cost');
-            $table->bigInteger('received_qty');
+            $table->decimal('issued_qty' ,10,2);
+            $table->decimal('labour_charges',10,2);
+            $table->decimal('material_cost',10,2);
+            $table->decimal('final_cost',10,2);
+            $table->decimal('received_qty',10,2);
             $table->date('edate');
             $table->softDeletes();
             $table->timestamps();

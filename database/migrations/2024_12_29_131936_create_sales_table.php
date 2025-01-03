@@ -15,9 +15,9 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('customer_id');
             $table->date('edate');
-            $table->bigInteger('tcharges',10,2);
+            $table->decimal('tcharges',10,2);
             $table->string('saleType');
-            $table->bigInteger('gtotal',10,2);
+            $table->decimal('gtotal',20,2);
             $table->softDeletes();
             $table->timestamps();
 
