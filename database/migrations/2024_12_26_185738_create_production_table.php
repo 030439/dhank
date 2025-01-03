@@ -16,9 +16,9 @@ return new class extends Migration
             $table->unsignedBigInteger('karigar');
             $table->unsignedBigInteger('finish_product');
             $table->float('qty')->default(0);
-            $table->decimal('amount');
-            $table->decimal('labour_charges');
-            $table->decimal('rec_amount');
+            $table->bigInteger('amount');
+            $table->bigInteger('labour_charges');
+            $table->bigInteger('rec_amount');
             $table->integer('ref')->default(0); //refeenace contact or self
             $table->float('receive')->default(0);
             $table->date('edate');

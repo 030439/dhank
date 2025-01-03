@@ -16,7 +16,7 @@ return new class extends Migration
             $table->unsignedBigInteger('supplier_id');
             $table->date('edate');
             $table->decimal('tcharges',10,2);
-            $table->decimal('gtotal',10,2);
+            $table->bigInteger('gtotal',10,2);
             $table->timestamps();
 
             $table->foreign('supplier_id')

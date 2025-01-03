@@ -302,6 +302,7 @@ class ProductionService
            
 
                 $item->total_qty -= $deduct_qty;
+                $item->converted_qty -= $deduct_qty;
                 $item->avg_cost -= $issue_cost[$index];
                 $item->save();
                

@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('contact_id')->nullable(); // Foreign key column
             $table->unsignedBigInteger('account_id')->nullable(); // Foreign key column
-            $table->decimal('debit', 10, 2)->default(0); // 10 digits, 2 after decimal
-            $table->decimal('credit', 10, 2)->default(0); // 10 digits, 2 after decimal
+            $table->bigInteger('debit', 10, 2)->default(0); // 10 digits, 2 after decimal
+            $table->bigInteger('credit', 10, 2)->default(0); // 10 digits, 2 after decimal
             $table->string('narration');
             $table->string('transaction_type');
             $table->unsignedBigInteger('entry_id');

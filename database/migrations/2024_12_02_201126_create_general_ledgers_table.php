@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('account_id')->nullable(); // Foreign key column
             $table->unsignedBigInteger('transaction_id')->nullable(); // Foreign key column
-            $table->decimal('debit',10,2);
-            $table->decimal('credit',10,2);
+            $table->bigInteger('debit',10,2);
+            $table->bigInteger('credit',10,2);
             $table->timestamps();
             $table->date('tdate');
             $table->softDeletes();

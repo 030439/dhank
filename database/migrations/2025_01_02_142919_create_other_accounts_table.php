@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('code'); 
             $table->string('name'); 
             $table->string('comapny_name')->nullable(); 
-            $table->integer('opening_balance'); 
+            $table->bigInteger('opening_balance'); 
             $table->string('opening_balance_type'); 
             $table->timestamps();
             $table->softDeletes();

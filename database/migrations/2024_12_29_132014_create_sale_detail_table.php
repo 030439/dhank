@@ -16,13 +16,13 @@ return new class extends Migration
             $table->unsignedBigInteger('sid');
             $table->string('invType');
             $table->unsignedBigInteger('item');
-            $table->decimal('production_cost',10,2);
-            $table->decimal('unitprice',10,2);
-            $table->decimal('quantity',10,2);
-            $table->decimal('total',10,2);
+            $table->bigInteger('production_cost',10,2);
+            $table->bigInteger('unitprice',10,2);
+            $table->bigInteger('quantity',10,2);
+            $table->bigInteger('total',10,2);
             $table->string('currency');
             $table->decimal('crate',10,2); //conversion rate
-            $table->decimal('ctotal',10,2); //ctotal
+            $table->bigInteger('ctotal',10,2); //ctotal
             $table->timestamps();
 
             $table->foreign('sid')

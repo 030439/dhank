@@ -19,12 +19,12 @@ return new class extends Migration
             $table->decimal('sheet');
             $table->date('idate');
             $table->string('invoice');
-            $table->decimal('design_amount');
-            $table->decimal('design_qty');
-            $table->decimal('total_design_cost');
+            $table->bigInteger('design_amount');
+            $table->bigInteger('design_qty');
+            $table->bigInteger('total_design_cost');
             $table->decimal('used_material');
-            $table->decimal('material_cost');
-            $table->decimal('final_cost');
+            $table->bigInteger('material_cost');
+            $table->bigInteger('final_cost');
             $table->timestamps();
 
             $table->foreign('ds_id')
