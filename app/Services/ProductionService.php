@@ -780,6 +780,29 @@ class ProductionService
             ->select('production.qty', 'production.receive','inventories.name','production.finish_product')
             ->where('production.karigar',$id)
             ->get();
+        // if(!$results){
+        //     $product_=$results->map(function ($result) {
+        //         $rem=$result->qty-$result->receive;
+        //         $product=$result->name. " ( " . $rem." )";
+        //         return [
+        //             'value' => $result->finish_product, // assuming 'id' is a unique identifier
+        //             'label' => $product// assuming 'name' holds the display name
+        //         ];
+        //     });
+
+            
+        // }else{
+        //     $nots=Inventory::where('inventories.type','finish')->get();
+
+        //     $product_=$nots->map(function ($not) {
+        //         $product=$not->name;
+        //         return [
+        //             'value' => $result->id, // assuming 'id' is a unique identifier
+        //             'label' => $product// assuming 'name' holds the display name
+        //         ];
+        //     });
+        // }
+
 
         $product_=$results->map(function ($result) {
             $rem=$result->qty-$result->receive;
@@ -789,6 +812,7 @@ class ProductionService
                 'label' => $product// assuming 'name' holds the display name
             ];
         });
+        
         return response()->json([
             'success' => true,
             'products' => $product_
