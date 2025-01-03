@@ -262,7 +262,8 @@ class SaleService
                             'message' =>"Required Sale Stock For " .$inventory->name ." is Not Available"
                         ], 422);
                     }
-                    $per_Item=$inventory->total_qty/$inventory->total_qty;
+
+                    $per_Item=$inventory->avg_cost/$inventory->total_qty;
 
                     $production_cost=$per_Item*$qty[$index];
                     $totalProductionCost+=$production_cost;
@@ -420,6 +421,17 @@ class SaleService
                 'received_vid' => "",
                 'debit' => $totalProductionCost,
                 'credit' => 0,
+                'narration' => "Sell",
+                'status' => 1,
+            ]);
+
+
+            OtherLedger::create([
+                'other_id' =>3, //otheraccount finish goods //WIP Production account in other account
+                'payment_vid' => "",
+                'received_vid' => "",
+                'debit' => 0,
+                'credit' => $grandTotal,
                 'narration' => "Sell",
                 'status' => 1,
             ]);

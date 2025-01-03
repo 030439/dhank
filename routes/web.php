@@ -184,6 +184,7 @@ Route::middleware('auth')->group(function () {
     ->prefix('sale')
     ->group(function(){
         Route::get('create','create')->name('sale.create');
+        Route::get('index','index')->name('sale.index');
     });
     
     Route::controller(KarahiController::class)

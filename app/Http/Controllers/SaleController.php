@@ -15,7 +15,7 @@ class SaleController extends Controller
     //inventory index 
     public function index()
     {
-        return view('purchase.index');
+        return view('sale.index');
     }
     public function listing(){
         return $this->saleservice->listing();
