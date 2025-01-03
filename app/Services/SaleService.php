@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
 use App\Models\Sale;
+use App\Models\OtherLedger;
 use App\Models\Inventory;
 use App\Models\InventoryTrack;
 use App\Models\SaleDetail;
@@ -215,6 +216,8 @@ class SaleService
         $currency = $this->request->input('currency');
         $crate = $this->request->input('crate');
         $ctotal = $this->request->input('ctotal');
+        // $crate=$crates[0];
+        // dd($create);
 
         $grandTotal = 0;
     
@@ -256,7 +259,7 @@ class SaleService
                     if($inventory->total_qty<$qty[$index]){
                         return response()->json([
                             'success' => false,
-                            'message' =>"Required Sale Stock For" .$inventory->name ." is Not Available"
+                            'message' =>"Required Sale Stock For " .$inventory->name ." is Not Available"
                         ], 422);
                     }
                     $per_Item=$inventory->total_qty/$inventory->total_qty;
@@ -270,7 +273,7 @@ class SaleService
                         'item' => $item,
                         'currency'=>$currency,
                         'crate'=>$crate,//currency rate
-                        'ctotal'=>$ctotal,//conversion total
+                        'ctotal'=>$ctotal[$index],//conversion total
                         'production_cost'=>$production_cost,
                         'unitprice' => $price[$index],
                         'quantity' => $qty[$index],
@@ -289,7 +292,6 @@ class SaleService
                         $inventory->avg_cost -= $production_cost;
                         $inventory->save();
                         // Now track inventory
-
                         InventoryTrack::create([
                             'inv_id' => $item,
                             'in' =>0,
@@ -298,6 +300,7 @@ class SaleService
                             'narrtion' => 'sale',
                             'entry_id' => $lastInsertedId,
                         ]);
+                        
                     } else {
                         throw new Exception("Inventory record not found.");
                     }
@@ -412,11 +415,11 @@ class SaleService
             }
 
             OtherLedger::create([
-                'other_id' =>$sale_type_account,  //WIP Production account in other account
+                'other_id' =>7, //otheraccount finish goods //WIP Production account in other account
                 'payment_vid' => "",
                 'received_vid' => "",
-                'debit' => 0,
-                'credit' => $grandTotal,
+                'debit' => $totalProductionCost,
+                'credit' => 0,
                 'narration' => "Sell",
                 'status' => 1,
             ]);

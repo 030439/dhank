@@ -10,7 +10,7 @@ class SaleDetail extends Model
     use HasFactory;
     protected $table = 'sale_detail';
     protected $fillable = [
-        'pid',
+        'sid',
         'invType',
         'currency',
         'crate',//currency rate
