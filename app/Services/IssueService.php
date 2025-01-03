@@ -132,62 +132,114 @@ class IssueService
     {
 
      // Use request parameters with fallback defaults
-     $perPage = $this->request->input('length', 10);
-     $start = $this->request->input('start', 0);
-     $length = $this->request->input('length', 10);
-     $page = ($start / $length) + 1;
-     $orderColumn = $this->request->input('orderColumn', 'issue_material_kv_track.id');
-     $orderDirection = $this->request->input('orderDirection', 'asc');
-     $draw = $this->request->get('draw');
-     $searchValue = $this->request->input('search')['value'] ?? null;
+        $perPage = $this->request->input('length', 10);
+        $start = $this->request->input('start', 0);
+        $length = $this->request->input('length', 10);
+        $page = ($start / $length) + 1;
+        $orderColumn = $this->request->input('orderColumn', 'issue_material_kv_track.id');
+        $orderDirection = $this->request->input('orderDirection', 'asc');
+        $draw = $this->request->get('draw');
+        $searchValue = $this->request->input('search')['value'] ?? null;
 
-     $results = DB::table('issue_material_kv_track')
-     ->select(
-         'issue_material_kv_track.kv',
-         'issue_material_kv_track.id as id',
-         'contacts.name as vendor',
-         'inventories.name as product',
-         DB::raw("
-             CASE 
-                 WHEN issue_material_kv_track.inout = 0 THEN issue_material_kv_track.quantity
-                 ELSE 0
-             END as issue
-         "),
-         DB::raw("
-             CASE 
-                 WHEN issue_material_kv_track.inout = 1 THEN issue_material_kv_track.quantity
-                 ELSE 0
-             END as received
-         "),
-         'issue_material_kv_track.inout',
-         'issue_material_kv_track.idate'
-     )
-     ->leftJoin('contacts', 'issue_material_kv_track.kv', '=', 'contacts.id')
-     ->leftJoin('inventories', 'issue_material_kv_track.item', '=', 'inventories.id')
-     ->where('issue_material_kv_track.kv', $vid)
-     ->where('issue_material_kv_track.item', $pro);
- 
- if (!empty($searchValue)) {
-     $results->where(function ($query) use ($searchValue) {
-         $query->where('issue_material_kv_track.idate', 'LIKE', "%{$searchValue}%")
-             ->orWhere('issue_material_kv_track.quantity', 'LIKE', "%{$searchValue}%");
-     });
- }
- 
- // Apply sorting
- $results->orderBy($orderColumn, $orderDirection);
- 
- $result = $results
-     ->offset($start)
-     ->limit($length)
-     ->get();
- 
+        $results = DB::table('issue_material_kv_track')
+        ->select(
+            'issue_material_kv_track.kv',
+            'issue_material_kv_track.id as id',
+            'contacts.name as vendor',
+            'inventories.name as product',
+            DB::raw("
+                CASE 
+                    WHEN issue_material_kv_track.inout = 0 THEN issue_material_kv_track.quantity
+                    ELSE 0
+                END as issue
+            "),
+            DB::raw("
+                CASE 
+                    WHEN issue_material_kv_track.inout = 1 THEN issue_material_kv_track.quantity
+                    ELSE 0
+                END as received
+            "),
+            'issue_material_kv_track.inout',
+            'issue_material_kv_track.idate'
+        )
+        ->leftJoin('contacts', 'issue_material_kv_track.kv', '=', 'contacts.id')
+        ->leftJoin('inventories', 'issue_material_kv_track.item', '=', 'inventories.id')
+        ->where('issue_material_kv_track.kv', $vid)
+        ->where('issue_material_kv_track.item', $pro);
     
+        if (!empty($searchValue)) {
+                    $results->where(function ($query) use ($searchValue) {
+                        $query->where('issue_material_kv_track.idate', 'LIKE', "%{$searchValue}%")
+                            ->orWhere('issue_material_kv_track.quantity', 'LIKE', "%{$searchValue}%");
+                    });
+        }
+ 
+         // Apply sorting
+        $results->orderBy($orderColumn, $orderDirection);
+        
+        $result = $results
+            ->offset($start)
+            ->limit($length)
+            ->get();
+        
+        
      
      
          $data = $result;
          $totalRecords=count($result);
          $filteredRecords=count($result);
+         // Return the result (formatted for DataTables)
+         return response()->json([
+             'draw' => $draw,
+             'recordsTotal' => $totalRecords,
+             'recordsFiltered' => $filteredRecords,
+             'data' => $data
+         ]);
+         //
+    }
+
+    public function receivekvDetailListing($pro,$vid)
+    {
+
+        // Use request parameters with fallback defaults
+        $perPage = $this->request->input('length', 10);
+        $start = $this->request->input('start', 0);
+        $length = $this->request->input('length', 10);
+        $page = ($start / $length) + 1;
+        $orderColumn = $this->request->input('orderColumn', 'design_receive.id');
+        $orderDirection = $this->request->input('orderDirection', 'asc');
+        $draw = $this->request->get('draw');
+        $searchValue = $this->request->input('search')['value'] ?? null;
+
+        $results = DB::table('design_receive')
+        ->select(
+            'design_receive.kv',
+            'desigen_revceive_detail.idate as idate',
+            'desigen_revceive_detail.design_amount as amount',
+        
+            'desigen_revceive_detail.design_qty as qty', // Combine item names into a single string
+        )
+        ->leftJoin('desigen_revceive_detail', 'design_receive.id', '=', 'desigen_revceive_detail.ds_id')
+        ->groupBy('design_receive.kv', 'desigen_revceive_detail.design_amount','desigen_revceive_detail.design_qty','desigen_revceive_detail.idate'); // Group by necessary fields
+           
+        if (!empty($searchValue)) {
+                $results->where(function ($query) use ($searchValue) {
+                    $query->where('issue_material_kv_track.idate', 'LIKE', "%{$searchValue}%")
+                        ->orWhere('issue_material_kv_track.quantity', 'LIKE', "%{$searchValue}%");
+                });
+            }
+
+            // Apply sorting
+            $results->orderBy($orderColumn, $orderDirection);
+
+            $result = $results
+                ->offset($start)
+                ->limit($length)
+                ->get();
+
+                $data = $result;
+                $totalRecords=count($result);
+                $filteredRecords=count($result);
          // Return the result (formatted for DataTables)
          return response()->json([
              'draw' => $draw,

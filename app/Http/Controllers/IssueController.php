@@ -40,8 +40,15 @@ class IssueController extends Controller
    public function materialDetail($pid,$vid){
       return view('karahi.issue-material-detail',compact('pid','vid'));
    }
+   public function receiveDetail($pid,$vid){
+      return view('karahi.receive-material-detail',compact('pid','vid'));
+   }
    public function issuekvDetailListing($pro,$vid){
       return $this->IssueService->issuekvDetailListing($pro,$vid);
+   }
+
+   public function receivekvDetailListing ($pro,$vid){
+      return $this->IssueService->receivekvDetailListing ($pro,$vid);
    }
    public function receive(){
       $suppliers = Contact::where('type','=',28)->get(); //get all embroidry contacts

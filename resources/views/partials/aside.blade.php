@@ -139,31 +139,10 @@
                     </li>
                 </ul>
             </li>
-            <li class="menu-item">
-                <a href="javascript:void(0);" class="menu-link menu-toggle">
-                    <div>Setup</div>
-                </a>
-                <ul class="menu-sub">
-                    <li class="menu-item">
-                        <a href="{{ route('unit.index') }}" class="menu-link">
-                            <div>Units </div>
-                        </a>
-                    </li>
-                    <li class="menu-item">
-                        <a href="{{ route('expense.index') }}" class="menu-link">
-                            <div>Expense Categories</div>
-                        </a>
-                    </li>
-                    <li class="menu-item">
-                        <a href="{{ route('machine.index') }}" class="menu-link">
-                            <div>Machines</div>
-                        </a>
-                    </li>
-                    
-                </ul>
-            </li>
         </ul>
     </li>
+
+    
     <li class="menu-item {{ request()->routeIs('production.index') ? 'active' : '' }}">
         <a href="{{ route('production.index') }}" class="menu-link">
             <i class="menu-icon tf-icons ti ti-smart-home"></i>
@@ -228,6 +207,32 @@
             </li>
         </ul>
     </li>
+
+    <li class="menu-item">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons ti ti-map"></i>
+            <div>Setup</div>
+        </a>
+        <ul class="menu-sub">
+                    <li class="menu-item">
+                        <a href="{{ route('unit.index') }}" class="menu-link">
+                            <div>Units </div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ route('expense.index') }}" class="menu-link">
+                            <div>Expense Categories</div>
+                        </a>
+                    </li>
+                    <li class="menu-item">
+                        <a href="{{ route('machine.index') }}" class="menu-link">
+                            <div>Machines</div>
+                        </a>
+                    </li>
+                    
+                </ul>
+    </li>
+
 
 
 </ul>

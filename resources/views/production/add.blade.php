@@ -40,7 +40,7 @@
                     <input type="number" id="opening-qty" class="form-control" placeholder="0000" name="opening_qty" />
                 </div>
                 <div class="col-md-3">
-                    <label class="form-label" for="opening-cost">Unit Cost</label>
+                    <label class="form-label" for="opening-cost">Labour Charges Cost</label>
                     <input type="number" id="opening-cost" class="form-control" placeholder="000000" name="opening_cost" />
                 </div>
                 <div class="col-md-3">

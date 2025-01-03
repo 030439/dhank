@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
 use App\Models\Inventory;
+use App\Models\OtherLedger;
 use App\Models\ContactLedger;
 use App\Models\FinishProduct;
 use App\Models\finishProductFormula;
@@ -130,7 +131,7 @@ class ProductionService
     {
         $perPage = $this->request->input('length', 10);
         $page = $this->request->input('page', 1);
- $start = $this->request->input('start', 0);
+         $start = $this->request->input('start', 0);
         $length = $this->request->input('length', 10);
         $joins = $this->request->input('joins', []);
         $orderColumn = $this->request->input('orderColumn', 'id');
@@ -261,10 +262,10 @@ class ProductionService
                     'finish_product'=>$product,
                     'qty'=>$qty,
                     'labour_charges'=>$cost,
-                    'amount'=>$amount,
+                    'amount'=>$total,
                     'ref'=>$customer,
                     'receive'=>0,
-                    'receive_amount'=>0,
+                    'rec_amount'=>0,
                     'edate'=>$edate,
                 ];
                 $production_=Production::create($data);
@@ -315,10 +316,16 @@ class ProductionService
                  $inv_track=InventoryTrack::create($track);
                
             }
+
+
+
+
             
+
             //credit entery for production issue
             $transaction = Transaction::create([
-                'account_id'  => 4,
+                'account_id'  => 20,  //Raw inv account
+                'contact_id' => $vendor,
                 'debit'        => 0,
                 'credit'       =>$total,
                 'narration'    =>"production issue",
@@ -327,7 +334,7 @@ class ProductionService
                 'tdate'=>$edate]);
 
                 $leger=[
-                    'account_id'=>4,
+                    'account_id'=>20,
                     'transaction_id'=>$transaction->id,
                     'credit'        => $total,
                     'debit'       =>0,
@@ -335,9 +342,12 @@ class ProductionService
                 ];
                 GeneralLedger::create($leger);
 
-                //debit entery for production issue
+
+
+                //debit entery for production issue in work in progress  account
                 $dtransaction = Transaction::create([
-                    'account_id'  => 8,
+                    'account_id'  => 21,
+                    'contact_id' => $vendor,
                     'debit'        => $total,
                     'credit'       =>0,
                     'narration'    =>"production issue",
@@ -346,7 +356,7 @@ class ProductionService
                     'tdate'=>$edate]);
 
                     $leger=[
-                        'account_id'=>8,
+                        'account_id'=>21,  // work in progress  account
                         'transaction_id'=>$dtransaction->id,
                         'credit'        => 0,
                         'debit'       =>$total,
@@ -354,12 +364,24 @@ class ProductionService
                     ];
                     GeneralLedger::create($leger);
 
+                    OtherLedger::create([
+                        'other_id' => 2,  //WIP Production account in other account
+                        'payment_vid' => "",
+                        'received_vid' => "",
+                        'debit' => $total,
+                        'credit' => 0,
+                        'narration' => "Prodiction Issue",
+                        'status' => 1,
+                    ]);
+
 
 
             $production_track=[
                 'production_id'=>$lastInsertedId,
                 'finish_product'=>$product,
                 'issued_qty'=>$qty,
+                'final_cost'=>$issue_cost+$cost,
+                'material_cost'=>$issue_cost,
                 'received_qty'=>0,
                 'edate'=>$edate,
                 'labour_charges'=>$cost
@@ -368,16 +390,16 @@ class ProductionService
             ProductionTrack::create($production_track);
             
           
-            logAction('Production Created ', $lastInsertedId);
+            logAction('Production issue Created ', $lastInsertedId);
             DB::commit();
             // Success response
             return response()->json([
-                'message' => 'Production  created successfully!',
+                'message' => 'Production issue  created successfully!',
                 'success' => true
             ]);
         } catch (\Exception $e) {
             DB::rollBack();
-            \Log::error('Error creating inventory: ' . $e->getMessage());
+            \Log::error('Error creating Production: ' . $e->getMessage());
             return response()->json([
                 'message' =>  $e->getMessage(),
                 'success' => false
@@ -433,7 +455,7 @@ class ProductionService
                 $chck_if_product_issued->save();
                
 
-                $final_cost=$receive_amount*$labourCharges;
+                $final_cost=$receive_amount+$charges;
      
                 
 
@@ -455,7 +477,7 @@ class ProductionService
                     'out'=>0,
                     'in'=>(float)$qty,
                     'total_cost'=>(float)$final_cost,
-                    'narrtion'=>'production issue',
+                    'narrtion'=>'production receive',
                     'entry_id'=>$lastInsertedId
                 ];
                  $inv_track=InventoryTrack::create($track);
@@ -463,8 +485,10 @@ class ProductionService
             
             
 
+
+
             $wransaction = Transaction::create([
-            'account_id'  => 8, //work in progress
+            'account_id'  => 21, //work in progress
             'debit'        => 0,
             'credit'       =>$receive_amount,
             'narration'    =>"production receive",
@@ -473,7 +497,7 @@ class ProductionService
             'tdate'=>$cdate]);
             
             $wleger=[
-            'account_id'=>8,
+            'account_id'=>21,
             'transaction_id'=>$wransaction->id,
             'credit'        => $receive_amount,
             'debit'       =>0,
@@ -482,8 +506,9 @@ class ProductionService
             GeneralLedger::create($wleger);
 
             //credit entery for production receive
+
             $fransaction = Transaction::create([
-                'account_id'  => 5, //finish product
+                'account_id'  => 22, //finish Goods account
                 'debit'        => 0,
                 'credit'       =>$final_cost,
                 'narration'    =>"production receive",
@@ -491,8 +516,9 @@ class ProductionService
                 'entry_id'=>$lastInsertedId,
                 'tdate'=>$cdate]);
 
+
                 $fleger=[
-                    'account_id'=>5,
+                    'account_id'=>22,
                     'transaction_id'=>$fransaction->id,
                     'credit'        => $final_cost,
                     'debit'       =>0,
@@ -500,23 +526,29 @@ class ProductionService
                 ];
                 GeneralLedger::create($fleger);
                 //contact 
-                $ktransaction = Transaction::create([
-                    'account_id'  => 10, //contact karigar
-                    'debit'        => 0,
-                    'credit'       =>$final_cost,
-                    'narration'    =>"production receive",
-                    'transaction_type'=>"issue",
-                    'entry_id'=>$lastInsertedId,
-                    'tdate'=>$cdate]);
+
+
+                $vodnorType=contact::find($vendor);
+                $vaccount=$vodnorType->type; //vendor account
+
+                // $ktransaction = Transaction::create([
+                //     'account_id'  => $vaccount, //contact karigar
+                //     'debit'        => 0,
+                //     'credit'       =>$final_cost,
+                //     'narration'    =>"production receive",
+                //     'transaction_type'=>"issue",
+                //     'entry_id'=>$lastInsertedId,
+                //     'tdate'=>$cdate
+                // ]);
     
-                    $kleger=[
-                        'account_id'=>10,
-                        'transaction_id'=>$ktransaction->id,
-                        'credit'        => $final_cost,
-                        'debit'       =>0,
-                        'tdate'=>$cdate
-                    ];
-                    GeneralLedger::create($kleger);
+                // $kleger=[
+                //     'account_id'=>$vaccount,
+                //     'transaction_id'=>$ktransaction->id,
+                //     'credit'        => $final_cost,
+                //     'debit'       =>0,
+                //     'tdate'=>$cdate
+                // ];
+                // GeneralLedger::create($kleger);
                     //contact karigar ledger
 
                     ContactLedger::create([
@@ -531,7 +563,7 @@ class ProductionService
 
                     $cktransaction = Transaction::create([
 
-                        'account_id' => 3,
+                        'account_id' => $vaccount,
                         'contact_id' => $vendor,
                         'debit' => 0,
                         'credit' => $labourCharges,
@@ -544,13 +576,23 @@ class ProductionService
                     $ck_tid = $cktransaction->id;
 
                     GeneralLedger::create([
-                        'account_id' => 5,
+                        'account_id' => $vaccount,
                         'transaction_id' => $ck_tid,
                         'debit' => 0,
                         'credit' => $labourCharges,
                         'tdate' => $cdate,
                     ]);
 
+
+                    OtherLedger::create([
+                        'other_id' => 2,  //WIP Production account in other account
+                        'payment_vid' => "",
+                        'received_vid' => "",
+                        'debit' =>0,
+                        'credit' => $receive_amount,
+                        'narration' => "Prodiction receive",
+                        'status' => 1,
+                    ]);
 
 
 
@@ -559,8 +601,10 @@ class ProductionService
                 'finish_product'=>$product,
                 'issued_qty'=>0,
                 'received_qty'=>$qty,
+                'final_cost'=>$final_cost,
+                'material_cost'=>$receive_amount,
                 'edate'=>$cdate,
-                'labour_charges'=>$final_cost
+                'labour_charges'=>$labourCharges
             ];
             
             ProductionTrack::create($production_track);
@@ -609,10 +653,15 @@ class ProductionService
         $html="";
         $totalCost=0;
         foreach ($products as $index => $productId) {
+            
             $product = Inventory::where('id', $productId->inv_id)->first();
+
+            // $unit=Unit::find($itemData->unit_id);
+            // $conversion=$unit->conversion;
+            
             $name = [
                 'name' => $product->name,
-                'total_qty' => $product->total_qty,
+                'total_qty' => $product->converted_qty,
                 'avg_cost' => $product->avg_cost,
                 'unit'=>$product->unit_id
             ];
@@ -632,7 +681,9 @@ class ProductionService
                 $per_cost= (($name['avg_cost']/$name['total_qty']));
             }
           
-            $perunitCost=$per_cost/$req;
+            $perunitCost=$per_cost*$issue;
+            // dd($perunitCost,$per_cost,$issue);
+            // $per
 
             $html.="<tr>";
             $html.="<td>";
@@ -654,19 +705,19 @@ class ProductionService
 
            
 
-            $html.="<td><input class='total'  style='width:100px' readonly type='text' name='issue_cost[]' value='".number_format($per_cost,2)."'></td>";
+            $html.="<td><input class='total'  style='width:100px' readonly type='text' name='issue_cost[]' value='".round($perunitCost,2)."'></td>";
             $html.="</td>";
 
             $html.="</tr>";
-            $totalCost+=$per_cost;
+            $totalCost+=$perunitCost;
         }
 
         $html.='<tr>
         <th class="rounded-start-bottom">Total Cost Price</th>
-        <th id="grand-total">'.number_format($totalCost,2).'</th>
+        <th id="grand-total">'.round($totalCost,2).'</th>
         <th></th>
         <th>Per Piece Cost </th>
-         <th id="per-piece">'.number_format($totalCost/$qty,2).'</th>
+         <th id="per-piece">'.round($totalCost/$qty,2).'</th>
         </tr>';
         $html.='<tr><td></td><td></td><td></td><td></td><td><button class="btn btn-primary" id="final-submit">Submit</button></td></tr>';
 
@@ -689,7 +740,7 @@ class ProductionService
         });
 
 
-        $vendors =  Contact::where('type',3)->get();
+        $vendors =  Contact::whereIn('type', [29, 30, 31])->get();
         
         $vendors_=$vendors->map(function ($vendor) {
             return [
@@ -697,7 +748,8 @@ class ProductionService
                 'label' => $vendor->name // assuming 'name' holds the display name
             ];
         });
-        $customers =  Contact::where('type',3)->get();
+        $customers = Contact::whereIn('type', [24, 25, 26])->get();
+
         
         $customers_=$customers->map(function ($customer) {
             return [

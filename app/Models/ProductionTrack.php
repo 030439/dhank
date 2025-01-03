@@ -9,7 +9,7 @@ class ProductionTrack extends Model
 {
     use HasFactory;
     protected $table='production_tracks';
-    protected $fillable=['production_id','finish_product','issued_qty','labour_charges','received_qty','edate'];
+    protected $fillable=['production_id','finish_product','final_cost','material_cost','issued_qty','labour_charges','received_qty','edate'];
     public function setTdateAttribute($value)
     {
         $this->attributes['edate'] = date('Y-m-d', strtotime($value));

@@ -230,10 +230,11 @@ class Productservice
             $data['total_qty']=$this->request->input('opening_qty');
             $data['avg_cost']=$this->request->input('opening_cost');
             $data['type']='finish';
+            $data['unit_id']=1;
             $data['opening_cost']=$opening_cost;
 
-            $inventory=Inventory::create($data);
-            $lastInsertedId = $inventory->id;
+            $invEntry=Inventory::create($data);
+            $lastInsertedId=$invEntry->id;
             foreach ($products as $index => $productId) {
                 $records=[];
                 $records['fpid']=$lastInsertedId;
@@ -244,8 +245,9 @@ class Productservice
             }
             $track=['inv_id'=>$lastInsertedId,'in'=>$this->request->input('opening_qty'),'out'=>0,'total_cost'=>$opening_cost,'narrtion'=>'opening','entry_id'=>$lastInsertedId];
             InventoryTrack::create($track);
+            
             $transaction = Transaction::create([
-                'account_id'  => 5,
+                'account_id'  =>22, //finish good inventory
                 'debit'        => $opening_cost,
                 'credit'       =>0,
                 'narration'    =>"inventory opening account",
@@ -255,7 +257,7 @@ class Productservice
             ]);
             $tid=$transaction->id;
             $leger=[
-                'account_id'=>5,
+                'account_id'=>22,
                 'transaction_id'=>$tid,
                 'debit'        => $opening_cost,
                 'credit'       =>0,
@@ -263,11 +265,11 @@ class Productservice
             ];
              GeneralLedger::create($leger);
             
-            logAction('Inverntory Created ', $lastInsertedId);
+            logAction('Finish Inverntory Created ', $lastInsertedId);
             DB::commit();
             // Success response
             return response()->json([
-                'message' => 'Inventory  created successfully!',
+                'message' => 'Finish Inventory  created successfully!',
                 'success' => true
             ]);
         } catch (\Exception $e) {

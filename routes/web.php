@@ -52,7 +52,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/users', [UsersController::class, 'index'])->name('users.index');
     Route::get('/logs', [LogController::class,'index'])->middleware('auth');
     Route::get("issue-material-detail/{id}/{sid}",[IssueController::class,'materialDetail']);
-    Route::get("receive-material-detail/{id}/{sid}",[IssueController::class,'materialDetail']);
+    Route::get("receive-material-detail/{id}/{sid}",[IssueController::class,'receiveDetail']);
     //Charts of account
     Route::controller(ChartOfAccount::class)
     ->prefix('charts-of-account')

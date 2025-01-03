@@ -25,8 +25,8 @@
                 <div class="dropdown bootstrap-select w-100 dropup">
                     <select id="accountType" name="type" class="form-control w-100" data-style="btn-default" data-live-search="true" tabindex="null">
                     <option selected >Select</option>
-                        <option value="24">RECEIVEABLE ACCOUNT</option>
-                        <option value="28">VENDORS ACCOUNT</option>
+                        <option value="23">RECEIVEABLE ACCOUNT</option>
+                        <option value="27">VENDORS ACCOUNT</option>
                     </select>
                 </div>
               </div>

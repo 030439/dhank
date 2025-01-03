@@ -17,8 +17,9 @@ return new class extends Migration
             $table->unsignedBigInteger('finish_product');
             $table->float('qty')->default(0);
             $table->decimal('amount');
+            $table->decimal('labour_charges');
             $table->decimal('rec_amount');
-            $table->float('ref')->default(0); //refeenace contact or self
+            $table->integer('ref')->default(0); //refeenace contact or self
             $table->float('receive')->default(0);
             $table->date('edate');
             $table->softDeletes();
