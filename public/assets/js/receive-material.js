@@ -156,7 +156,7 @@ function confirmForm(event) {
 
                 // Redirect after success
                 setTimeout(function() {
-                    window.location.href = "/finish-products/list";
+                    window.location.href = "/karahi/design";
                 }, 2000); 
             } else {
                 Swal.fire({

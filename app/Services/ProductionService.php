@@ -778,6 +778,7 @@ class ProductionService
     public function getProductByKariger($id){
         $results = Production::join('inventories', 'inventories.id', '=', 'production.finish_product')
             ->select('production.qty', 'production.receive','inventories.name','production.finish_product')
+            ->where('production.karigar',$id)
             ->get();
 
         $product_=$results->map(function ($result) {

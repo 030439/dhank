@@ -1,6 +1,6 @@
 @extends('layout.app')
-<?php $breadCrumb='Inventory / <span class="text-primary">List</span></i>'?>
-@section('title', 'inventory list')
+<?php $breadCrumb='Design receive / <span class="text-primary">List</span></i>'?>
+@section('title', 'design receive list')
 @section('content')
 <div class="content-wrapper">
 
