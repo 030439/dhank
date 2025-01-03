@@ -33,7 +33,7 @@ function populateDropdowns(selectId, items) {
     $("#"+selectId).select2();
 }
 
-function itemsByType() {
+function itemsByType(id) {
     const csrfToken_ = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
     $.ajax({
         method: "POST",
@@ -44,7 +44,7 @@ function itemsByType() {
         },
         success: function(data) {
             if (data.success) {
-                const selectElement = document.getElementById("product-0");
+                const selectElement = document.getElementById(id);
                 selectElement.innerHTML = ""; // Reset options
                 data.types.forEach(item => {
                     const option = document.createElement("option");
@@ -67,7 +67,7 @@ function itemsByType() {
         }
     });
 }
-itemsByType();
+itemsByType("product-0");
 function itemsByTypes(id,type) {
     $.ajax({
         method: "POST",
@@ -233,7 +233,8 @@ $("#add-btn").on('click',function(){
                             let baseWithoutDigit = baseName.replace(/\d+/, ""); // Remove the old number
                             let newId = `${baseWithoutDigit}${rowIndex}`; // Append the new number
                             $(this).attr("id", newId);
-                             itemsByTypes("product-"+rowIndex,'inventory');
+                            //  itemsByTypes("product-"+rowIndex,'inventory');
+                             itemsByType("product-"+rowIndex);
                     });
 
                 // Initialize tooltips dynamically

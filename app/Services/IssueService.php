@@ -220,6 +220,7 @@ class IssueService
             'desigen_revceive_detail.design_qty as qty', // Combine item names into a single string
         )
         ->leftJoin('desigen_revceive_detail', 'design_receive.id', '=', 'desigen_revceive_detail.ds_id')
+        ->where('desigen_revceive_detail.design',$pro)
         ->groupBy('design_receive.kv', 'desigen_revceive_detail.design_amount','desigen_revceive_detail.design_qty','desigen_revceive_detail.idate'); // Group by necessary fields
            
         if (!empty($searchValue)) {

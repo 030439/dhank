@@ -88,7 +88,7 @@
           <div class="col-md-8 col-12 ">
             <label class="form-label" for="qty-0">Machines</label>
             <div class=" -select w-100 dropup">
-                <select id="product-0" name="machines[]" title="0" class=" form-control w-100 products">
+                <select id="product-0" name="machines[]" title="0" class=" form-control w-100 machines">
                     <!-- @if($machines)
                     @foreach($machines as $machine)
                     <option value="{{$machine->id}}">{{$machine->area_code}}</option>
