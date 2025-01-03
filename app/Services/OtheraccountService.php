@@ -173,10 +173,10 @@ class OtheraccountService
             $account =ChartsOfAccount::where('account_code','=', $validator['sub'])->first()->account_id;
                 //    dd($this->request);    
                 
-            $account =ChartsOfAccount::where('account_code','=', $validator['sub'])->first()->account_id;
-            $type=$account->id;
+            // $type =ChartsOfAccount::where('account_code','=', $validator['sub'])->first()->account_id;
+            // $type=$account->id;
             $newAccount=OtherAccount::create([
-                'type' => $type,
+                'type' => $this->request->input('sub'),
                 'code'=>$newCode,
                 'name' =>  $this->request->input('name'),
                 'opening_balance' =>  $this->request->input('opening_balance'),
