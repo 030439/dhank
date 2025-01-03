@@ -301,5 +301,5 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function showEditModal(vid,pid){
-    window.location.href="/issue-material-detail/"+pid+"/"+vid;
+    window.location.href="/receive-material-detail/"+pid+"/"+vid;
 }
