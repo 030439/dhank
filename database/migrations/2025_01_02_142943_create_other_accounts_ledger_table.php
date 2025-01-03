@@ -16,10 +16,10 @@ return new class extends Migration
             $table->unsignedBigInteger('other_id'); 
             $table->string('status'); 
             $table->string('narration');
-            $table->decimal('debit',20,2);
-            $table->decimal('credit' ,20,2);
-            $table->integer('payment_vid')->nullable();
-            $table->integer('received_vid')->nullable();
+            $table->decimal('debit',30,2);
+            $table->decimal('credit',30,2);
+            $table->string('payment_vid');
+            $table->string('received_vid');
             $table->timestamps();
             $table->softDeletes();
 

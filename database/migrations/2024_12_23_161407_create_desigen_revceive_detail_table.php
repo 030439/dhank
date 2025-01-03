@@ -19,11 +19,11 @@ return new class extends Migration
             $table->decimal('sheet');
             $table->date('idate');
             $table->string('invoice');
-            $table->decimal('design_amount',20,2);
-            $table->decimal('design_qty',20,2);
-            $table->decimal('total_design_cost',20,2);
-            $table->decimal('used_material',20,2);
-            $table->decimal('material_cost',20,2);
+            $table->decimal('design_amount',30,2);
+            $table->decimal('design_qty',30,2);
+            $table->decimal('total_design_cost',30,2);
+            $table->decimal('used_material',30,2);
+            $table->decimal('material_cost',30,2);
             $table->decimal('final_cost');
             $table->timestamps();
 

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->date('edate');
             $table->decimal('tcharges',10,2);
             $table->string('saleType');
-            $table->decimal('gtotal',20,2);
+            $table->decimal('gtotal',30,2);
             $table->softDeletes();
             $table->timestamps();
 
