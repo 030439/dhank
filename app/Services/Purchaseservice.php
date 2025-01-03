@@ -267,8 +267,12 @@ class Purchaseservice
     
                 if($coa>0) {
                     $inventory = Inventory::find($item);
-                  
+
+                    $unit=Unit::find($inventory->unit_id);
+                    $conversion=$unit->conversion;
+
                     if ($inventory) {
+                        $inventory->converted_qty+=$qty[$index]*$conversion;
                         $inventory->total_qty += $qty[$index];
                         $inventory->avg_cost += $totals[$index];
 
@@ -292,7 +296,7 @@ class Purchaseservice
     
             // Create Inventory transactions and ledger entries
             $transaction = Transaction::create([
-                'account_id' => 20,
+                'account_id' => 20, //raw inventory account
                 'contact_id' => $supplier,
                 'debit' => $grandTotal,
                 'credit' => 0,
@@ -311,13 +315,15 @@ class Purchaseservice
                 'credit' => 0,
                 'tdate' => $cdate,
             ]);
+
          //supplier transaction effects
             $contact = DB::table('contacts')
-            ->join('chart_of_accounts', 'contacts.type', '=', 'chart_of_accounts.account_code')
+            ->join('chart_of_accounts', 'contacts.type', '=', 'chart_of_accounts.account_id')
             ->where('contacts.id', $supplier) // Match the item ID
             ->select('chart_of_accounts.account_id') // Correct table reference
             ->first();
             $account=$contact->account_id;
+
             $stransaction = Transaction::create([
                 'account_id' => $account,
                 'contact_id' => $supplier,
@@ -328,11 +334,9 @@ class Purchaseservice
                 'entry_id' => $lastInsertedId,
                 'tdate' => $cdate,
             ]);
-    
-            $stid = $stransaction->id;
             GeneralLedger::create([
                 'account_id' => $account,
-                'transaction_id' => $stid,
+                'transaction_id' => $stransaction->id,
                 'credit' => $grandTotal,
                 'debit' => 0,
                 'tdate' => $cdate,
@@ -393,11 +397,9 @@ class Purchaseservice
                 'entry_id' => $lastInsertedId,
                 'tdate' => $cdate,
             ]);
-    
-            $e_tid = $etransaction->id;
             GeneralLedger::create([
                 'account_id' =>44,
-                'transaction_id' => $e_tid,
+                'transaction_id' => $etransaction->id,
                 'debit' => $tcharges,
                 'credit' => 0,
                 'tdate' => $cdate,
@@ -410,6 +412,17 @@ class Purchaseservice
                 'debit' => $tcharges,
                 'credit' => 0,
                 'narration' => "Transport Charges",
+                'status' => 1,
+            ]);
+
+
+            OtherLedger::create([
+                'other_id' => 8,  //transport expense  in account
+                'payment_vid' => "",
+                'received_vid' => "",
+                'debit' => $tcharges,
+                'credit' => 0,
+                'narration' => "Sell  Created",
                 'status' => 1,
             ]);
 
@@ -452,7 +465,7 @@ class Purchaseservice
         ]);
     }
     public function getSuppliers(){
-        return Contact::select('id', 'name')->where('type', 2)->get();
+        return Contact::select('id', 'name')->where('type', 32)->get();
     }
 
 }

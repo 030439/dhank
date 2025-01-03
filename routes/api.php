@@ -76,7 +76,7 @@ Route::middleware(['auth:sanctum','access'])->group(function () {
     Route::controller(SaleController::class)
     ->prefix('sale')
     ->group(function(){
-        Route::post('listing','listing')->name('designs.read');
+        Route::post('listing','listing')->name('sale.list');
         Route::post('store','store')->name('sale.create');
     });
 

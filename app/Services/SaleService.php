@@ -52,13 +52,14 @@ class SaleService
             'sales.id as id',
             'sales.edate',
             'sales.tcharges',
+            'sales.saleType as type',
             'sales.gtotal',
-            'contacts.name as supplier',
+            'contacts.name as customer',
         ];
         $joins = [
             [
                 'table' => 'contacts',
-                'first' => 'sales.supplier_id',
+                'first' => 'sales.customer_id',
                 'operator' => '=',
                 'second' => 'contacts.id',
                 'type'=>'leftJoin'
@@ -436,8 +437,56 @@ class SaleService
                 'status' => 1,
             ]);
 
-            ///go  
+            // transport charges effect 
+            $transport = Transaction::create([
+                'account_id' => 44,  //Transport and expenditure account 
+                'contact_id' => $supplier,
+                'credit' => 0,
+                'debit' => $tcharges,
+                'narration' => "finish goood expense",
+                'transaction_type' => "expense",
+                'entry_id' => $lastInsertedId,
+                'tdate' => $cdate,
+            ]);
 
+            GeneralLedger::create([
+                'account_id' => 44,
+                'transaction_id' => $transport->id,
+                'credit' => 0,
+                'debit' => $tcharges,
+                'tdate' => $cdate,
+            ]);
+
+            //tranport charges credit effect
+            $transport = Transaction::create([
+                'account_id' => 38,  //Transport and expenditure account 
+                'contact_id' => $supplier,
+               'credit' => $tcharges,
+                'debit' => 0,
+                'narration' => "finish goood expense",
+                'transaction_type' => "expense",
+                'entry_id' => $lastInsertedId,
+                'tdate' => $cdate,
+            ]);
+
+            GeneralLedger::create([
+                'account_id' => 38,
+                'transaction_id' => $transport->id,
+                'credit' => $tcharges,
+                'debit' => 0,
+                'tdate' => $cdate,
+            ]);
+
+
+            OtherLedger::create([
+                'other_id' => 9,
+                'payment_vid' => "",
+                'received_vid' => "",
+                'debit' => 0,
+                'credit' => $tcharges,
+                'narration' => "Sell  Created",
+                'status' => 1,
+            ]);
 
 
 
