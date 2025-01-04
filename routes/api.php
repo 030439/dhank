@@ -9,6 +9,7 @@ use App\Http\Controllers\ChartOfAccount;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\IssueController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\OtherAccountController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 
@@ -43,6 +44,13 @@ Route::middleware(['auth:sanctum','access'])->group(function () {
         Route::post('type/store','TypeStore')->name('contactsType.create');
     });
 
+    Route::controller(ReportController::class)
+    ->prefix('reports')
+    ->group(function(){
+        Route::post('listing-accounts','chartOfAccounts')->name('reports.index');
+        Route::get('create','create');
+    });
+    
     Route::controller(OtherAccountController::class)
     ->prefix('other-account')
     ->group(function(){

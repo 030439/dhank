@@ -15,10 +15,10 @@ class ReportController extends Controller
     //inventory index 
     public function index()
     {
-        return view('purchase.index');
+        return view('reports.index');
     }
-    public function listing(){
-        return $this->purchaseservice->listing();
+    public function chartOfAccounts(){
+        return $this->purchaseservice->chartOfAccounts();
     }
     public function create()
     {
