@@ -1,10 +1,37 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Services\Purchaseservice;
 use Illuminate\Http\Request;
 
 class ReportController extends Controller
 {
-    //
+    protected $purchaseservice;
+    public function __construct(Purchaseservice $purchaseservice)
+    {
+        $this->purchaseservice = $purchaseservice;
+       
+    }
+    //inventory index 
+    public function index()
+    {
+        return view('purchase.index');
+    }
+    public function listing(){
+        return $this->purchaseservice->listing();
+    }
+    public function create()
+    {
+        $suppliers=$this->purchaseservice->getSuppliers();
+        return view('purchase.create',compact("suppliers")); // Corrected syntax
+    }
+    public function store(){
+        return $this->purchaseservice->store();
+    }
+    public function detail($id){
+        return view('purchase.detail',['id'=>$id]);
+    }
+    public function detailListing(){
+        return $this->purchaseservice->detailListing();
+    }
 }

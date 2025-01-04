@@ -19,6 +19,7 @@ use App\Http\Controllers\KarahiController;
 use App\Http\Controllers\IssueController;
 use App\Http\Controllers\ProductionController;
 use App\Http\Controllers\FinishProductController;
+use App\Http\Controllers\ReportController;
 
 
 use App\Http\Controllers\ChartOfAccount;
@@ -76,6 +77,14 @@ Route::middleware('auth')->group(function () {
     });
     //other accounts
     Route::controller(OtherAccountController::class)
+    ->prefix('other-account')
+    ->group(function(){
+        Route::get('list','index')->name('other-account.index');
+        Route::get('create','create');
+    });
+
+    //report controller routes
+    Route::controller(ReportController::class)
     ->prefix('other-account')
     ->group(function(){
         Route::get('list','index')->name('other-account.index');
