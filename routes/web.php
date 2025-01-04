@@ -85,9 +85,9 @@ Route::middleware('auth')->group(function () {
 
     //report controller routes
     Route::controller(ReportController::class)
-    ->prefix('other-account')
+    ->prefix('reports')
     ->group(function(){
-        Route::get('list','index')->name('other-account.index');
+        Route::get('account','index')->name('reports.index');
         Route::get('create','create');
     });
 

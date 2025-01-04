@@ -242,7 +242,7 @@
         </a>
         <ul class="menu-sub">
                     <li class="menu-item">
-                        <a href="{{ route('unit.index') }}" class="menu-link">
+                        <a href="{{ route('reports.index') }}" class="menu-link">
                             <div>Chart Of Account Reports </div>
                         </a>
                     </li>
