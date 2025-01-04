@@ -234,6 +234,22 @@
     </li>
 
 
+    <li class="menu-item">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons ti ti-map"></i>
+            <div>Reports</div>
+        </a>
+        <ul class="menu-sub">
+                    <li class="menu-item">
+                        <a href="{{ route('unit.index') }}" class="menu-link">
+                            <div>Chart Of Account </div>
+                        </a>
+                    </li>
+                    
+                </ul>
+    </li>
+
+
 
 </ul>
 

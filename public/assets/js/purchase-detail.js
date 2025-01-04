@@ -43,10 +43,11 @@ $(function() {
             },
             columns: [   // Map to 'name' in the returned JSON
                 { data: 'id',title:"#" },       // Map to 'id' in the returned JSON
-                { data: 'id',title:"Supplier" },     // Map to 'name' in the returned JSON
-                { data: 'id',title:"T-Charges" },       // Map to 'id' in the returned JSON
+                { data: 'id',title:"Item" },     // Map to 'name' in the returned JSON
+                { data: 'id',title:"Unit" },       // Map to 'id' in the returned JSON
                 { data: 'id',title:"Unit-Price" }, 
                 { data: 'id',title:"Quantity" },   
+                { data: 'id',title:"Converted-Quantity" },   
                 { data: 'id',title:"Total" }, 
             ],
             columnDefs: [
@@ -91,6 +92,12 @@ $(function() {
                 },
                 {
                     targets: 5,
+                    render: function(t, e, a, s) {
+                        return '<span class="text-heading">' + a.quantity*a.conversion + "</span>";
+                    }
+                },
+                {
+                    targets: 6,
                     render: function(t, e, a, s) {
                         return '<span class="text-heading">' + a.total + "</span>";
                     }

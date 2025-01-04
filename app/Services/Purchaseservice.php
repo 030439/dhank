@@ -6,6 +6,7 @@ use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
 use App\Models\Purchase;
 use App\Models\Unit;
+use App\Models\OtherLedger;
 use App\Models\Inventory;
 use App\Models\InventoryTrack;
 use App\Models\PurchaseDetail;
@@ -122,6 +123,7 @@ class Purchaseservice
             'purchase_detail.quantity as quantity',
             'inventories.name as name',
             'units.name as unit',
+            'units.conversion as conversion',
         ];
         $joins = [
             [
@@ -243,7 +245,7 @@ class Purchaseservice
                     'invType' => $invType,
                     'item' => $item,
                     'unitprice' => $price[$index],
-                    'quantity' => $qty[$index]*$conversion,
+                    'quantity' => $qty[$index],
                     'total' => $totals[$index],
                     'created_at' => now(),
                     'updated_at' => now(),
