@@ -33,34 +33,7 @@
     </li>
     <!-- Users -->
      
-    <li class="menu-item {{ request()->routeIs('users.*') ? 'active open' : '' }}">
-        <a href="javascript:void(0);" class="menu-link menu-toggle">
-            <i class="menu-icon tf-icons ti ti-users"></i>
-            <div data-i18n="Users">Users</div>
-        </a>
-        <ul class="menu-sub">
-            <li class="menu-item {{ request()->routeIs('users.index') ? 'active' : '' }}">
-                <a href="{{ route('users.index') }}" class="menu-link">
-                    <div data-i18n="List">List</div>
-                </a>
-            </li>
-        </ul>
-    </li>
-
-    <!-- Roles Management -->
-    <li class="menu-item {{ request()->routeIs('roles.index') ? 'active open' : '' }}">
-        <a href="javascript:void(0);" class="menu-link menu-toggle">
-            <i class='menu-icon tf-icons ti ti-settings'></i>
-            <div >Roles & Permissions</div>
-        </a>
-        <ul class="menu-sub">
-            <li class="menu-item {{ request()->routeIs('roles.index') ? 'active' : '' }}">
-                <a href="{{ route('roles.index') }}" class="menu-link">
-                    <div data-i18n="Roles">Roles</div>
-                </a>
-            </li>
-        </ul>
-    </li>
+    
 
     <!-- Charts Of Account -->
     <li class="menu-item {{ request()->routeIs('charts.*') ? 'active open' : '' }}">
@@ -177,12 +150,7 @@
             </li>
         </ul>
     </li>
-    <li class="menu-item {{ request()->routeIs('finish-product.index') ? 'active' : '' }}">
-        <a href="/finish-products/list" class="menu-link">
-            <i class="menu-icon tf-icons ti ti-smart-home"></i>
-            <div >Finish Product</div>
-        </a>
-    </li>
+   
    
 
 
@@ -214,23 +182,56 @@
             <div>Setup</div>
         </a>
         <ul class="menu-sub">
-                    <li class="menu-item">
-                        <a href="{{ route('unit.index') }}" class="menu-link">
-                            <div>Units </div>
-                        </a>
-                    </li>
-                    <li class="menu-item">
-                        <a href="{{ route('expense.index') }}" class="menu-link">
-                            <div>Expense Categories</div>
-                        </a>
-                    </li>
-                    <li class="menu-item">
-                        <a href="{{ route('machine.index') }}" class="menu-link">
-                            <div>Machines</div>
-                        </a>
-                    </li>
-                    
-                </ul>
+            <li class="menu-item {{ request()->routeIs('finish-product.index') ? 'active' : '' }}">
+                <a href="/finish-products/list" class="menu-link">
+                    <i class="menu-icon tf-icons ti ti-smart-home"></i>
+                    <div >Finish Product</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="{{ route('unit.index') }}" class="menu-link">
+                    <div>Units </div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="{{ route('expense.index') }}" class="menu-link">
+                    <div>Expense Categories</div>
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="{{ route('machine.index') }}" class="menu-link">
+                    <div>Machines</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->routeIs('users.*') ? 'active open' : '' }}">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons ti ti-users"></i>
+            <div data-i18n="Users">Users</div>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item {{ request()->routeIs('users.index') ? 'active' : '' }}">
+                <a href="{{ route('users.index') }}" class="menu-link">
+                    <div data-i18n="List">List</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->routeIs('roles.index') ? 'active open' : '' }}">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class='menu-icon tf-icons ti ti-settings'></i>
+            <div >Roles & Permissions</div>
+        </a>
+        <ul class="menu-sub">
+            <li class="menu-item {{ request()->routeIs('roles.index') ? 'active' : '' }}">
+                <a href="{{ route('roles.index') }}" class="menu-link">
+                    <div data-i18n="Roles">Roles</div>
+                </a>
+            </li>
+        </ul>
+          </li>
+        </ul>
+    </li>
+
+        </ul>
+        
     </li>
 
 
@@ -242,7 +243,7 @@
         <ul class="menu-sub">
                     <li class="menu-item">
                         <a href="{{ route('unit.index') }}" class="menu-link">
-                            <div>Chart Of Account </div>
+                            <div>Chart Of Account Reports </div>
                         </a>
                     </li>
                     
