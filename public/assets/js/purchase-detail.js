@@ -48,7 +48,7 @@ $(function() {
                 { data: 'id',title:"Unit-Price" }, 
                 { data: 'id',title:"Quantity" },   
                 { data: 'id',title:"Converted-Quantity" },   
-                { data: 'id',title:"Total" }, 
+                { data: 'id',title:"Total Amount" }, 
             ],
             columnDefs: [
                
@@ -93,7 +93,7 @@ $(function() {
                 {
                     targets: 5,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.quantity*a.conversion + "</span>";
+                        return '<span class="text-heading">' + a.conversted_qty+ "</span>";
                     }
                 },
                 {

@@ -16,5 +16,6 @@ class PurchaseDetail extends Model
         'unitprice',
         'quantity',
         'total',
+        'conversted_qty',
     ];
 }

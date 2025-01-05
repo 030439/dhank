@@ -121,6 +121,7 @@ class Purchaseservice
             'purchase_detail.unitprice as unitprice',
             'purchase_detail.total as total',
             'purchase_detail.quantity as quantity',
+            'purchase_detail.conversted_qty as conversted_qty',
             'inventories.name as name',
             'units.name as unit',
             'units.conversion as conversion',
