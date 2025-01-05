@@ -36,10 +36,10 @@ $(function() {
             },
             columns: [   // Map to 'name' in the returned JSON
                 { data: 'id',title:"#" },       // Map to 'id' in the returned JSON
-                { data: 'id',title:"Supplier" },     // Map to 'name' in the returned JSON
-                { data: 'id',title:"T-Charges" },       // Map to 'id' in the returned JSON
-                { data: 'id',title:"Total" }, 
-                { data: 'id',title:"P-Date" },   
+                { data: 'id',title:"Account" },     // Map to 'name' in the returned JSON
+                { data: 'id',title:"Account-Code" },       // Map to 'id' in the returned JSON
+                { data: 'id',title:"Credit" }, 
+                { data: 'id',title:"Debit" },   
                 { data: 'id',title:"actions" }, 
             ],
             columnDefs: [
@@ -55,26 +55,26 @@ $(function() {
                 {
                     targets: 1,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.supplier + "</span>";
+                        return '<span class="text-heading">' + a.account + "</span>";
                     }
                     
                 },
                 {
                     targets: 2,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.tcharges + "</span>";
+                        return '<span class="text-heading">' + a.code + "</span>";
                     }
                 },
                 {
                     targets: 3,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.gtotal + "</span>";
+                        return '<span class="text-heading">' + a.credit + "</span>";
                     }
                 },
                 {
                     targets: 4,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.edate + "</span>";
+                        return '<span class="text-heading">' + a.debit + "</span>";
                     }
                 },
                 
@@ -105,6 +105,27 @@ $(function() {
                     
                 }
             ],
+           "footerCallback": function (row, data, start, end, display) {
+    var api = this.api();
+
+    // Helper function to parse and sum up the values
+    var sumColumn = function(columnKey) {
+        return api
+            .data() // Access all the data in the table
+            .reduce(function (total, record) {
+                return total + (parseFloat(record[columnKey]) || 0); // Sum up the values for the specified key
+            }, 0);
+    };
+
+    // Calculate totals
+    var totalCredit = sumColumn('credit');
+    var totalDebit = sumColumn('debit');
+
+    // Update footer
+    $(api.column(3).footer()).html(totalCredit.toFixed(2)); // Replace 3 with your column index for 'credit'
+    $(api.column(4).footer()).html(totalDebit.toFixed(2));  // Replace 4 with your column index for 'debit'
+},
+
             order: [[2, "desc"]],
             dom: '<"row"<"col-md-2"<"ms-n2"l>><"col-md-10"<"dt-action-buttons text-xl-end text-lg-start text-md-end text-start d-flex align-items-center justify-content-end flex-md-row flex-column mb-6 mb-md-0 mt-n6 mt-md-0"fB>>>t<"row"<"col-sm-12 col-md-6"i><"col-sm-12 col-md-6"p>>',
             language: {

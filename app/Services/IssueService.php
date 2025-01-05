@@ -427,6 +427,7 @@ class IssueService
         $machine = DB::table('machines')->select('size')->where('id',$machine)->first();
         return $machine->size;
     }
+    
     public function receiveStore(){
         
         $validate = Validator::make($this->request->all(), [
@@ -557,6 +558,7 @@ class IssueService
                
                 $unit=Unit::find($inventory_design->unit_id);
                 $conversion=$unit->conversion;
+
                 $inventory_design->converted_qty+=$qty[$index];
                 $inventory_design->avg_cost+=$final_cost;
                 $inventory_design->total_qty+=$qty[$index];

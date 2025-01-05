@@ -1,13 +1,13 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Services\Purchaseservice;
+use App\Services\ReportService;
 use Illuminate\Http\Request;
 
 class ReportController extends Controller
 {
     protected $purchaseservice;
-    public function __construct(Purchaseservice $purchaseservice)
+    public function __construct(ReportService $purchaseservice)
     {
         $this->purchaseservice = $purchaseservice;
        

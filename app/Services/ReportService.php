@@ -100,7 +100,65 @@ class ReportService
             'draw' => $draw,
         ];
     }
-    public function detailListing()
+
+
+    public function chartOfAccounts()
+    {
+
+        // Use request parameters with fallback defaults
+        $perPage = $this->request->input('length', 10);
+        $start = $this->request->input('start', 0);
+        $length = $this->request->input('length', 10);
+        $page = ($start / $length) + 1;
+        $orderColumn = $this->request->input('orderColumn', 'chart_of_accounts.account_id');
+        $orderDirection = $this->request->input('orderDirection', 'asc');
+        $draw = $this->request->get('draw');
+        $searchValue = $this->request->input('search')['value'] ?? null;
+
+        $results = DB::table('general_ledgers')
+        ->select(
+            'general_ledgers.account_id as id',
+            'chart_of_accounts.account_name as account',
+            'chart_of_accounts.account_code as code',
+            'chart_of_accounts.account_id as account_id',
+            DB::raw('SUM(general_ledgers.credit) as credit'), // Calculate available quantity
+            DB::raw('SUM(general_ledgers.debit) as debit'), // Calculate available quantity
+        )
+
+        ->leftJoin('transactions', 'transactions.id', '=', 'general_ledgers.transaction_id')
+        ->leftJoin('chart_of_accounts', 'chart_of_accounts.account_id', '=', 'general_ledgers.account_id')
+
+        ->groupBy('chart_of_accounts.account_id','general_ledgers.account_id','chart_of_accounts.account_name','chart_of_accounts.account_code'); // Group by necessary fields
+           
+        if (!empty($searchValue)) {
+                $results->where(function ($query) use ($searchValue) {
+                    $query->where('chart_of_accounts.account_name', 'LIKE', "%{$searchValue}%")
+                        ->orWhere('chart_of_accounts.account_code', 'LIKE', "%{$searchValue}%");
+                });
+            }
+
+            // Apply sorting
+            $results->orderBy($orderColumn, $orderDirection);
+
+            $result = $results
+                ->offset($start)
+                ->limit($length)
+                ->get();
+
+                $data = $result;
+                $totalRecords=count($result);
+                $filteredRecords=count($result);
+         // Return the result (formatted for DataTables)
+         return response()->json([
+             'draw' => $draw,
+             'recordsTotal' => $totalRecords,
+             'recordsFiltered' => $filteredRecords,
+             'data' => $data
+         ]);
+         //
+    }
+
+    public function chartOfAccounts_()
     {
         $id=$this->request->input('pid');
         $perPage = $this->request->input('length', 10);
@@ -117,27 +175,26 @@ class ReportService
         $searchValue = $this->request->get('search')['value']; // This is the value you want to search for
         
         $columns = [
-            'purchase_detail.id as id',
-            'purchase_detail.unitprice as unitprice',
-            'purchase_detail.total as total',
-            'purchase_detail.quantity as quantity',
-            'inventories.name as name',
-            'units.name as unit',
-            'units.conversion as conversion',
+            'general_ledgers.id as id',
+            'general_ledgers.debit as debit',
+            'general_ledgers.credit as credit',
+            'transactions.tdate as edate',
+            'chart_of_accounts.account_name as account',
+            'chart_of_accounts.account_code as code',
         ];
         $joins = [
             [
-                'table' => 'inventories',
-                'first' => 'purchase_detail.item',
+                'table' => 'transactions',
+                'first' => 'general_ledgers.transaction_id',
                 'operator' => '=',
-                'second' => 'inventories.id',
+                'second' => 'transactions.id',
                 'type'=>'leftJoin'
             ],
             [
-                'table' => 'units',
-                'first' => 'inventories.unit_id',
+                'table' => 'chart_of_accounts',
+                'first' => 'general_ledgers.account_id',
                 'operator' => '=',
-                'second' => 'units.id',
+                'second' => 'chart_of_accounts.account_id',
                 'type'=>'leftJoin'
             ],
         ];
@@ -152,10 +209,10 @@ class ReportService
             $filters['units.name'] = '%' . $searchValue . '%';
             $filters['purchase_detail.total'] = '%' . $searchValue . '%';
         }
-       $conditions[] = ['purchase_detail.pid', '=', $id];
+       $conditions=[];
         // Fetch the records using QueryTrait's fetchRecords method
         $result = $this->fetchRecords(
-            "purchase_detail",
+            "general_ledgers",
             $columns,
             $conditions,
             $filters,

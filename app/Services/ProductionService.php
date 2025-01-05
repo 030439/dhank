@@ -470,7 +470,7 @@ class ProductionService
                 ];
 
                 $item->total_qty += $qty;
-                $item->avg_cost -= $final_cost;
+                $item->avg_cost += $final_cost;
                 $item->save();
                
                 $track=[
@@ -663,13 +663,18 @@ class ProductionService
             $name = [
                 'name' => $product->name,
                 'total_qty' => $product->converted_qty,
+                
+                'total_qty_'=>$product->total_qty,
+                
                 'avg_cost' => $product->avg_cost,
                 'unit'=>$product->unit_id
             ];
             $unit_conversion = DB::table('units')->select('id', 'conversion')->where('id',$name['unit'])->first();
             $req=$productId->inv_qty*$qty;
 
-            $available=$name['total_qty']*$unit_conversion->conversion;
+            $available=$name['total_qty_']*$unit_conversion->conversion;
+            
+            
             if($req<=$available){
                 $issue=$req;
             }else{
@@ -683,6 +688,8 @@ class ProductionService
             }
           
             $perunitCost=$per_cost*$issue;
+            
+            
             // dd($perunitCost,$per_cost,$issue);
             // $per
 
@@ -701,7 +708,7 @@ class ProductionService
             $html.=$available;
             $html.="</td>";
 
-            $html.="<td><input class='runtimeCheckValue' style='width:100px' id='".$index."' title='".$perunitCost."' type='text' name='issue[]' value='".$issue."'></td>";
+            $html.="<td><input class='runtimeCheckValue' style='width:100px' id='".$index."' title='".$per_cost."' type='text' name='issue[]' value='".$issue."'></td>";
             $html.="</td>";
 
            

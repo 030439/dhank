@@ -16,7 +16,16 @@
         <div class="card-datatable table- ">
                 <table class="datatables-users dt-select-table table dataTable no-footer dt-checkboxes-select" style="width: 1399px;">
                   <thead class="border-top">
-                   
+                  <tfoot>
+                        <tr>
+                             <th></th>
+                            <th >Total</th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                            <th></th>
+                        </tr>
+                    </tfoot>
                 </table>
               </div>
             </div>

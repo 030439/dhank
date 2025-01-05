@@ -36,7 +36,7 @@ class ContactService
         $start = $this->request->input('start', 0);
         $length = $this->request->input('length', 10);
         $joins = $this->request->input('joins', []);
-        $orderColumn = $this->request->input('orderColumn', 'id');
+        $orderColumn = $this->request->input('contacts', 'code');
         $orderDirection = $this->request->input('orderDirection', 'asc');
         $groupBy = $this->request->input('groupBy', []);
         $having = $this->request->input('having', []);
@@ -241,27 +241,30 @@ class ContactService
 
             $parentCode =$validator['sub'];
 
-            $latestCode = Contact::where('type', $validator['sub'] ?? null)
+            $account_ID =ChartsOfAccount::where('account_code','=', $validator['sub'])->first()->account_id;
+
+            $latestCode = Contact::where('type', $account_ID?? null)
                 ->where('code', 'like', $parentCode ? "$parentCode-%" : "$prefix-%")
-                ->orderBy('code', 'asc')
+                ->orderBy('code', 'desc')
                 ->value('code');
             $newNumber = $latestCode
                 ? (int)substr($latestCode, strrpos($latestCode, '-') + 1) + 1
                 : 1;
-    
+                
             $newCode = $parentCode  ? "$parentCode-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT)
                                     : "$prefix-" . str_pad($newNumber, 2, '0', STR_PAD_LEFT);
 
             $account =ChartsOfAccount::where('account_code','=', $validator['sub'])->first()->account_id;
                 //    dd($this->request);  
-            
-                
+         
             $contact_ = DB::table('chart_of_accounts')
             ->where('chart_of_accounts.account_code', $this->request->input('sub')) // Match the item ID
             ->select('chart_of_accounts.account_id') // Correct table reference
             ->first();
 
             $type_=$contact_->account_id;
+
+            
 
             $newAccount=Contact::create([
                 'type' => $type_,
