@@ -283,6 +283,7 @@ $("#add-btn").on('click',function(){
                     success: function (response) {
                         // Assuming the server responds with a JSON object { unit: value }
                         if (response && response.unit) {
+                            $row.find(".conversion").val(response.conversion);
                             $row.find(".setunits").val(response.unit); // Set the unit value
                         } else {
                             $row.find(".setunits").val(""); // Clear if no valid response

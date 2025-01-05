@@ -25,7 +25,7 @@ class ReportService
         $this->request = $request; // Inject Request
     }
 
-    public function accountListingDetail()
+    public function accountListingDetail($id)
     {
         $perPage = $this->request->input('length', 10);
         $page = $this->request->input('page', 1);
@@ -41,18 +41,40 @@ class ReportService
         $searchValue = $this->request->get('search')['value']; // This is the value you want to search for
         
         $columns = [
-            'purchases.id as id',
-            'purchases.edate',
-            'purchases.tcharges',
-            'purchases.gtotal',
-            'contacts.name as supplier',
+            'general_ledgers.account_id as id',
+            'chart_of_accounts.account_name as name',
+            'contacts.name as account',
+            'contacts.code as code',
+            'chart_of_accounts.account_id as account_id',
+            'transactions.transaction_type',
+            'transactions.tdate as edate',
+            'general_ledgers.credit', // Calculate available quantity
+            'general_ledgers.debit', // Calculate available quantity
         ];
+
         $joins = [
             [
+                'table' => 'transactions',
+                'first' => 'general_ledgers.transaction_id',
+                'operator' => '=',
+                'second' => 'transactions.id',
+                'type'=>'leftJoin'
+            ],
+
+            [
                 'table' => 'contacts',
-                'first' => 'purchases.supplier_id',
+                'first' => 'transactions.contact_id',
                 'operator' => '=',
                 'second' => 'contacts.id',
+                'type'=>'leftJoin'
+            ],
+
+            
+            [
+                'table' => 'chart_of_accounts',
+                'first' => 'general_ledgers.account_id',
+                'operator' => '=',
+                'second' => 'chart_of_accounts.account_id',
                 'type'=>'leftJoin'
             ],
         ];
@@ -66,10 +88,10 @@ class ReportService
             $filters['tcharges'] = '%' . $searchValue . '%';
             $filters['edate'] = '%' . $searchValue . '%';
         }
-        $conditions=[];
+        $conditions[] = ['general_ledgers.account_id', '=', $id];
         // Fetch the records using QueryTrait's fetchRecords method
         $result = $this->fetchRecords(
-            "purchases",
+            "general_ledgers",
             $columns,
             $conditions,
             $filters,
@@ -110,6 +132,7 @@ class ReportService
         ->select(
             'general_ledgers.account_id as id',
             'chart_of_accounts.account_name as account',
+            'chart_of_accounts.account_type as type',
             'chart_of_accounts.account_code as code',
             'chart_of_accounts.account_id as account_id',
             DB::raw('SUM(general_ledgers.credit) as credit'), // Calculate available quantity
@@ -119,7 +142,7 @@ class ReportService
         ->leftJoin('transactions', 'transactions.id', '=', 'general_ledgers.transaction_id')
         ->leftJoin('chart_of_accounts', 'chart_of_accounts.account_id', '=', 'general_ledgers.account_id')
 
-        ->groupBy('chart_of_accounts.account_id','general_ledgers.account_id','chart_of_accounts.account_name','chart_of_accounts.account_code'); // Group by necessary fields
+        ->groupBy('chart_of_accounts.account_type','chart_of_accounts.account_id','general_ledgers.account_id','chart_of_accounts.account_name','chart_of_accounts.account_code'); // Group by necessary fields
            
         if (!empty($searchValue)) {
                 $results->where(function ($query) use ($searchValue) {

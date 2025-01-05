@@ -39,6 +39,7 @@ $(function() {
                 { data: 'id',title:"#" },       // Map to 'id' in the returned JSON
                 { data: 'id',title:"Account" },     // Map to 'name' in the returned JSON
                 { data: 'id',title:"Account-Code" },       // Map to 'id' in the returned JSON
+                { data: 'id' ,title:'Type'},
                 { data: 'id',title:"Credit" }, 
                 { data: 'id',title:"Debit" },   
                 { data: 'id',title:"actions" }, 
@@ -69,11 +70,17 @@ $(function() {
                 {
                     targets: 3,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.credit + "</span>";
+                        return '<span class="text-heading">' + a.transaction_type + "</span>";
                     }
                 },
                 {
                     targets: 4,
+                    render: function(t, e, a, s) {
+                        return '<span class="text-heading">' + a.credit + "</span>";
+                    }
+                },
+                {
+                    targets: 5,
                     render: function(t, e, a, s) {
                         return '<span class="text-heading">' + a.debit + "</span>";
                     }

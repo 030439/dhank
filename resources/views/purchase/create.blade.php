@@ -61,7 +61,7 @@
       <div class="d-flex border rounded position-relative pe-0">
         <div class="row w-100 p-6">
         
-          <div class="col-md-7 col-12 ">
+          <div class="col-md-6 col-12 ">
             <p class="h6 repeater-title">Item</p>
             <div class=" -select w-100 dropup">
                 <select id="product-0" name="products[]" title="0" class=" form-control w-100 products">
@@ -70,9 +70,13 @@
             </div>
           </div>
 
-          <div class="col-md-5 col-12">
+          <div class="col-md-3 col-12">
             <p class="h6 repeater-title">unit</p>
             <input type="text" id="unit-0" disabled class="form-control setunits" placeholder="unit-name" name="unit[]" />
+          </div>
+          <div class="col-md-3 col-12">
+            <p class="h6 repeater-title">Conversion</p>
+            <input type="text" id="conv-0"  class="form-control conversion" placeholder="unit-name" name="conv[]" />
           </div>
            <div class="col-md-4 col-12 ">
            <label class="form-label" for="qty-0">Per Unit Price</label>

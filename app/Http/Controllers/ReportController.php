@@ -25,8 +25,8 @@ class ReportController extends Controller
         $account=$this->purchaseservice->getAccountNameById($id);
         return view('reports.account-detail',compact("account"));
     }
-    public function accountListingDetail(){
-        return $this->purchaseservice->accountListingDetail();
+    public function accountListingDetail($id){
+        return $this->purchaseservice->accountListingDetail($id);
     }
 
     // public function create()

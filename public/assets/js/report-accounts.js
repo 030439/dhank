@@ -36,6 +36,7 @@ $(function() {
             },
             columns: [   // Map to 'name' in the returned JSON
                 { data: 'id',title:"#" },       // Map to 'id' in the returned JSON
+                { data: 'id',title:"Account Type" },
                 { data: 'id',title:"Account" },     // Map to 'name' in the returned JSON
                 { data: 'id',title:"Account-Code" },       // Map to 'id' in the returned JSON
                 { data: 'id',title:"Credit" }, 
@@ -48,36 +49,45 @@ $(function() {
                 {
                     targets: 0,
                     render: function(t, e, a, s) {
-                        return '<span class="text-heading">' + a.id + "</span>";
+                        var number=s.row+1;
+                        return '<span class="text-heading">' +number+ "</span>";
                     }
                     
                 },
                 {
                     targets: 1,
                     render: function(t, e, a, s) {
+                        return '<span class="text-heading">' + a.type + "</span>";
+                    }
+                    
+                },
+
+                {
+                    targets: 2,
+                    render: function(t, e, a, s) {
                         return '<span class="text-heading">' + a.account + "</span>";
                     }
                     
                 },
                 {
-                    targets: 2,
+                    targets: 3,
                     render: function(t, e, a, s) {
                         return '<span class="text-heading">' + a.code + "</span>";
                     }
                 },
                 {
-                    targets: 3,
+                    targets: 4,
                     render: function(t, e, a, s) {
                         return '<span class="text-heading">' + a.credit + "</span>";
                     }
                 },
                 {
-                    targets: 4,
+                    targets: 5,
                     render: function(t, e, a, s) {
                         return '<span class="text-heading">' + a.debit + "</span>";
                     }
                 },
-                
+
                 {
                     targets: -1,
                     title: "Actions",
@@ -86,40 +96,30 @@ $(function() {
                     render: function(t, e, a, s) {
                         return `
                             <div class="d-flex align-items-center">
-                                <a href="/reports/account-detail/${a.account_id}" 
-                                   class="text-info edit-record" 
-                                   data-id="${a.id}" 
-                                  >
-                                    <i class="ti ti-eye ti-md"></i>
+                               <a href="/reports/account-detail/${a.account_id}" 
+                                   class="btn btn-text-info waves-effect waves-light">
+                                    <i class="ti ti-arrow-right ti-md"></i>
                                 </a>
-                                <a href="${r}" class="text-warning">
-                                    <i class="ti ti-edit ti-md"></i>
-                                </a>
-                                <a href="javascript:;" class="text-danger"
-                                    onclick="deleteFunction('/api/banks/delete', ${a.id})">
-                                    <i class="ti ti-trash ti-md"></i>
-                                </a>
-
                             </div>`;
                     }
                     
                 }
             ],
            "footerCallback": function (row, data, start, end, display) {
-    var api = this.api();
+            var api = this.api();
 
-    // Helper function to parse and sum up the values
-    var sumColumn = function(columnKey) {
-        return api
-            .data() // Access all the data in the table
-            .reduce(function (total, record) {
-                return total + (parseFloat(record[columnKey]) || 0); // Sum up the values for the specified key
-            }, 0);
-    };
+            // Helper function to parse and sum up the values
+            var sumColumn = function(columnKey) {
+                return api
+                    .data() // Access all the data in the table
+                    .reduce(function (total, record) {
+                        return total + (parseFloat(record[columnKey]) || 0); // Sum up the values for the specified key
+                    }, 0);
+            };
 
-    // Calculate totals
-    var totalCredit = sumColumn('credit');
-    var totalDebit = sumColumn('debit');
+        // Calculate totals
+        var totalCredit = sumColumn('credit');
+        var totalDebit = sumColumn('debit');
 
     // Update footer
     $(api.column(3).footer()).html(totalCredit.toFixed(2)); // Replace 3 with your column index for 'credit'
