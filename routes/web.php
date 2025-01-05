@@ -89,6 +89,7 @@ Route::middleware('auth')->group(function () {
     ->group(function(){
         Route::get('account','index')->name('reports.index');
         Route::get('create','create');
+        Route::get('account-detail/{id}','accountDetail')->name('reports.index');
     });
 
     Route::controller(SetupController::class)

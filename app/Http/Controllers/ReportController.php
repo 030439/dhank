@@ -20,6 +20,10 @@ class ReportController extends Controller
     public function chartOfAccounts(){
         return $this->purchaseservice->chartOfAccounts();
     }
+    public function accountDetail($id)
+    {
+        return view('reports.account-detail',['id'=>$id]);
+    }
     public function create()
     {
         $suppliers=$this->purchaseservice->getSuppliers();

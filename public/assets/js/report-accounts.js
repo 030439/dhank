@@ -86,7 +86,7 @@ $(function() {
                     render: function(t, e, a, s) {
                         return `
                             <div class="d-flex align-items-center">
-                                <a href="/purchase/${a.id}/detail" 
+                                <a href="/reports/account-detail/${a.account_id}" 
                                    class="text-info edit-record" 
                                    data-id="${a.id}" 
                                   >
