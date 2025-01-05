@@ -105,9 +105,13 @@
     </div>
   </div>
   <hr class="my-0 mt-3">
-  <div class="col-12 mt-2">
+  <div class="col-4 mt-2">
       <button type="button" id="add-btn" class="btn btn-sm btn-primary" ><i class='ti ti-check'></i>Submit Purchase</button>
-    </div>
+      </div>
+      <div class="col-md-4">
+      <input type="text" id="g-total" disabled class="form-control" placeholder="0000" />
+
+  </div>
 </form>
 </div>
 
