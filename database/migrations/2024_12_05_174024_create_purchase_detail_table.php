@@ -17,8 +17,8 @@ return new class extends Migration
             $table->string('invType');
             $table->unsignedBigInteger('item');
             $table->decimal('unitprice',10,2);
-            $table->decimal('quantity',30,2);
-            $table->decimal('conversted_qty',30,2);
+            $table->decimal('quantity',20,2);
+            $table->decimal('conversted_qty',20,2);
             $table->decimal('total',30,2);
             $table->timestamps();
 

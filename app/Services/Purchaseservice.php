@@ -333,6 +333,7 @@ class Purchaseservice
             ->where('contacts.id', $supplier) // Match the item ID
             ->select('chart_of_accounts.account_id') // Correct table reference
             ->first();
+
             $account=$contact->account_id;
 
             $stransaction = Transaction::create([
@@ -399,7 +400,7 @@ class Purchaseservice
 
             //expnse effect for Expense Account debit
             $etransaction = Transaction::create([
-                'account_id' => 44,
+                'account_id' => 44, //transport expenditure
                 'contact_id' => $supplier,
                 'debit' => $tcharges,
                 'credit' => 0,
