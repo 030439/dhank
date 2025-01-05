@@ -116,11 +116,28 @@
     </li>
 
     
-    <li class="menu-item {{ request()->routeIs('production.index') ? 'active' : '' }}">
-        <a href="{{ route('production.index') }}" class="menu-link">
-            <i class="menu-icon tf-icons ti ti-smart-home"></i>
-            <div >Production</div>
+   
+
+
+    <li class="menu-item">
+        <a href="javascript:void(0);" class="menu-link menu-toggle">
+            <i class="menu-icon tf-icons ti ti-map"></i>
+            <div>Production</div>
         </a>
+        <ul class="menu-sub">
+            <li class="menu-item {{ request()->routeIs('production.index') ? 'active' : '' }}">
+                <a href="{{ route('production.index') }}" class="menu-link">
+                    <i class="menu-icon tf-icons ti ti-smart-home"></i>
+                    <div >Production</div>
+                </a>
+            </li>
+            <li class="menu-item {{ request()->routeIs('production.opening') ? 'active' : '' }}">
+                <a href="{{ route('production.opening') }}" class="menu-link">
+                    <i class="menu-icon tf-icons ti ti-smart-home"></i>
+                    <div >Production Opening</div>
+                </a>
+            </li>
+        </ul>
     </li>
 
     <!-- Purchase -->

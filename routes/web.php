@@ -107,20 +107,6 @@ Route::middleware('auth')->group(function () {
         Route::post('machine','machineStore')->name('machine.delete');
         Route::post('design','designStore')->name('machine.store');
     });
-
-    // Route::controller(FinishProductController::class)
-    // ->prefix('finish-products')
-    // ->group(function(){
-        
-    //     Route::get('list','index')->name('finish-product.index');
-    //     Route::get('getunits','getunits');
-    //     Route::post('expense-category','expCatStore')->name('expense-category');
-    //     Route::post('unit','unitStore')->name('unit.store');
-    //     Route::get('machines-and-designs','machinesAndDesigns')->name('machine.index');
-    //     Route::post('machine','machineStore')->name('machine.delete');
-    //     Route::post('design','designStore')->name('machine.store');
-    // });
-
     //inventory management
     Route::controller(InventoryController::class)
     ->prefix('inventory')
@@ -169,6 +155,7 @@ Route::middleware('auth')->group(function () {
         Route::post('store','store');
         Route::post('receiveStore','receiveStore');
         Route::get('receive','receive')->name('issue.read');
+        Route::get("opening",'opening')->name("production.opening");
     });
 
     Route::controller(DesignController::class)
