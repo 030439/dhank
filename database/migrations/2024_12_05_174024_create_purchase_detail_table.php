@@ -18,6 +18,7 @@ return new class extends Migration
             $table->unsignedBigInteger('item');
             $table->decimal('unitprice',10,2);
             $table->decimal('quantity',30,2);
+            $table->decimal('quantity',30,2);
             $table->decimal('total',30,2);
             $table->timestamps();
 

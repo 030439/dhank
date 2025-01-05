@@ -76,16 +76,17 @@
           </div>
           <div class="col-md-3 col-12">
             <p class="h6 repeater-title">Conversion</p>
-            <input type="text" id="conv-0"  class="form-control conversion" placeholder="unit-name" name="conv[]" />
+            <input type="text" id="conv-0"  class="form-control conversion" placeholder="unit-name" name="conversion[]" />
           </div>
+          <div class="col-md-4">
+                <label class="form-label" for="qty-0">Quantity</label>
+                <input type="number" id="qty-0" class="form-control invoice-item-qty" placeholder="000000" name="qty[]" />
+            </div>
            <div class="col-md-4 col-12 ">
            <label class="form-label" for="qty-0">Per Unit Price</label>
             <input type="number" id="unit-cost-0" class="form-control invoice-item-price" placeholder="000000" name="price[]" />
           </div>
-            <div class="col-md-4">
-                <label class="form-label" for="qty-0">Quantity</label>
-                <input type="number" id="qty-0" class="form-control invoice-item-qty" placeholder="000000" name="qty[]" />
-            </div>
+            
             <div class="col-md-4">
                 <label class="form-label" for="total-0">Total</label>
                 <input type="text" id="total-0" class="form-control invoice-item-total" placeholder="000000" name="total[]" />

@@ -188,6 +188,7 @@ class Purchaseservice
             'qty.*' => 'required|integer',
             'total.*' => 'required',
             'invType.*' => 'required',
+            'conversion.*'=>'required|integer'
         ]);
     
         if ($validate->fails()) {
@@ -200,6 +201,7 @@ class Purchaseservice
             ], 422); // Unprocessable Entity
         }
     
+        // dd("ruko");
         DB::beginTransaction();
         $products = $this->request->input('products');
         $price = $this->request->input('price');
@@ -209,6 +211,7 @@ class Purchaseservice
         $cdate = $this->request->input('cdate');
         $tcharges = $this->request->input('tcharges');
         $invType = $this->request->input('invType');
+        $conversions = $this->request->input('conversion');
         $grandTotal = 0;
     
         // Total price calculation
@@ -233,12 +236,14 @@ class Purchaseservice
     
             foreach($products as $index => $item){
 
-                $unit = DB::table('units')
-                ->join('inventories', 'inventories.unit_id', '=', 'units.id')
-                ->where('inventories.id', $item) // Match the item ID
-                ->select('units.conversion', 'units.id') // Correct table reference
-                ->first();
-                $conversion=$unit->conversion;
+                // $unit = DB::table('units')
+                // ->join('inventories', 'inventories.unit_id', '=', 'units.id')
+                // ->where('inventories.id', $item) // Match the item ID
+                // ->select('units.conversion', 'units.id') // Correct table reference
+                // ->first();
+                // $conversion=$unit->conversion;
+                $conversion=$conversions[$index];
+
 
                 $pd = [
                     'pid' => $lastInsertedId,
@@ -246,6 +251,7 @@ class Purchaseservice
                     'item' => $item,
                     'unitprice' => $price[$index],
                     'quantity' => $qty[$index],
+                    'conversted_qty' => $qty[$index]*$conversion,
                     'total' => $totals[$index],
                     'created_at' => now(),
                     'updated_at' => now(),
@@ -270,8 +276,10 @@ class Purchaseservice
                 if($coa>0) {
                     $inventory = Inventory::find($item);
 
-                    $unit=Unit::find($inventory->unit_id);
-                    $conversion=$unit->conversion;
+                    // $unit=Unit::find($inventory->unit_id);
+                    // $conversion=$unit->conversion;
+
+                    $conversion=$conversions[$index];
 
                     if ($inventory) {
                         $inventory->converted_qty+=$qty[$index]*$conversion;
