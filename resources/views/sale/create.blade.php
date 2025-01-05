@@ -88,15 +88,15 @@
                 </select>
             </div>
           </div>
-
-           <div class="col-md-2 col-12 ">
-           <label class="form-label" for="qty-0">Unit Price</label>
-            <input type="number" id="unit-cost-0" class="form-control invoice-item-price" placeholder="000000" name="price[]" />
-          </div>
-            <div class="col-md-2">
+          <div class="col-md-2">
                 <label class="form-label" for="qty-0">Quantity</label>
                 <input type="number" id="qty-0" class="form-control invoice-item-qty" placeholder="000000" name="qty[]" />
             </div>
+           <div class="col-md-2 col-12 ">
+            <label class="form-label" for="qty-0">Unit Price</label>
+              <input type="number" id="unit-cost-0" class="form-control invoice-item-price" placeholder="000000" name="price[]" />
+          </div>
+              
             <div class="col-md-2">
                 <label class="form-label" for="total-0">Total</label>
                 <input type="text" id="total-0" class="form-control invoice-item-total" placeholder="000000" name="total[]" />
@@ -119,9 +119,13 @@
     </div>
   </div>
   <hr class="my-0 mt-3">
-  <div class="col-12 mt-2">
-      <button type="button" id="add-btn" class="btn btn-sm btn-primary" ><i class='ti ti-check'></i>Submit Sale</button>
-    </div>
+  <div class="row mt-5">
+    <div class="col-8"><button type="button" id="add-btn" class="btn btn-sm btn-primary" ><i class='ti ti-check'></i>Submit Sale</button></div>
+    <div class="col-4"> <input type="text" id="g-total" disabled class="form-control" placeholder="0000" /></div>
+  </div>
+  
+
+  </div>
 </form>
 </div>
 

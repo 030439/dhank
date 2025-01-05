@@ -309,6 +309,18 @@ $("#add-btn").on('click',function(){
                 $row
                     .find(".conversion-rate-total")
                     .val((price/cr * qty).toFixed(2));
+
+                
+
+
+
+                    let grandTotal = 0;
+                    $(".invoice-item-total").each(function () {
+                        const total = parseFloat($(this).val().replace(",", "")) || 0;
+                        grandTotal += total;
+                    });
+
+                    $("#g-total").val(grandTotal.toFixed(2));
             }
         );
     });

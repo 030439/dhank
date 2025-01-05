@@ -311,7 +311,7 @@ class SaleService
     
             // Create transactions and ledger entries
            
-
+            $grandTotal+=$tcharges;
             $ctransaction = Transaction::create([
                 'account_id' => 38, //sales acccount
                 'contact_id' => $supplier,
@@ -437,56 +437,56 @@ class SaleService
                 'status' => 1,
             ]);
 
-            // transport charges effect 
-            $transport = Transaction::create([
-                'account_id' => 44,  //Transport and expenditure account 
-                'contact_id' => $supplier,
-                'credit' => 0,
-                'debit' => $tcharges,
-                'narration' => "finish goood expense",
-                'transaction_type' => "expense",
-                'entry_id' => $lastInsertedId,
-                'tdate' => $cdate,
-            ]);
+            // // transport charges effect 
+            // $transport = Transaction::create([
+            //     'account_id' => 44,  //Transport and expenditure account 
+            //     'contact_id' => $supplier,
+            //     'credit' => 0,
+            //     'debit' => $tcharges,
+            //     'narration' => "finish goood expense",
+            //     'transaction_type' => "expense",
+            //     'entry_id' => $lastInsertedId,
+            //     'tdate' => $cdate,
+            // ]);
 
-            GeneralLedger::create([
-                'account_id' => 44,
-                'transaction_id' => $transport->id,
-                'credit' => 0,
-                'debit' => $tcharges,
-                'tdate' => $cdate,
-            ]);
+            // GeneralLedger::create([
+            //     'account_id' => 44,
+            //     'transaction_id' => $transport->id,
+            //     'credit' => 0,
+            //     'debit' => $tcharges,
+            //     'tdate' => $cdate,
+            // ]);
 
-            //tranport charges credit effect
-            $transport = Transaction::create([
-                'account_id' => 38,  //Transport and expenditure account 
-                'contact_id' => $supplier,
-               'credit' => $tcharges,
-                'debit' => 0,
-                'narration' => "finish goood expense",
-                'transaction_type' => "expense",
-                'entry_id' => $lastInsertedId,
-                'tdate' => $cdate,
-            ]);
+            // //tranport charges credit effect
+            // $transport = Transaction::create([
+            //     'account_id' => 38,  //Transport and expenditure account 
+            //     'contact_id' => $supplier,
+            //    'credit' => $tcharges,
+            //     'debit' => 0,
+            //     'narration' => "finish goood expense",
+            //     'transaction_type' => "expense",
+            //     'entry_id' => $lastInsertedId,
+            //     'tdate' => $cdate,
+            // ]);
 
-            GeneralLedger::create([
-                'account_id' => 38,
-                'transaction_id' => $transport->id,
-                'credit' => $tcharges,
-                'debit' => 0,
-                'tdate' => $cdate,
-            ]);
+            // GeneralLedger::create([
+            //     'account_id' => 38,
+            //     'transaction_id' => $transport->id,
+            //     'credit' => $tcharges,
+            //     'debit' => 0,
+            //     'tdate' => $cdate,
+            // ]);
 
 
-            OtherLedger::create([
-                'other_id' => 9,
-                'payment_vid' => "",
-                'received_vid' => "",
-                'debit' => 0,
-                'credit' => $tcharges,
-                'narration' => "Sell  Created",
-                'status' => 1,
-            ]);
+            // OtherLedger::create([
+            //     'other_id' => 9,
+            //     'payment_vid' => "",
+            //     'received_vid' => "",
+            //     'debit' => 0,
+            //     'credit' => $tcharges,
+            //     'narration' => "Sell  Created",
+            //     'status' => 1,
+            // ]);
 
 
 

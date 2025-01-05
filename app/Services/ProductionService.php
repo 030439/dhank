@@ -560,6 +560,8 @@ class ProductionService
                     'tdate'=>$edate
                 ];
                 GeneralLedger::create($leger);
+
+                
                
                 OtherLedger::create([
                     'other_id' => 2,  //WIP Production account in other account
