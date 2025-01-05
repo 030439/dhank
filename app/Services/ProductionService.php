@@ -324,6 +324,7 @@ class ProductionService
             
 
             //credit entery for production issue
+
             $transaction = Transaction::create([
                 'account_id'  => 20,  //Raw inv account
                 'contact_id' => $vendor,
@@ -369,8 +370,8 @@ class ProductionService
                         'other_id' => 2,  //WIP Production account in other account
                         'payment_vid' => "",
                         'received_vid' => "",
-                        'debit' => $total,
-                        'credit' => 0,
+                        'debit' => 0,
+                        'credit' => $total,
                         'narration' => "Prodiction Issue",
                         'status' => 1,
                     ]);

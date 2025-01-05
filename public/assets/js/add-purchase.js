@@ -268,16 +268,8 @@ $("#add-btn").on('click',function(){
                 $row
                     .find(".invoice-item-total")
                     .val((price * qty).toFixed(2));
-            },
+            }
             
-            n = document.querySelectorAll(".invoice-item-total"),
-            t=0,
-            n.forEach(function (e) {
-                var totalC=e.val();
-                t+=totalC;
-
-            }),
-            $("#g-total").val(t)
         );
 
         $(document).on("change", ".products", function () {
