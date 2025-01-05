@@ -52,8 +52,10 @@
             <dd class="col-sm-3">
                 <span class="fw-normal">Quantity </span>
                 <input type="number" name="quantity" id="item-qty" class="form-control" placeholder="000000" />
-                <span id="item-qty-show" class="text-success"></span>
-                <span id="qty-message" class="text-danger" style="display:none;">Quantity exceeds available stock!</span>
+            </dd>
+            <dd class="col-sm-3">
+                <span class="fw-normal">Per Unit Cost </span>
+                <input type="number" name="cost" id="per-cost" class="form-control" placeholder="000000"/>
             </dd>
         </dl>
     </div>
@@ -139,35 +141,8 @@
              $("#supplier-name").select2();
              $("#inventory").select2();
         const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
-        function getItemQuantity(item) {
-            $.ajax({
-                method: "POST",
-                url: "/inventory/get-inventory-item-qty",
-                data:{item:item},
-                headers: {
-                    "X-CSRF-TOKEN": csrfToken // Add CSRF token to request headers
-                },
-                success: function(data) {
-                    if (data.success) {
-                        $("#item-qty-show").text("available Qty "+data.types.total_qty);
-                    } else {
-                        alert("Error: " + data.message);
-                    }
-                },
-                error: function(jqXHR) {
-                    const errorResponse = jqXHR.responseJSON;
-                    if (errorResponse && errorResponse.error) {
-                        alert("Error: " + errorResponse.message);
-                    } else {
-                        alert("Failed to load scheme details.");
-                    }
-                }
-            });
-        }
-        $(document).on("change", "#inventory", function () {
-            var item = $(this).val();
-            getItemQuantity(item);
-        });
+   
+      
         $('#item-qty').on('input', function () {
             const inputQty = parseInt($(this).val(), 10) || 0; // Get input value, default to 0 if invalid
             const availableQty = parseInt($('#item-qty-show').text().replace('available Qty ', ''), 10);
@@ -207,7 +182,7 @@
                 // Create a new FormData object from the form
                 const formData = new FormData(document.getElementById("source-item"));
 
-                fetch("/api/issue/material-store", {
+                fetch("/api/production/productionStore", {
                     method: "POST",
                     body: formData,
                     headers: {
@@ -234,7 +209,7 @@
 
                         // Redirect after success
                         setTimeout(function() {
-                            window.location.href = "/karahi/list";
+                            window.location.href = "/production/index";
                         }, 2000); 
                     } else {
                         Swal.fire({

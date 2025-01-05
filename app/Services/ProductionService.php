@@ -411,6 +411,200 @@ class ProductionService
 
     }
 
+    public function openingStore(){
+    
+        $validate = Validator::make($this->request->all(), [
+            'kv' => 'required|integer|exists:contacts,id',
+            'idate' => 'required',
+            'item.*' => 'required|integer|exists:inventories,id',
+            'quantity' => 'required|integer|min:1',
+            'cost' => 'required|integer|min:1',
+        ]);
+    
+        if ($validate->fails()) {
+            // Format the error messages as a single string with line breaks
+            $errorMessages = implode("\n", $validate->errors()->all());
+    
+            return response()->json([
+                'success' => false,
+                'message' => "\n" . $errorMessages
+            ], 422); 
+        }
+   
+        DB::beginTransaction();
+        try {
+        $vendor = $this->request->input('kv');
+        $product = $this->request->input('item');
+        $edate = $this->request->input('idate');
+        $qty = $this->request->input('quantity');
+        $cost=$this->request->input('cost');
+
+        $chck_if_product_issued=Production::where('finish_product',$product)->where('karigar',$vendor)->first();
+           $total=$cost*$qty;
+        if($chck_if_product_issued){
+            // $rec_amount=($chck_if_product_issued->amount/$chck_if_product_issued->qty)* $chck_if_product_issued->receive;
+            $chck_if_product_issued->qty += $qty;
+            $chck_if_product_issued->labour_charges += 0;
+            $chck_if_product_issued->amount += $total;
+            // $chck_if_product_issued->amount += $rec_amount;
+            $chck_if_product_issued->save();
+            $lastInsertedId=$chck_if_product_issued->id;
+
+        }else{
+
+            $data = [
+                'karigar'=>$vendor,
+                'finish_product'=>$product,
+                'qty'=>$qty,
+                'labour_charges'=>0,
+                'amount'=>$total,
+                'ref'=>0,
+                'receive'=>0,
+                'rec_amount'=>0,
+                'edate'=>$edate,
+            ];
+            $production_=Production::create($data);
+            $lastInsertedId =$production_->id;
+        }
+        // $lastInsertedId = $production->id;
+
+        // foreach ($products as $index => $productId) {
+        //     $records = [
+        //         'production_id' => $lastInsertedId, // Should be an integer
+        //         'inv_id' => $productId,
+        //         'req_qty' => $req_qty[$index],
+        //         'iss_qty' => $issue_qty[$index],
+        //         'rem_qty' => $req_qty[$index] - $issue_qty[$index],
+        //         'created_at' => now(),
+        //         'updated_at' => now(),
+        //     ];
+            
+        //     $production_issue_id = ProductionMaterialDetail::create($records);
+            
+
+            
+
+        //     $item = Inventory::where('id',$productId)->first();
+        //     $name = [
+        //         'name' => $item->name,
+        //         'total_qty' => $item->total_qty,
+        //         'avg_cost' => $item->avg_cost,
+        //         'unit'=>$item->unit_id
+        //     ];
+        //     $unit_conversion = DB::table('units')->select('id', 'conversion')->where('id',$name['unit'])->first();
+           
+        //     $deduct_qty=$issue_qty[$index]/$unit_conversion->conversion;
+       
+
+        //     $item->total_qty -= $deduct_qty;
+        //     $item->converted_qty -= $deduct_qty;
+        //     $item->avg_cost -= $issue_cost[$index];
+        //     $item->save();
+           
+        //     $track=[
+        //         'inv_id'=>(int)$productId,
+        //         'out'=>(float)$issue_qty[$index],
+        //         'in'=>0,
+        //         'total_cost'=>(float)$issue_cost[$index],
+        //         'narrtion'=>'production issue',
+        //         'entry_id'=>$lastInsertedId
+        //     ];
+        //      $inv_track=InventoryTrack::create($track);
+           
+        // }
+
+
+
+
+        
+
+        //credit entery for production issue
+
+        $transaction = Transaction::create([
+            'account_id'  => 20,  //Raw inv account
+            'contact_id' => $vendor,
+            'debit'        => 0,
+            'credit'       =>$total,
+            'narration'    =>"production opening",
+            'transaction_type'=>"opening",
+            'entry_id'=>$lastInsertedId,
+            'tdate'=>$edate]);
+
+            $leger=[
+                'account_id'=>20,
+                'transaction_id'=>$transaction->id,
+                'credit'        => $total,
+                'debit'       =>0,
+                'tdate'=>$edate
+            ];
+            GeneralLedger::create($leger);
+
+
+
+            //debit entery for production issue in work in progress  account
+            $dtransaction = Transaction::create([
+                'account_id'  => 21,
+                'contact_id' => $vendor,
+                'debit'        => $total,
+                'credit'       =>0,
+                'narration'    =>"production opening",
+                'transaction_type'=>"opening",
+                'entry_id'=>$lastInsertedId,
+                'tdate'=>$edate]);
+
+                $leger=[
+                    'account_id'=>21,  // work in progress  account
+                    'transaction_id'=>$dtransaction->id,
+                    'credit'        => 0,
+                    'debit'       =>$total,
+                    'tdate'=>$edate
+                ];
+                GeneralLedger::create($leger);
+               
+                OtherLedger::create([
+                    'other_id' => 2,  //WIP Production account in other account
+                    'payment_vid' => "",
+                    'received_vid' => "",
+                    'debit' => 0,
+                    'credit' => $total,
+                    'narration' => "production  opening",
+                    'status' => 1,
+                ]);
+
+            
+
+        $production_track=[
+            'production_id'=>$lastInsertedId,
+            'finish_product'=>$product,
+            'issued_qty'=>$qty,
+            'final_cost'=>$total,
+            'material_cost'=>$total,
+            'received_qty'=>0,
+            'edate'=>$edate,
+            'labour_charges'=>0
+        ];
+        
+        ProductionTrack::create($production_track);
+        
+      
+
+        logAction('Production  opening Created ', $lastInsertedId);
+            DB::commit();
+    
+            // Success response
+            return response()->json([
+                'message' => 'issue material  created successfully!',
+                'success' => true
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            \Log::error('Error creating purchase: ' . $e->getMessage());
+            return response()->json([
+                'message' => $e->getMessage(),
+                'success' => false
+            ]);
+        }
+    }
     public function receive(){
         $validate = Validator::make($this->request->all(), [
             'vendor' => 'required|exists:contacts,id',

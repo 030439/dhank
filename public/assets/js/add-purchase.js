@@ -252,25 +252,25 @@ $("#add-btn").on('click',function(){
         });
 
         // Real-Time Calculations for Total Price
-        $(document).on(
-            "input change",
-            ".invoice-item-price, .invoice-item-qty",
-            function () {
-                const $row = $(this).closest(".repeater-wrapper");
-                const price =
-                    parseFloat(
-                        $row.find(".invoice-item-price").val().replace(",", "")
-                    ) || 0;
-                const qty =
-                    parseFloat(
-                        $row.find(".invoice-item-qty").val().replace(",", "")
-                    ) || 0;
-                $row
-                    .find(".invoice-item-total")
-                    .val((price * qty).toFixed(2));
-            }
+        $(document).on("input change", ".invoice-item-price, .invoice-item-qty", function () {
+            // Update individual row total
+            const $row = $(this).closest(".repeater-wrapper");
+            const price = parseFloat($row.find(".invoice-item-price").val().replace(",", "")) || 0;
+            const qty = parseFloat($row.find(".invoice-item-qty").val().replace(",", "")) || 0;
+            const rowTotal = (price * qty).toFixed(2);
             
-        );
+            $row.find(".invoice-item-total").val(rowTotal);
+        
+            // Update grand total
+            let grandTotal = 0;
+            $(".invoice-item-total").each(function () {
+                const total = parseFloat($(this).val().replace(",", "")) || 0;
+                grandTotal += total;
+            });
+        
+            $("#g-total").val(grandTotal.toFixed(2));
+        });
+        
 
         $(document).on("change", ".products", function () {
             const $row = $(this).closest(".repeater-wrapper"); // Find the closest row

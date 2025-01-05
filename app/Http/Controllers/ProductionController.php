@@ -25,13 +25,14 @@ class ProductionController extends Controller
     }
     public function opening()
     {
-        $products= Inventory::where('');
-        $vendors = Contact::where('type','=','28')->get();
+        $products= Inventory::where('type','finish')->get();
+        
+        $vendors =  Contact::whereIn('type', [29, 30, 31])->get();
         return view('production.opening',compact('vendors','products'));
     }
 
     public function productionStore(){
-        return $this->productionService->productionStore();
+        return $this->productionService->openingStore();
     }
     public function ledger($id)
     {
