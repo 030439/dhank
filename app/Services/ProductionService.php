@@ -507,6 +507,7 @@ class ProductionService
             ];
             GeneralLedger::create($wleger);
 
+
             //credit entery for production receive
 
             $fransaction = Transaction::create([
@@ -590,8 +591,8 @@ class ProductionService
                         'other_id' => 2,  //WIP Production account in other account
                         'payment_vid' => "",
                         'received_vid' => "",
-                        'debit' =>0,
-                        'credit' => $receive_amount,
+                        'debit' =>$receive_amount,
+                        'credit' => 0,
                         'narration' => "Prodiction receive",
                         'status' => 1,
                     ]);
