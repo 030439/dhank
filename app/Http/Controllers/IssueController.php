@@ -25,6 +25,22 @@ class IssueController extends Controller
     return view('karahi.issue-material',compact('vendors','products'));
    }
 
+
+
+   
+   public function opening()
+   {
+      $products= $this->InventoryService->getAllInventory();
+      $vendors = Contact::where('type','=','28')->get();
+       return view('karahi.opening',compact('vendors','products'));
+   }
+
+
+   public function issueOpening(){
+      return $this->IssueService->issueOpening();
+  }
+
+
    public function issueStore(){
       return $this->IssueService->issueStore();
    }

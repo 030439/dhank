@@ -143,6 +143,7 @@ Route::middleware('auth')->group(function () {
         Route::post('store','store');
         Route::post('receiveStore','receiveStore');
         Route::get('receive','receive')->name('issue.read');
+        Route::get("opening",'opening')->name("issue.opening");
     });
 
     Route::controller(ProductionController::class)
@@ -192,6 +193,7 @@ Route::middleware('auth')->group(function () {
         Route::post('listing','listing')->name('karahi.read');
         Route::get('add','create')->name('karahi.write');
         Route::post('store','store')->name('karahi.create');
+       
         
     });
 

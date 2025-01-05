@@ -423,6 +423,184 @@ class IssueService
             ]);
         }
     }
+
+
+
+    public function issueOpening(){
+    
+        $validate = Validator::make($this->request->all(), [
+            'kv' => 'required|integer|exists:contacts,id',
+            'idate' => 'required',
+            'item.*' => 'required|integer|exists:inventories,id',
+            'quantity' => 'required|integer|min:1',
+            'cost' => 'required|integer|min:1',
+        ]);
+    
+        if ($validate->fails()) {
+            // Format the error messages as a single string with line breaks
+            $errorMessages = implode("\n", $validate->errors()->all());
+    
+            return response()->json([
+                'success' => false,
+                'message' => "\n" . $errorMessages
+            ], 422); 
+        }
+        
+        DB::beginTransaction();
+        $kv = $this->request->input('kv');
+        $item = $this->request->input('item');
+        $idate = $this->request->input('idate');
+        $quantity = $this->request->input('quantity');
+        $cost = $this->request->input('cost');
+
+        // $itemData=Inventory::where('id',$item)->first();
+
+        // $prov_val= $itemData->avg_cost/$itemData->total_qty;
+
+
+        // $prov_val=$this->productValue($item);
+    
+        try {
+            $data = [
+                'kv' => $kv,
+                'item' => $item,
+                'idate' => $idate,
+                'quantity' => $quantity,
+                'amount' => round($cost * $quantity, 2),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ];
+            $coa=20; //raw inventory account 
+            //get product value
+            
+            //check if item is already issued to kv
+                $is_issued=IssueMaterrialToKv::where('kv',$kv)->where('item',$item)->first();
+            
+                if(!empty($is_issued)){
+                    $is_issued->amount+=round($cost * $quantity, 2);//plus amount into total amount
+                    $is_issued->quantity+=$quantity; //plus quantity into total quantity
+                    $is_issued->save();
+                }else{
+                    $issue= ['kv' => $kv,
+                    'item' => $item,
+                    'amount' => round($cost * $quantity, 2),
+                    'quantity' => $quantity,
+                    'idate' => $idate,
+                    'created_at' => now(),
+                    'updated_at' => now()];
+                 
+                    IssueMaterrialToKv::create(
+                        $issue
+                    );
+                }
+
+            // $unit=Unit::find($itemData->unit_id);
+            // $conversion=$unit->conversion;
+            // // First general detail for purchase goes in the purchases table
+            // $itemData->avg_cost-=round($prov_val * $quantity, 2);//plus amount into total amount
+            // $itemData->total_qty-=$quantity; //plus quantity into total quantity
+            // $itemData->converted_qty-=$conversion*$quantity;
+            // $itemData->save();
+
+            $last_issue_ = IssueMaterialKv::create($data); 
+             $last_issue_id=$last_issue_->id;           
+                    // $inventory = Inventory::find($item);
+
+                    // if ($inventory) {
+                    //     $cost=$prov_val;//$inventory->total_qty/$inventory->avg_cost;
+
+                         $amount=$quantity*$cost;
+                    //     // Now track inventory minus qunatity in original qty
+                    //     InventoryTrack::create([
+                    //         'inv_id' => $item,
+                    //         'in' => 0,
+                    //         'out' => $quantity,
+                    //         'total_cost' => round($prov_val * $quantity, 2),
+                    //         'narrtion' => 'issue material',
+                    //         'entry_id' => $last_issue_id,
+                    //     ]);
+                        
+                    // } else {
+                    //     throw new Exception("Inventory record not found.");
+                    // }
+           
+            // Create transactions and ledger entries
+            $winp=21; //work in progress
+            //work in progress account debit 
+            $transaction = Transaction::create([
+                'account_id' => $winp,
+                'contact_id' => $kv,
+                'debit' => $amount,
+                'credit' => 0,
+                'narration' => "Opening",
+                'transaction_type' => "issue Opening",
+                'entry_id' => $last_issue_id,
+                'tdate' => $idate,
+            ]);
+            // $tid = $transaction->id;
+            GeneralLedger::create([
+                'account_id' => $winp,
+                'contact_id' => $kv,
+                'transaction_id' => $transaction->id,
+                'debit' => $amount,
+                'credit' => 0,
+                'tdate' => $idate,
+            ]);
+
+            OtherLedger::create([
+                'other_id' => 1, //Wip Design
+                'payment_vid' => "",
+                'received_vid' => "",
+                'debit' => 0,
+                'credit' => $amount,
+                'narration' => "Issue material Opening",
+                'status' => 1,
+            ]);
+             
+             //Raw inventory accounts  credit
+            // $stransaction = Transaction::create([
+            //     'account_id' => 20,
+            //     'contact_id' => $kv,
+            //     'debit' => 0,
+            //     'credit' => $amount,
+            //     'narration' => "issue material Opening",
+            //     'transaction_type' => "issue Opening",
+            //     'entry_id' => $last_issue_id,
+            //     'tdate' => $idate,
+            // ]);
+        
+            // $stid = $stransaction->id;
+            // GeneralLedger::create([
+            //     'account_id' => 20,
+            //     'transaction_id' => $stransaction->id,
+            //     'debit' => 0,
+            //     'credit' => $amount,
+            //     'tdate' => $idate,
+            // ]);
+
+            
+
+
+            logAction('Issue material Created ', $last_issue_id);
+            DB::commit();
+    
+            // Success response
+            return response()->json([
+                'message' => 'issue material  created successfully!',
+                'success' => true
+            ]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            \Log::error('Error creating purchase: ' . $e->getMessage());
+            return response()->json([
+                'message' => $e->getMessage(),
+                'success' => false
+            ]);
+        }
+    }
+
+
+
     public function getMachineSize($machine){
         $machine = DB::table('machines')->select('size')->where('id',$machine)->first();
         return $machine->size;

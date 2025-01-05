@@ -83,6 +83,7 @@ Route::middleware(['auth:sanctum','access'])->group(function () {
         Route::post("receive-m-kv-listing-design",'receivekvListingdesign')->name('issue.material');
         Route::post("issuekvDetailListing/{pro}/{vid}",'issuekvDetailListing')->name('issue.material');
         Route::post("receivekvDetailListing/{pro}/{vid}",'receivekvDetailListing')->name('issue.material');
+        Route::post('issueOpening','issueOpening')->name('issue.material');
     });
 
     Route::controller(SaleController::class)
