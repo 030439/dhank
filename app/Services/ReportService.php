@@ -4,17 +4,8 @@ namespace App\Services;
 
 use App\Traits\QueryTrait;
 use Illuminate\Http\Request;
-use App\Models\Purchase;
+use App\Models\ChartsOfAccount;
 use App\Models\Unit;
-use App\Models\OtherLedger;
-use App\Models\Inventory;
-use App\Models\InventoryTrack;
-use App\Models\PurchaseDetail;
-use App\Models\ExpenseLedger;
-use App\Models\ContactLedger;
-use App\Models\Transaction;
-use App\Models\Contact;
-use App\Models\GeneralLedger;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
@@ -34,7 +25,7 @@ class ReportService
         $this->request = $request; // Inject Request
     }
 
-    public function listing()
+    public function accountListingDetail()
     {
         $perPage = $this->request->input('length', 10);
         $page = $this->request->input('page', 1);
@@ -234,5 +225,10 @@ class ReportService
             'draw' => $draw,
         ];
     }
+
+    public function getAccountNameById($id){
+        $arr=ChartsOfAccount::where('account_id','=',$id)->first();
+        return ['account'=>$arr->account_name,'id'=>$id];
+        }
 
 }

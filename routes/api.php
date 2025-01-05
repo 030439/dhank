@@ -48,6 +48,7 @@ Route::middleware(['auth:sanctum','access'])->group(function () {
     ->prefix('reports')
     ->group(function(){
         Route::post('listing-accounts','chartOfAccounts')->name('reports.index');
+        Route::post('listing-accounts/{id}','accountListingDetail')->name('reports.read');
         Route::get('create','create');
     });
     

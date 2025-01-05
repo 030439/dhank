@@ -22,20 +22,25 @@ class ReportController extends Controller
     }
     public function accountDetail($id)
     {
-        return view('reports.account-detail',['id'=>$id]);
+        $account=$this->purchaseservice->getAccountNameById($id);
+        return view('reports.account-detail',compact("account"));
     }
-    public function create()
-    {
-        $suppliers=$this->purchaseservice->getSuppliers();
-        return view('purchase.create',compact("suppliers")); // Corrected syntax
+    public function accountListingDetail(){
+        return $this->purchaseservice->accountListingDetail();
     }
-    public function store(){
-        return $this->purchaseservice->store();
-    }
-    public function detail($id){
-        return view('purchase.detail',['id'=>$id]);
-    }
-    public function detailListing(){
-        return $this->purchaseservice->detailListing();
-    }
+
+    // public function create()
+    // {
+    //     $suppliers=$this->purchaseservice->getSuppliers();
+    //     return view('purchase.create',compact("suppliers")); // Corrected syntax
+    // }
+    // public function store(){
+    //     return $this->purchaseservice->store();
+    // }
+    // public function detail($id){
+    //     return view('purchase.detail',['id'=>$id]);
+    // }
+    // public function detailListing(){
+    //     return $this->purchaseservice->detailListing();
+    // }
 }

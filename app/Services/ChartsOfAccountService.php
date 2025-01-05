@@ -105,6 +105,8 @@ class ChartsOfAccountService
             'acccounts' => $accounts
         ]);
     }
+
+   
     public function parentAccountType(){
         $id=$this->request->input('id');
         $parentAccounts = ChartsOfAccount::where('account_type','=',$id)->get();
