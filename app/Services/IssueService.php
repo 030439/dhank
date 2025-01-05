@@ -376,8 +376,8 @@ class IssueService
                 'other_id' => 1,
                 'payment_vid' => "",
                 'received_vid' => "",
-                'debit' => $amount,
-                'credit' => 0,
+                'debit' => 0,
+                'credit' => $amount,
                 'narration' => "Issue Material",
                 'status' => 1,
             ]);
