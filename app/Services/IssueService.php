@@ -373,7 +373,7 @@ class IssueService
                 'tdate' => $idate,
             ]);
             OtherLedger::create([
-                'other_id' => 1,
+                'other_id' => 1, //Wip Desigen
                 'payment_vid' => "",
                 'received_vid' => "",
                 'debit' => 0,
@@ -609,11 +609,11 @@ class IssueService
             ]); 
             // other account
             OtherLedger::create([
-                'other_id' =>1,
+                'other_id' =>1, //Wip Design 
                 'payment_vid' => "",
                 'received_vid' => "",
-                'debit' => 0,
-                'credit' => $material_cost,
+                'debit' => $material_cost,
+                'credit' => 0,
                 'narration' => "Issue Material",
                 'status' => 1,
             ]);
