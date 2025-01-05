@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 use App\Services\ProductionService;
+use App\Models\Contact;
+use App\Models\Inventory;
 use Illuminate\Http\Request;
 
 class ProductionController extends Controller
@@ -20,6 +22,16 @@ class ProductionController extends Controller
     public function create()
     {
         return view('production.add');
+    }
+    public function opening()
+    {
+        $products= Inventory::where('');
+        $vendors = Contact::where('type','=','28')->get();
+        return view('production.opening',compact('vendors','products'));
+    }
+
+    public function productionStore(){
+        return $this->productionService->productionStore();
     }
     public function ledger($id)
     {
