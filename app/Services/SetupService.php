@@ -435,11 +435,11 @@ class SetupService
         $unit = DB::table('units')
             ->join('inventories', 'inventories.unit_id', '=', 'units.id')
             ->where('inventories.id', $itemId) // Match the item ID
-            ->select('units.name', 'units.id') // Correct table reference
+            ->select('units.name', 'units.id','units.conversion') // Correct table reference
             ->first();
     
         if ($unit) {
-            return response()->json(['unit' => $unit->name]); // Return the unit name in JSON format
+            return response()->json(['unit' => $unit->name,'conversion'=>$unit->conversion]); // Return the unit name in JSON format
         }
     
         return response()->json(['error' => 'Unit not found'], 404); // Return error if no unit is found
